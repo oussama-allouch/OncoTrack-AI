@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OncoTrack AI report extraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_id", "patient_id", "exam_date", "lesions", "new_lesions", "validation_status", "source_evidence"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "document_id": { "$ref": "#/$defs/identifier" },
+    "patient_id": { "$ref": "#/$defs/nullable_text" },
+    "exam_date": { "type": ["string", "null"], "format": "date" },
+    "lesions": { "type": "array", "items": { "$ref": "#/$defs/lesion" } },
+    "new_lesions": { "type": ["boolean", "null"] },
+    "validation_status": { "const": "pending" },
+    "source_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "patient_id": { "$ref": "#/$defs/span" },
+        "exam_date": { "$ref": "#/$defs/span" },
+        "new_lesions": { "$ref": "#/$defs/span" }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "minLength": 1 },
+    "nullable_text": { "type": ["string", "null"], "minLength": 1 },
+    "size_mm": { "type": ["number", "null"], "minimum": 0 },
+    "axis": { "enum": ["long", "short", "unknown"] },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page", "start", "end", "text"],
+      "properties": {
+        "page": { "type": ["integer", "null"], "minimum": 1 },
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 1 },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "lesion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lesion_id", "reported_lesion_id", "organ", "location", "lesion_type", "presence", "current_size_mm", "previous_size_mm", "current_axis", "previous_axis", "source_evidence", "requires_review", "review_reasons"],
+      "properties": {
+        "lesion_id": { "$ref": "#/$defs/identifier" },
+        "reported_lesion_id": { "$ref": "#/$defs/nullable_text" },
+        "organ": { "enum": ["lung", "breast", "liver", "colon", "rectum", "lymph_node", "other", "unknown"] },
+        "location": { "$ref": "#/$defs/nullable_text" },
+        "lesion_type": { "enum": ["target", "non_target", "unknown"] },
+        "presence": { "enum": ["present", "absent", "uncertain", "unknown"] },
+        "current_size_mm": { "$ref": "#/$defs/size_mm" },
+        "previous_size_mm": { "$ref": "#/$defs/size_mm" },
+        "current_axis": { "$ref": "#/$defs/axis" },
+        "previous_axis": { "$ref": "#/$defs/axis" },
+        "requires_review": { "type": "boolean" },
+        "review_reasons": {
+          "type": "array",
+          "items": { "enum": ["missing_measurement", "unclear_axis", "ambiguous_temporality", "ambiguous_association", "conflicting_evidence", "uncertain_presence", "ocr_uncertainty", "unknown_lesion_type"] },
+          "uniqueItems": true
+        },
+        "source_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mention"],
+          "properties": {
+            "mention": { "$ref": "#/$defs/span" },
+            "reported_lesion_id": { "$ref": "#/$defs/span" },
+            "organ": { "$ref": "#/$defs/span" },
+            "location": { "$ref": "#/$defs/span" },
+            "lesion_type": { "$ref": "#/$defs/span" },
+            "presence": { "$ref": "#/$defs/span" },
+            "current_size_mm": { "$ref": "#/$defs/span" },
+            "previous_size_mm": { "$ref": "#/$defs/span" },
+            "current_axis": { "$ref": "#/$defs/span" },
+            "previous_axis": { "$ref": "#/$defs/span" }
+          }
+        }
+      }
+    }
+  }
+}

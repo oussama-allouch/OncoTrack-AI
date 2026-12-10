@@ -6,6 +6,10 @@ OncoTrack AI is an academic research prototype for transforming synthetic radiol
 
 The Day 01 foundation includes a React and Tailwind service status page, a FastAPI health API with Swagger, and PostgreSQL. See [the roadmap](PROJECT_PLAN.md) and [verified progress](PROGRESS.md).
 
+## Research specification
+
+Day 02 defines how the four extraction methods will be compared and how source evidence, longitudinal associations, and an experimental RECIST 1.1 target-lesion assessment will be evaluated. The specification and test scenarios are written in French. [Research protocol](docs/research/protocole-scientifique.md) · [RECIST scope and test cases](docs/research/recist-1.1.md) · [Extraction contract](docs/research/contrat-extraction.md) · [Planned analysis architecture](docs/architecture/analyse-longitudinale.md)
+
 ## Architecture
 
 ```mermaid
