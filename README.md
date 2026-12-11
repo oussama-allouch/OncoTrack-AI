@@ -2,17 +2,35 @@
 
 **Intelligent and Explainable Longitudinal Oncology Report Analysis Using NLP, Large Language Models and Deterministic RECIST Rules.**
 
-OncoTrack AI is an academic research prototype for transforming synthetic radiology reports into traceable information that a human reviewer can compare across examinations. The planned study compares regex, medical NER, LLM extraction, and LLM extraction with retrieval and deterministic validation on the same held-out reports.
+OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-The Day 01 foundation includes a React and Tailwind service status page, a FastAPI health API with Swagger, and PostgreSQL. See [the roadmap](PROJECT_PLAN.md) and [verified progress](PROGRESS.md).
+[Run the app](#start-with-docker-compose) · [Explore the dataset](#synthetic-dataset) · [Research protocol](#research-specification) · [Project progress](PROGRESS.md) · [Résumé en français](#résumé-en-français)
+
+## Project status
+
+| Milestone              | Available in the repository                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Application foundation | React and Tailwind service status page, FastAPI health endpoints, Swagger UI, and PostgreSQL connectivity.       |
+| Research specification | RECIST 1.1 target-lesion scope, evidence requirements, a shared JSON extraction schema, and expected test cases. |
+| Synthetic dataset      | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
+
+Report upload, OCR, automated extraction, and RECIST calculations are planned. The current web interface displays service health. [Roadmap](PROJECT_PLAN.md) · [Day 03 verification log](docs/daily_logs/day_03.md)
 
 ## Research specification
 
-Day 02 defines how the four extraction methods will be compared and how source evidence, longitudinal associations, and an experimental RECIST 1.1 target-lesion assessment will be evaluated. The specification and test scenarios are written in French. [Research protocol](docs/research/protocole-scientifique.md) · [RECIST scope and test cases](docs/research/recist-1.1.md) · [Extraction contract](docs/research/contrat-extraction.md) · [Planned analysis architecture](docs/architecture/analyse-longitudinale.md)
+The planned study compares regular expressions, medical named entity recognition (NER), LLM extraction, and LLM extraction with retrieval and deterministic validation. All four methods will use the same held-out reports. The study will evaluate extraction quality, lesion matching, and experimental RECIST 1.1 target-lesion calculations separately. [Research protocol](docs/research/protocole-scientifique.md) · [RECIST scope and test cases](docs/research/recist-1.1.md) · [Extraction contract](docs/research/contrat-extraction.md)
 
 ## Synthetic dataset
 
-Day 03 provides a reproducible French corpus of 405 annotated reports for 100 fictional patients, including 41 image-only PDFs for future OCR evaluation. The patient-level train, validation, and test splits contain 60, 20, and 20 patients respectively. Two report templates are exclusive to the test split.
+The reference corpus includes 242 TXT reports, 122 text PDFs, and 41 image-only PDFs for future OCR evaluation. Each annotation includes the reference text, structured observations with evidence spans, NER labels, and longitudinal lesion links.
+
+| Split      | Fictional patients | Reports |
+| ---------- | -----------------: | ------: |
+| Train      |                 60 |     246 |
+| Validation |                 20 |      83 |
+| Test       |                 20 |      76 |
+
+Each patient belongs to exactly one split. Two report templates are reserved for the test set. To inspect a sample before generating the corpus, open the annotated training examples. [TXT and PDF examples](data/synthetic/examples/README.md) · [Dataset card](data/DATASET_CARD.md)
 
 Run from the repository root with a Python 3.12 or 3.13 virtual environment.
 
@@ -22,7 +40,7 @@ python -m data.synthetic.generate --seed 20261211
 python -m unittest discover -s data/synthetic/tests -v
 ```
 
-The full corpus is generated locally in `data/generated/`. Use `--output` and a new directory for a second run. [Dataset card](data/DATASET_CARD.md) · [Annotated TXT and PDF examples](data/synthetic/examples/README.md)
+The full corpus is generated locally in `data/generated/`. Look in `manifest.json` for counts, `annotations/reports.jsonl` for labels, and `splits/` for patient assignments. Use `--output` with a new directory to repeat the generation.
 
 ## Architecture
 
@@ -33,11 +51,18 @@ flowchart LR
     Backend -->|Authenticated readiness query| Database[(PostgreSQL)]
 ```
 
-`frontend/` contains the web client and its npm lock file. `backend/` contains the API, tests, and hash-pinned Python requirements. `docs/` contains the development logs. The roadmap introduces dataset, experiment, and service directories as their features land.
+| Directory         | Contents                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| `frontend/`       | React and TypeScript web client with Vite and Tailwind CSS.                                |
+| `backend/`        | FastAPI service, PostgreSQL readiness check, and API tests.                                |
+| `data/synthetic/` | Dataset generator, locked dependencies, validation tests, and published training examples. |
+| `docs/`           | Research specifications, planned architecture, and daily logs.                             |
+
+The diagram shows the running service foundation. [Planned analysis architecture](docs/architecture/analyse-longitudinale.md)
 
 ## Start with Docker Compose
 
-With Docker and the Compose plugin running, copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` to a local development password. Then run from the repository root.
+With a working Docker Linux engine and the Compose plugin, copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` to a local development password. Run the following commands from the repository root.
 
 ```sh
 docker compose config --quiet
@@ -45,7 +70,9 @@ docker compose up --build --wait
 docker compose ps
 ```
 
-Open [the web app](http://127.0.0.1:5173) and confirm that it displays **FastAPI and PostgreSQL are ready.** Open [Swagger UI](http://127.0.0.1:8000/docs) to explore the API. `FRONTEND_PORT` and `BACKEND_PORT` in `.env` select the host ports. PostgreSQL is available within the Compose network and its data persists in a named volume. Run `docker compose down` to stop the stack.
+The web app should display **FastAPI and PostgreSQL are ready.** Use `FRONTEND_PORT` and `BACKEND_PORT` in `.env` to select different host ports. PostgreSQL stays inside the Compose network. Run `docker compose down` to stop the stack while retaining the database volume. [Web app](http://127.0.0.1:5173) · [Swagger UI](http://127.0.0.1:8000/docs)
+
+Compose configuration validation has passed. The services have been verified together with native Windows startup, which is also available on hosts where Docker cannot start its Linux engine. [Integration verification](docs/daily_logs/day_01.md)
 
 ## Start locally on Windows
 
@@ -78,10 +105,12 @@ The URLs match the Compose setup. If you use a different local API port, set `AP
 
 ## Health API
 
-| Route | Behavior |
-| --- | --- |
-| `GET /api/v1/health` | Returns HTTP 200 when FastAPI is running. |
-| `GET /api/v1/health/ready` | Runs `SELECT 1` using the configured PostgreSQL credentials. Returns HTTP 200 on success or HTTP 503 when the database check fails. |
+| Route                      | Success response                                | Purpose                                                                                       |
+| -------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `GET /api/v1/health`       | `200` with `{"status":"ok"}`                    | Check whether FastAPI responds independently of PostgreSQL.                                   |
+| `GET /api/v1/health/ready` | `200` with `{"status":"ready","database":"ok"}` | Run `SELECT 1` using the configured PostgreSQL credentials. A database failure returns `503`. |
+
+With the default API port, inspect the readiness response using `curl -i http://127.0.0.1:8000/api/v1/health/ready`. In Windows PowerShell, use `curl.exe`.
 
 ## Development checks
 
@@ -106,6 +135,8 @@ npm run build
 ## Medical scope
 
 Research and educational prototype. Not clinically validated. Not intended for diagnosis or treatment decisions.
+
+The report templates and simulated scans cover a limited range of clinical phrasing and image quality. OCR and model performance remain unmeasured. [Dataset limitations](data/DATASET_CARD.md#vérifications-et-limites)
 
 ## Résumé en français
 
