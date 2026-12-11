@@ -1,0 +1,12 @@
+DOCUMENT FICTIF - DONNÉES SYNTHÉTIQUES
+TDM de surveillance
+Patient P051 - examen du 23/05/2024
+Indication : surveillance de lésions du foie.
+
+Résultat : lésion hépatique, siège segment VI.
+Actuellement : 4,7 cm (grand axe), contre 48 mm (grand axe).
+
+Résultat : lésion hépatique, siège segment II [repère R2] (non cible).
+Actuellement : 2,4 cm (grand axe), contre 24 mm (grand axe).
+
+Aucune nouvelle lésion identifiée.

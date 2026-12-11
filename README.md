@@ -10,6 +10,20 @@ The Day 01 foundation includes a React and Tailwind service status page, a FastA
 
 Day 02 defines how the four extraction methods will be compared and how source evidence, longitudinal associations, and an experimental RECIST 1.1 target-lesion assessment will be evaluated. The specification and test scenarios are written in French. [Research protocol](docs/research/protocole-scientifique.md) · [RECIST scope and test cases](docs/research/recist-1.1.md) · [Extraction contract](docs/research/contrat-extraction.md) · [Planned analysis architecture](docs/architecture/analyse-longitudinale.md)
 
+## Synthetic dataset
+
+Day 03 provides a reproducible French corpus of 405 annotated reports for 100 fictional patients, including 41 image-only PDFs for future OCR evaluation. The patient-level train, validation, and test splits contain 60, 20, and 20 patients respectively. Two report templates are exclusive to the test split.
+
+Run from the repository root with a Python 3.12 or 3.13 virtual environment.
+
+```sh
+python -m pip install --require-hashes -r data/synthetic/requirements.txt
+python -m data.synthetic.generate --seed 20261211
+python -m unittest discover -s data/synthetic/tests -v
+```
+
+The full corpus is generated locally in `data/generated/`. Use `--output` and a new directory for a second run. [Dataset card](data/DATASET_CARD.md) · [Annotated TXT and PDF examples](data/synthetic/examples/README.md)
+
 ## Architecture
 
 ```mermaid
@@ -95,7 +109,7 @@ Research and educational prototype. Not clinically validated. Not intended for d
 
 ## Résumé en français
 
-OncoTrack AI est un prototype académique consacré à l’analyse intelligente et au suivi longitudinal des comptes rendus oncologiques par NLP, LLM et règles RECIST. L’évaluation utilisera des données synthétiques et comparera quatre méthodes d’extraction sur les mêmes comptes rendus de test. La première étape met en place le client web, l’API et la connexion à PostgreSQL.
+OncoTrack AI est un prototype académique consacré à l’analyse intelligente et au suivi longitudinal des comptes rendus oncologiques par NLP, LLM et règles RECIST. Le corpus synthétique reproductible fournit les comptes rendus de test pour la future comparaison des quatre méthodes d’extraction. [Fiche du corpus](data/DATASET_CARD.md)
 
 ## Author
 

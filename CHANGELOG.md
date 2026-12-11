@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 03 — 2026-12-11
+
+- Added a seeded generator for 100 fictional patients, 405 annotated French oncology reports and 210 longitudinal lesions.
+- Added patient-disjoint splits, test-only report templates, and TXT, digital PDF and image-only PDF outputs.
+- Added a dataset card, versioned training examples and tests for schema compliance, evidence spans, split integrity, file formats and reproducibility.
+
 ## Day 02 — 2026-12-10
 
 - Documented the scientific question and protocol for comparing four extraction methods on the same held-out French reports.
