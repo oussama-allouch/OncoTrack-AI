@@ -9,6 +9,8 @@ RUN python -m pip install --no-cache-dir --require-hashes -r requirements.txt
 
 RUN useradd --create-home appuser
 COPY app ./app
+COPY alembic.ini ./
+COPY alembic ./alembic
 USER appuser
 
 EXPOSE 8000

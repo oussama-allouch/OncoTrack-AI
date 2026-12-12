@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 04 — 2026-12-12
+
+- Added 13 SQLAlchemy models and the initial Alembic migration for longitudinal observations, document provenance, and review records.
+- Added a transactional demo seed from the synthetic training split, with an audit record and protection against duplicate imports.
+- Added PostgreSQL integration tests for migration, relational integrity, provenance, and seed behavior. Included migration tools in the backend image.
+
 ## Day 03 — 2026-12-11
 
 - Added a seeded generator for 100 fictional patients, 405 annotated French oncology reports and 210 longitudinal lesions.

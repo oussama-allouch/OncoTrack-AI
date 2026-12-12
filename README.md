@@ -13,6 +13,7 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Application foundation | React and Tailwind service status page, FastAPI health endpoints, Swagger UI, and PostgreSQL connectivity.       |
 | Research specification | RECIST 1.1 target-lesion scope, evidence requirements, a shared JSON extraction schema, and expected test cases. |
 | Synthetic dataset      | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
+| Database persistence   | 13 SQLAlchemy models, an initial Alembic migration, and a repeatable demo import from the training split.        |
 
 Report upload, OCR, automated extraction, and RECIST calculations are planned. The current web interface displays service health. [Roadmap](PROJECT_PLAN.md) · [Day 03 verification log](docs/daily_logs/day_03.md)
 
@@ -112,6 +113,17 @@ The URLs match the Compose setup. If you use a different local API port, set `AP
 
 With the default API port, inspect the readiness response using `curl -i http://127.0.0.1:8000/api/v1/health/ready`. In Windows PowerShell, use `curl.exe`.
 
+## Database migration and demo data
+
+With PostgreSQL running, set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the target database. From `backend/` with its virtual environment active, apply the migration and verify the schema.
+
+```sh
+python -m alembic upgrade head
+python -m alembic check
+```
+
+Generate the reference corpus first, then run `python -m app.seed --dataset ../data/generated` from `backend/` to load the training split. The import preserves report provenance and can be run again without creating duplicate records. [Schema, Compose commands, and PostgreSQL tests](docs/architecture/base-de-donnees.md)
+
 ## Development checks
 
 Run the backend commands from `backend/` with its virtual environment available.
@@ -122,6 +134,8 @@ python -m pytest
 python -m ruff check .
 python -m ruff format --check .
 ```
+
+Set `ONCOTRACK_TEST_POSTGRES_DB` to enable the PostgreSQL integration tests. The tests create isolated schemas in that database using the configured PostgreSQL connection.
 
 Run the frontend commands from `frontend/`.
 
