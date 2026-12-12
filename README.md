@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#start-with-docker-compose) · [Explore the dataset](#synthetic-dataset) · [Research protocol](#research-specification) · [Project progress](PROGRESS.md) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Research protocol](#research-specification) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -15,7 +15,7 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Synthetic dataset      | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
 | Database persistence   | 13 SQLAlchemy models, an initial Alembic migration, and a repeatable demo import from the training split.        |
 
-Report upload, OCR, automated extraction, and RECIST calculations are planned. The current web interface displays service health. [Roadmap](PROJECT_PLAN.md) · [Day 03 verification log](docs/daily_logs/day_03.md)
+The current web interface displays service health. Report upload, OCR, automated extraction, and RECIST calculations are planned. [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 04 verification log](docs/daily_logs/day_04.md)
 
 ## Research specification
 
@@ -55,13 +55,17 @@ flowchart LR
 | Directory         | Contents                                                                                   |
 | ----------------- | ------------------------------------------------------------------------------------------ |
 | `frontend/`       | React and TypeScript web client with Vite and Tailwind CSS.                                |
-| `backend/`        | FastAPI service, PostgreSQL readiness check, and API tests.                                |
+| `backend/`        | FastAPI service, SQLAlchemy models, Alembic migration, and backend tests.                  |
 | `data/synthetic/` | Dataset generator, locked dependencies, validation tests, and published training examples. |
 | `docs/`           | Research specifications, planned architecture, and daily logs.                             |
 
 The diagram shows the running service foundation. [Planned analysis architecture](docs/architecture/analyse-longitudinale.md)
 
-## Start with Docker Compose
+## Run the app
+
+Use [Docker Compose](#start-with-docker-compose) with a working Linux container engine, or follow the [native Windows setup](#start-locally-on-windows). Both paths expose the web app on port `5173` and the API on port `8000` by default. To populate PostgreSQL with the synthetic training data, follow the [database setup](#database-migration-and-demo-data) after startup.
+
+### Start with Docker Compose
 
 With a working Docker Linux engine and the Compose plugin, copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` to a local development password. Run the following commands from the repository root.
 
@@ -73,9 +77,9 @@ docker compose ps
 
 The web app should display **FastAPI and PostgreSQL are ready.** Use `FRONTEND_PORT` and `BACKEND_PORT` in `.env` to select different host ports. PostgreSQL stays inside the Compose network. Run `docker compose down` to stop the stack while retaining the database volume. [Web app](http://127.0.0.1:5173) · [Swagger UI](http://127.0.0.1:8000/docs)
 
-Compose configuration validation has passed. The services have been verified together with native Windows startup, which is also available on hosts where Docker cannot start its Linux engine. [Integration verification](docs/daily_logs/day_01.md)
+Project verification covers the Compose configuration and native Windows startup. Compose container startup remains to be verified. [Integration verification](docs/daily_logs/day_01.md)
 
-## Start locally on Windows
+### Start locally on Windows
 
 Use Node.js 24, Python 3.12 or 3.13, and a local PostgreSQL 18 instance. Provision an empty development database and a login for the application. The following PowerShell commands assume a database and login named `oncotrack`; set the variables to match your instance.
 
@@ -115,14 +119,23 @@ With the default API port, inspect the readiness response using `curl -i http://
 
 ## Database migration and demo data
 
-With PostgreSQL running, set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the target database. From `backend/` with its virtual environment active, apply the migration and verify the schema.
+With PostgreSQL running, set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the target database. From `backend/` with its virtual environment active, apply the migration, confirm revision `0001` is current, and compare the database schema with the models.
 
 ```sh
 python -m alembic upgrade head
+python -m alembic current
 python -m alembic check
 ```
 
-Generate the reference corpus first, then run `python -m app.seed --dataset ../data/generated` from `backend/` to load the training split. The import preserves report provenance and can be run again without creating duplicate records. [Schema, Compose commands, and PostgreSQL tests](docs/architecture/base-de-donnees.md)
+Generate the [reference corpus](#synthetic-dataset) first, then run the seed command from `backend/`.
+
+```sh
+python -m app.seed --dataset ../data/generated
+```
+
+For seed `20261211`, the training import contains **60 patients, 246 examinations, 246 documents, 126 lesions, and 509 observations**. The first run returns `"inserted": true`. Running it again with the same corpus returns `"inserted": false` and the same counts. The observations retain their synthetic provenance and `pending` review status. [Schema, Compose commands, and PostgreSQL tests](docs/architecture/base-de-donnees.md)
+
+The Day 04 verification on PostgreSQL 18.1 covered migration, rollback, schema consistency, and repeated imports. The backend and corpus test run passed all 15 tests. [Verification results](docs/daily_logs/day_04.md)
 
 ## Development checks
 
@@ -154,7 +167,7 @@ The report templates and simulated scans cover a limited range of clinical phras
 
 ## Résumé en français
 
-OncoTrack AI est un prototype académique consacré à l’analyse intelligente et au suivi longitudinal des comptes rendus oncologiques par NLP, LLM et règles RECIST. Le corpus synthétique reproductible fournit les comptes rendus de test pour la future comparaison des quatre méthodes d’extraction. [Fiche du corpus](data/DATASET_CARD.md)
+OncoTrack AI est un prototype académique consacré à l’analyse intelligente et au suivi longitudinal des comptes rendus oncologiques par NLP, LLM et règles RECIST. Le corpus synthétique reproductible fournit les comptes rendus de test pour la future comparaison des quatre méthodes d’extraction. La migration PostgreSQL et le chargement des observations de la partition d’entraînement sont vérifiés. [Fiche du corpus](data/DATASET_CARD.md) · [Schéma et peuplement](docs/architecture/base-de-donnees.md)
 
 ## Author
 
