@@ -140,14 +140,33 @@ The Day 04 verification on PostgreSQL 18.1 covered migration, rollback, schema c
 
 ## Document processing
 
-Run from `backend/` with its virtual environment active and the backend requirements installed. Scanned pages need Tesseract with the French language data.
+Run the three committed examples from `backend/` with its virtual environment active and the backend requirements installed. The TXT and text PDF examples use the Python dependencies. For the scanned PDF, verify that `tesseract --list-langs` includes `fra`. [Tesseract setup](docs/architecture/traitement-documents.md#exécuter-sur-les-exemples-synthétiques)
 
 ```sh
+python -m app.document_processing ../data/synthetic/examples/DOC-P051-E02.txt
 python -m app.document_processing ../data/synthetic/examples/DOC-P014-E02.pdf
 python -m app.document_processing ../data/synthetic/examples/DOC-P006-E02.pdf
 ```
 
-The output includes raw and normalized text per page, the reading method, and line offsets. TXT reports use the same command with a `.txt` file. [`app.document_processing` setup and evidence coordinates](docs/architecture/traitement-documents.md)
+The CLI emits JSON with raw and normalized text, the reading method (`txt`, `pdf_text`, or `ocr` for these examples), and line offsets. For the text PDF example, calling `ProcessedPage.evidence(456, 461)` on its first page yields this excerpt. Offsets start at zero, and `end` is exclusive.
+
+```json
+{ "page": 1, "start": 456, "end": 461, "text": "45 mm" }
+```
+
+If a PDF contains an incomplete selectable text layer, add `--force-ocr` to reread its pages with Tesseract. [Output fields and processing limits](docs/architecture/traitement-documents.md)
+
+### Training corpus check
+
+All 246 synthetic training reports produced text. Exact agreement here means the entire normalized text matched its reference, including line breaks.
+
+| Format                      | Reports read | Exact matches |
+| --------------------------- | -----------: | ------------: |
+| TXT                         |          147 |           147 |
+| Text PDF                    |           74 |            74 |
+| Scanned PDF with French OCR |           25 |             3 |
+
+The scanned results show why OCR excerpts need review. This comparison covered the training split with Tesseract 5.5.0 and the French `tessdata_fast` 4.1.0 model. Evaluation on the held-out split is planned. [Day 05 test results](docs/daily_logs/day_05.md)
 
 ## Development checks
 
@@ -175,7 +194,7 @@ npm run build
 
 Research and educational prototype. Not clinically validated. Not intended for diagnosis or treatment decisions.
 
-The report templates and simulated scans cover a limited range of clinical phrasing and image quality. OCR and model performance remain unmeasured. [Dataset limitations](data/DATASET_CARD.md#vérifications-et-limites)
+The report templates and simulated scans cover a limited range of clinical phrasing and image quality. The documented OCR check covers synthetic training reports. Performance on held-out reports and real clinical documents remains unmeasured. [Dataset limitations](data/DATASET_CARD.md#vérifications-et-limites)
 
 ## Résumé en français
 
