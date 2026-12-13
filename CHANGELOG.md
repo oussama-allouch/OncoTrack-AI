@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 05 — 2026-12-13
+
+- Added a local TXT and PDF reader with French Tesseract OCR for scanned pages and optional forced OCR for PDFs with an incomplete text layer.
+- Added normalized page text, line positions in the raw text, and evidence spans compatible with the extraction contract.
+- Added document processing tests, a command-line example, and Tesseract configuration for the backend image.
+
 ## Day 04 — 2026-12-12
 
 - Added 13 SQLAlchemy models and the initial Alembic migration for longitudinal observations, document provenance, and review records.

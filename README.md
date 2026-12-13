@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Research protocol](#research-specification) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Research protocol](#research-specification) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -14,8 +14,9 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Research specification | RECIST 1.1 target-lesion scope, evidence requirements, a shared JSON extraction schema, and expected test cases. |
 | Synthetic dataset      | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
 | Database persistence   | 13 SQLAlchemy models, an initial Alembic migration, and a repeatable demo import from the training split.        |
+| Document processing    | Local TXT and PDF reading, French OCR, and page-local evidence offsets.                                          |
 
-The current web interface displays service health. Report upload, OCR, automated extraction, and RECIST calculations are planned. [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 04 verification log](docs/daily_logs/day_04.md)
+The web interface displays service health. The local document reader is available from the command line. Web upload, structured extraction, and RECIST calculations are planned. [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 05 verification log](docs/daily_logs/day_05.md)
 
 ## Research specification
 
@@ -136,6 +137,17 @@ python -m app.seed --dataset ../data/generated
 For seed `20261211`, the training import contains **60 patients, 246 examinations, 246 documents, 126 lesions, and 509 observations**. The first run returns `"inserted": true`. Running it again with the same corpus returns `"inserted": false` and the same counts. The observations retain their synthetic provenance and `pending` review status. [Schema, Compose commands, and PostgreSQL tests](docs/architecture/base-de-donnees.md)
 
 The Day 04 verification on PostgreSQL 18.1 covered migration, rollback, schema consistency, and repeated imports. The backend and corpus test run passed all 15 tests. [Verification results](docs/daily_logs/day_04.md)
+
+## Document processing
+
+Run from `backend/` with its virtual environment active and the backend requirements installed. Scanned pages need Tesseract with the French language data.
+
+```sh
+python -m app.document_processing ../data/synthetic/examples/DOC-P014-E02.pdf
+python -m app.document_processing ../data/synthetic/examples/DOC-P006-E02.pdf
+```
+
+The output includes raw and normalized text per page, the reading method, and line offsets. TXT reports use the same command with a `.txt` file. [`app.document_processing` setup and evidence coordinates](docs/architecture/traitement-documents.md)
 
 ## Development checks
 
