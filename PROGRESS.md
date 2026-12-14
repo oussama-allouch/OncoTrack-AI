@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 05 — Document processing. Completed on 2026-12-13. TXT and PDF reading, French OCR, and page-local text positions were verified on synthetic reports.
+Day 06 — Regex extraction baseline. Completed on 2026-12-14. The extractor produces evidence-backed JSON for dates, anatomy, and current and historical lesion measurements.
 
 ## Completed
 
@@ -15,10 +15,13 @@ Day 05 — Document processing. Completed on 2026-12-13. TXT and PDF reading, Fr
 - Generated 242 TXT reports, 122 text PDFs and 41 image-only PDFs. Produced the 60/20/20 patient splits, NER and extraction annotations, and stable lesion links. Published three training examples alongside the generator and [dataset card](data/DATASET_CARD.md).
 - Added 13 SQLAlchemy models and Alembic revision `0001`. Loaded 60 training patients, 246 examinations, 246 documents, 126 lesions and 509 observations. [Database design and commands](docs/architecture/base-de-donnees.md)
 - Added local TXT and PDF processing, per-page OCR, and normalized evidence offsets with reference lines in the raw text. [Document processing](docs/architecture/traitement-documents.md)
+- Added the local French regex extractor, validation evaluator, and reproducible results on the 83 validation reports. [Regex method and metrics](docs/research/baseline-regex.md)
 
 ## Test status
 
-- All 32 tests passed, including 17 document tests, six database tests, three health tests and six corpus tests. The mixed PDF test ran with a real French Tesseract installation.
+- The regex evaluation returned 83 schema-valid reports, 170 matched lesion mentions, and exact matches for 159 current and 115 historical measurements on validation reference text.
+- The CLI produced valid extraction JSON for the three committed TXT, digital PDF, and OCR samples. The Day 05 mixed PDF test continues to use a real French Tesseract installation.
+- All 55 tests passed, including 21 regex extraction tests and two evaluator tests. Ruff, ESLint, Prettier, and the Vite build passed.
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -26,8 +29,8 @@ Day 05 — Document processing. Completed on 2026-12-13. TXT and PDF reading, Fr
 ## Known issues and pending work
 
 - The Windows Virtual Machine Platform is disabled. Verify the Compose stack on a host with a working Linux container engine. Clean-environment deployment validation remains scheduled for Day 19.
-- The five report templates and simulated scans have limited diversity. OCR was checked on training samples. Clinical validity and model performance remain unmeasured.
-- HTTP document ingestion, structured extraction, the dashboard, and scientific evaluation remain scheduled for later days.
+- The five report templates and simulated scans have limited diversity. The initial regex scores use validation text from the training template families. Held-out test performance, clinical validity, and OCR impact on extraction remain unmeasured.
+- HTTP document ingestion, the other extraction methods, the dashboard, and final scientific evaluation remain scheduled for later days.
 
 ## Technical decisions
 
@@ -39,7 +42,8 @@ Day 05 — Document processing. Completed on 2026-12-13. TXT and PDF reading, Fr
 - Keep the generated corpus local and reproducible from hashed dependencies and a seed. Use the repository examples as training samples and reserve gold lesion links for evaluation.
 - Use composite foreign keys to enforce patient and examination consistency. Store synthetic measurements and reference text with distinct provenance and keep them pending review.
 - Retain the raw text for each page and use normalized page offsets for evidence. Prefer the PDF text layer when it contains usable text, and enable full-page OCR explicitly when a text layer is incomplete.
+- Extract temporal roles from the surrounding text and use explicit millimeter or centimeter units. Score validation fields using lesion mentions with unique overlapping evidence on the same page.
 
 ## Next task
 
-Day 06 — Regex extraction baseline. Implement measurement, unit, date and anatomy extraction once requested.
+Day 07 — Medical NLP and NER. Prepare the NER data, train and evaluate a lightweight model, and document a working demonstration once requested.

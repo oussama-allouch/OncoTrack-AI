@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 06 — 2026-12-14
+
+- Added a French regex extractor and CLI for report metadata, lesion anatomy, and current or historical measurements in millimeters.
+- Added source-backed outputs, abstention rules, and tests for ambiguous findings and measurements.
+- Recorded the initial regex metrics on 83 synthetic validation reports and added a reproducible evaluation command.
+
 ## Day 05 — 2026-12-13
 
 - Added a local TXT and PDF reader with French Tesseract OCR for scanned pages and optional forced OCR for PDFs with an incomplete text layer.

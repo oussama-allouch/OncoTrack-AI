@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Research protocol](#research-specification) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -15,8 +15,9 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Synthetic dataset      | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
 | Database persistence   | 13 SQLAlchemy models, an initial Alembic migration, and a repeatable demo import from the training split.        |
 | Document processing    | Local TXT and PDF reading, French OCR, and page-local evidence offsets.                                          |
+| Regex extraction       | French lesion, anatomy, date, and measurement extraction with page-local evidence and validation metrics.        |
 
-The web interface displays service health. The local document reader is available from the command line. Web upload, structured extraction, and RECIST calculations are planned. [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 05 verification log](docs/daily_logs/day_05.md)
+The web interface displays service health. The document reader and regex extractor are available from the command line. Web upload and RECIST calculations are planned. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 06 verification log](docs/daily_logs/day_06.md)
 
 ## Research specification
 
@@ -167,6 +168,16 @@ All 246 synthetic training reports produced text. Exact agreement here means the
 | Scanned PDF with French OCR |           25 |             3 |
 
 The scanned results show why OCR excerpts need review. This comparison covered the training split with Tesseract 5.5.0 and the French `tessdata_fast` 4.1.0 model. Evaluation on the held-out split is planned. [Day 05 test results](docs/daily_logs/day_05.md)
+
+## Regex extraction
+
+From `backend/` with its virtual environment active, run the baseline on a synthetic report.
+
+```sh
+python -m app.extraction ../data/synthetic/examples/DOC-P051-E02.txt
+```
+
+The JSON includes dates, organs, locations, current and historical measurements in millimeters, and page-local evidence. The initial run on 83 synthetic validation reports matched 159 current and 115 historical measurements exactly. It used reference text directly and shared the training template families. [Method, metrics, and limits](docs/research/baseline-regex.md)
 
 ## Development checks
 

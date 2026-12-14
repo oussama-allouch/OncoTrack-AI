@@ -1,0 +1,116 @@
+{
+  "method": "regex",
+  "split": "validation",
+  "input": "canonical_reference_text",
+  "dataset_version": "0.1.0",
+  "seed": 20261211,
+  "patients": 20,
+  "reports": 83,
+  "schema_valid_reports": 83,
+  "document_fields": {
+    "patient_id": {
+      "correct": 83,
+      "accuracy": 1.0
+    },
+    "exam_date": {
+      "correct": 83,
+      "accuracy": 1.0
+    },
+    "new_lesions": {
+      "correct": 83,
+      "accuracy": 1.0
+    }
+  },
+  "lesion_mentions": {
+    "tp": 170,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "lesion_fields": {
+    "organ": {
+      "tp": 170,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "location": {
+      "tp": 170,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "presence": {
+      "tp": 170,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lesion_type": {
+      "tp": 53,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "reported_lesion_id": {
+      "tp": 110,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "current_size_mm": {
+      "tp": 159,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "previous_size_mm": {
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "current_axis": {
+      "tp": 159,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "previous_axis": {
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "measurement_mae_mm": {
+    "current_size_mm": {
+      "paired_values": 159,
+      "mae_mm": 0.0
+    },
+    "previous_size_mm": {
+      "paired_values": 115,
+      "mae_mm": 0.0
+    }
+  }
+}
