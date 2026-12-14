@@ -177,7 +177,41 @@ From `backend/` with its virtual environment active, run the baseline on a synth
 python -m app.extraction ../data/synthetic/examples/DOC-P051-E02.txt
 ```
 
-The JSON includes dates, organs, locations, current and historical measurements in millimeters, and page-local evidence. The initial run on 83 synthetic validation reports matched 159 current and 115 historical measurements exactly. It used reference text directly and shared the training template families. [Method, metrics, and limits](docs/research/baseline-regex.md)
+The JSON includes dates, organs, locations, current and historical measurements in millimeters, and text evidence. In the first lesion of the example above, the extractor converts `4,7 cm` to `47 mm` and associates `48 mm` with the previous examination. This excerpt shows how the current value is linked to the input TXT. A TXT evidence span uses `page: null`.
+
+```json
+{
+  "organ": "liver",
+  "location": "segment VI",
+  "current_size_mm": 47,
+  "previous_size_mm": 48,
+  "source_evidence": {
+    "current_size_mm": {
+      "page": null,
+      "start": 189,
+      "end": 222,
+      "text": "Actuellement : 4,7 cm (grand axe)"
+    }
+  }
+}
+```
+
+### Reproduce the validation results
+
+From the repository root, use a virtual environment with the backend and dataset dependencies installed and the [generated corpus](#synthetic-dataset) available.
+
+```sh
+python -m experiments.scripts.evaluate_regex --dataset data/generated
+```
+
+| Validation result                |     Count |
+| -------------------------------- | --------: |
+| Reports with schema-valid output |   83 / 83 |
+| Matched lesion mentions          | 170 / 170 |
+| Exact current measurements       | 159 / 159 |
+| Exact historical measurements    | 115 / 115 |
+
+The evaluation used normalized reference text and template families shared with training. Evaluation on the reserved test templates and measurement of OCR's impact on extraction remain pending. [Evaluation method and limits](docs/research/baseline-regex.md) · [Recorded metrics](experiments/results/regex-validation.json)
 
 ## Development checks
 
