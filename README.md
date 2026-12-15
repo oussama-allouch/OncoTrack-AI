@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -16,8 +16,9 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Database persistence   | 13 SQLAlchemy models, an initial Alembic migration, and a repeatable demo import from the training split.        |
 | Document processing    | Local TXT and PDF reading, French OCR, and page-local evidence offsets.                                          |
 | Regex extraction       | French lesion, anatomy, date, and measurement extraction with page-local evidence and validation metrics.        |
+| spaCy NER              | Locally trained French entity recognition with structured extraction and held-out patient validation.             |
 
-The web interface displays service health. The document reader and regex extractor are available from the command line. Web upload and RECIST calculations are planned. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 06 verification log](docs/daily_logs/day_06.md)
+The web interface displays service health. The document reader and both extractors are available from the command line. Web upload and RECIST calculations are planned. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 07 verification log](docs/daily_logs/day_07.md)
 
 ## Research specification
 
@@ -213,6 +214,23 @@ python -m experiments.scripts.evaluate_regex --dataset data/generated
 
 The evaluation used normalized reference text and template families shared with training. Evaluation on the reserved test templates and measurement of OCR's impact on extraction remain pending. [Evaluation method and limits](docs/research/baseline-regex.md) · [Recorded metrics](experiments/results/regex-validation.json)
 
+## spaCy NER
+
+Generate the [synthetic corpus](#synthetic-dataset), activate the backend virtual environment, and run these commands from the repository root. The CPU training command writes the model and spaCy corpora locally under `experiments/artifacts/ner/`.
+
+```sh
+python -m pip install --require-hashes -r backend/requirements.txt -r backend/requirements-ner.txt
+python -m experiments.scripts.train_ner --dataset data/generated
+```
+
+From `backend/`, run the saved model on a synthetic training example. The result uses the same extraction schema and evidence coordinates as the regex baseline. The findings remain pending review.
+
+```sh
+python -m app.extraction ../data/synthetic/examples/DOC-P051-E02.txt --ner-model ../experiments/artifacts/ner/model
+```
+
+On 83 synthetic validation reports from 20 patients, the model matched all 1,446 annotated entities by exact label and span (micro F1 of 1.000). All 83 structured outputs passed schema validation. The validation reports share template families with training. [spaCy NER method](docs/research/ner-spacy.md) · [Recorded metrics](experiments/results/ner-validation.json)
+
 ## Development checks
 
 Run the backend commands from `backend/` with its virtual environment available.
@@ -243,7 +261,7 @@ The report templates and simulated scans cover a limited range of clinical phras
 
 ## Résumé en français
 
-OncoTrack AI est un prototype académique consacré à l’analyse intelligente et au suivi longitudinal des comptes rendus oncologiques par NLP, LLM et règles RECIST. Le corpus synthétique reproductible fournit les comptes rendus de test pour la future comparaison des quatre méthodes d’extraction. La migration PostgreSQL et le chargement des observations de la partition d’entraînement sont vérifiés. [Fiche du corpus](data/DATASET_CARD.md) · [Schéma et peuplement](docs/architecture/base-de-donnees.md)
+OncoTrack AI est un prototype académique consacré à l’analyse intelligente et au suivi longitudinal des comptes rendus oncologiques. Deux méthodes locales, Regex et NER spaCy, extraient des observations associées à leur texte source. Le corpus synthétique reproductible permet d’entraîner le modèle et d’évaluer l’extraction sur des patients distincts. [Fiche du corpus](data/DATASET_CARD.md) · [Méthode NER](docs/research/ner-spacy.md)
 
 ## Author
 

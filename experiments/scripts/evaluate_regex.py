@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -104,7 +105,12 @@ def compare_fields(
                 scores[field].compare(None, gold[field])
 
 
-def evaluate(dataset: Path) -> dict:
+def evaluate(
+    dataset: Path,
+    *,
+    method: str = "regex",
+    extractor: Callable[[ProcessedDocument, str], dict] = extract_regex,
+) -> dict:
     manifest = json.loads((dataset / "manifest.json").read_text(encoding="utf-8"))
     split = json.loads((dataset / "splits/validation.json").read_text(encoding="utf-8"))
     allowed = set(split["patient_ids"])
@@ -136,7 +142,7 @@ def evaluate(dataset: Path) -> dict:
             if page.text != row["text"]:
                 raise ValueError(f"Reference text is not normalized: {document_id}")
             document = ProcessedDocument("txt" if is_txt else "pdf", "", (page,))
-            predicted = extract_regex(document, document_id)
+            predicted = extractor(document, document_id)
             validator.validate(predicted)
             for field in DOCUMENT_FIELDS:
                 hits[field] += int(predicted[field] == expected[field])
@@ -152,7 +158,7 @@ def evaluate(dataset: Path) -> dict:
             "Validation annotations do not match the declared patient split"
         )
     return {
-        "method": "regex",
+        "method": method,
         "split": "validation",
         "input": "canonical_reference_text",
         "dataset_version": manifest["dataset_version"],

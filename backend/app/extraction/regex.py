@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from ..document_processing import ProcessedDocument, ProcessedPage
 from . import patterns as rx
+from .entities import EntitySpan
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,16 @@ class Clause:
     ) -> dict:
         start, end = span or (0, len(self.text))
         return page.evidence(self.start + start, self.start + end)
+
+    def entity_spans(
+        self, entities: tuple[EntitySpan, ...], label: str
+    ) -> list[tuple[int, int]]:
+        return [
+            (entity.start - self.start, entity.end - self.start)
+            for entity in entities
+            if entity.label == label
+            and self.start <= entity.start < entity.end <= self.end
+        ]
 
 
 @dataclass(frozen=True)
@@ -44,15 +55,25 @@ def clauses(paragraph: str, offset: int) -> list[Clause]:
     return result
 
 
-def findings(paragraph: list[Clause]) -> list[list[Clause]]:
+def lesion_spans(
+    clause: Clause, entities: tuple[EntitySpan, ...] | None
+) -> list[tuple[int, int]]:
+    if entities is None:
+        return [match.span() for match in rx.LESION.finditer(clause.text)]
+    return clause.entity_spans(entities, "LESION")
+
+
+def findings(
+    paragraph: list[Clause], entities: tuple[EntitySpan, ...] | None = None
+) -> list[list[Clause]]:
     groups: list[list[Clause]] = []
     current: list[Clause] = []
     for clause in paragraph:
         text = clause.text
-        lesion = rx.LESION.search(text)
-        if lesion and not rx.HEADER.match(text):
+        anchors = lesion_spans(clause, entities)
+        if anchors and not rx.HEADER.match(text):
             generic_negation = rx.NEGATED.search(
-                text[: lesion.start()]
+                text[: anchors[0][0]]
             ) and not rx.ABSENT.search(text)
             generic_summary = rx.NEW.search(text) and not (
                 rx.ORGAN.search(text)
@@ -74,12 +95,25 @@ def findings(paragraph: list[Clause]) -> list[list[Clause]]:
 
 
 def extract_measurements(
-    page: ProcessedPage, clause: Clause, organ: str
+    page: ProcessedPage,
+    clause: Clause,
+    organ: str,
+    entities: tuple[EntitySpan, ...] | None = None,
 ) -> list[Measurement]:
     measurements = []
     tokens = list(rx.MEASUREMENT.finditer(clause.text))
+    if entities is not None:
+        values = set(clause.entity_spans(entities, "MEASUREMENT"))
+        units = set(clause.entity_spans(entities, "UNIT"))
     left = 0
     for index, token in enumerate(tokens):
+        if entities is not None and (
+            token.span("value") not in values
+            or token.span("unit") not in units
+            or (token["first"] and token.span("first") not in values)
+        ):
+            left = token.end()
+            continue
         right = (
             tokens[index + 1].start() if index + 1 < len(tokens) else len(clause.text)
         )
@@ -154,17 +188,48 @@ def choose_measurement(candidates: list[Measurement], organ: str) -> Measurement
     return None
 
 
-def observation(page: ProcessedPage, group: list[Clause], lesion_number: int) -> dict:
+def anatomy(
+    page: ProcessedPage, heading: Clause, entities: tuple[EntitySpan, ...] | None
+) -> tuple[str, dict]:
+    evidence = {}
+    organ = "unknown"
+    if entities is None:
+        if match := rx.ORGAN.search(heading.text):
+            organ = match.lastgroup
+            evidence["organ"] = heading.evidence(page, match.span())
+        if match := rx.LOCATION.search(heading.text):
+            evidence["location"] = heading.evidence(page, match.span())
+    else:
+        for start, end in heading.entity_spans(entities, "ORGAN"):
+            if match := rx.ORGAN.fullmatch(heading.text[start:end]):
+                organ = match.lastgroup
+                evidence["organ"] = heading.evidence(page, (start, end))
+                break
+        if organ == "unknown":
+            for start, end in heading.entity_spans(entities, "LESION"):
+                match = rx.ORGAN.fullmatch(heading.text[start:end])
+                if match and match.lastgroup == "lymph_node":
+                    organ = "lymph_node"
+                    evidence["organ"] = heading.evidence(page, (start, end))
+                    break
+        locations = heading.entity_spans(entities, "ANATOMICAL_LOCATION")
+        if locations:
+            evidence["location"] = heading.evidence(page, locations[0])
+    return organ, evidence
+
+
+def observation(
+    page: ProcessedPage,
+    group: list[Clause],
+    lesion_number: int,
+    entities: tuple[EntitySpan, ...] | None = None,
+) -> dict:
     heading = group[0]
     evidence = {"mention": page.evidence(heading.start, group[-1].end)}
     reasons = set()
-    organ_match = rx.ORGAN.search(heading.text)
-    organ = organ_match.lastgroup if organ_match else "unknown"
-    if organ_match:
-        evidence["organ"] = heading.evidence(page, organ_match.span())
-    location = rx.LOCATION.search(heading.text)
-    if location:
-        evidence["location"] = heading.evidence(page, location.span())
+    organ, anatomical_evidence = anatomy(page, heading, entities)
+    evidence.update(anatomical_evidence)
+    location = evidence.get("location")
     identifier = rx.REPORTED_ID.search(heading.text)
     if identifier:
         evidence["reported_lesion_id"] = heading.evidence(page, identifier.span())
@@ -178,9 +243,11 @@ def observation(page: ProcessedPage, group: list[Clause], lesion_number: int) ->
         reasons.add("unknown_lesion_type")
 
     candidates = [
-        item for clause in group for item in extract_measurements(page, clause, organ)
+        item
+        for clause in group
+        for item in extract_measurements(page, clause, organ, entities)
     ]
-    if sum(1 for _ in rx.LESION.finditer(heading.text)) > 1:
+    if len(lesion_spans(heading, entities)) > 1:
         candidates = []
         reasons.add("ambiguous_association")
 
@@ -220,7 +287,7 @@ def observation(page: ProcessedPage, group: list[Clause], lesion_number: int) ->
         "lesion_id": f"L{lesion_number:03d}",
         "reported_lesion_id": identifier["value"] if identifier else None,
         "organ": organ,
-        "location": location[0] if location else None,
+        "location": location["text"] if location else None,
         "lesion_type": lesion_type,
         "presence": presence,
         "source_evidence": evidence,
@@ -253,11 +320,22 @@ def parse_date(value: str) -> str | None:
 
 def extract_regex(document: ProcessedDocument, document_id: str) -> dict:
     """Return a Day 02 extraction result from the document's normalized pages."""
+    return extract_structured(document, document_id)
+
+
+def extract_structured(
+    document: ProcessedDocument,
+    document_id: str,
+    entities: dict[int | None, tuple[EntitySpan, ...]] | None = None,
+) -> dict:
+    """Associate page-local findings, using labeled spans when supplied."""
     if not document_id.strip():
         raise ValueError("document_id must identify the source document")
     metadata = {"patient_id": {}, "exam_date": {}, "new_lesions": {}}
     lesions = []
     for page in document.pages:
+        spans = entities.get(page.page, ()) if entities is not None else None
+        dates = {(span.start, span.end) for span in spans or () if span.label == "DATE"}
         page_groups = []
         previous_ocr_heading = None
         for match in rx.PATIENT.finditer(page.text):
@@ -265,6 +343,8 @@ def extract_regex(document: ProcessedDocument, document_id: str) -> dict:
                 *match.span("value")
             )
         for match in rx.EXAM_DATE.finditer(page.text):
+            if spans is not None and match.span("value") not in dates:
+                continue
             if parsed := parse_date(match["value"]):
                 metadata["exam_date"][parsed] = page.evidence(*match.span("value"))
         for paragraph in rx.PARAGRAPH.finditer(page.text):
@@ -291,7 +371,7 @@ def extract_regex(document: ProcessedDocument, document_id: str) -> dict:
                 previous_ocr_heading = None
                 continue
 
-            groups = findings(parts)
+            groups = findings(parts, spans)
             page_groups.extend(groups)
             previous_ocr_heading = None
             if page.source == "ocr" and groups:
@@ -304,7 +384,7 @@ def extract_regex(document: ProcessedDocument, document_id: str) -> dict:
                     previous_ocr_heading = last
 
         for group in page_groups:
-            lesions.append(observation(page, group, len(lesions) + 1))
+            lesions.append(observation(page, group, len(lesions) + 1, spans))
 
     repeated_locations = Counter(
         (lesion["organ"], lesion["location"])

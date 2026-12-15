@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 06 — Regex extraction baseline. Completed on 2026-12-14. The extractor produces evidence-backed JSON for dates, anatomy, and current and historical lesion measurements.
+Day 07 — Medical NLP and NER. Completed on 2026-12-15. The trained French spaCy model can be run from the extraction CLI to produce evidence-backed JSON.
 
 ## Completed
 
@@ -16,12 +16,13 @@ Day 06 — Regex extraction baseline. Completed on 2026-12-14. The extractor pro
 - Added 13 SQLAlchemy models and Alembic revision `0001`. Loaded 60 training patients, 246 examinations, 246 documents, 126 lesions and 509 observations. [Database design and commands](docs/architecture/base-de-donnees.md)
 - Added local TXT and PDF processing, per-page OCR, and normalized evidence offsets with reference lines in the raw text. [Document processing](docs/architecture/traitement-documents.md)
 - Added the local French regex extractor, validation evaluator, and reproducible results on the 83 validation reports. [Regex method and metrics](docs/research/baseline-regex.md)
+- Added strict spaCy corpus preparation, CPU training, and structured extraction from predicted entities. [NER method and demonstration](docs/research/ner-spacy.md)
 
 ## Test status
 
-- The regex evaluation returned 83 schema-valid reports, 170 matched lesion mentions, and exact matches for 159 current and 115 historical measurements on validation reference text.
+- The spaCy model matched 1,446 of 1,446 gold entities on validation reference text. Both extractors returned 83 schema-valid reports, 170 matched lesion mentions, and exact matches for 159 current and 115 historical measurements. [NER validation metrics](experiments/results/ner-validation.json)
 - The CLI produced valid extraction JSON for the three committed TXT, digital PDF, and OCR samples. The Day 05 mixed PDF test continues to use a real French Tesseract installation.
-- All 55 tests passed, including 21 regex extraction tests and two evaluator tests. Ruff, ESLint, Prettier, and the Vite build passed.
+- All 59 tests passed, including PostgreSQL integration, French Tesseract OCR, and four tests for NER preparation and association. Ruff passed.
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -29,7 +30,7 @@ Day 06 — Regex extraction baseline. Completed on 2026-12-14. The extractor pro
 ## Known issues and pending work
 
 - The Windows Virtual Machine Platform is disabled. Verify the Compose stack on a host with a working Linux container engine. Clean-environment deployment validation remains scheduled for Day 19.
-- The five report templates and simulated scans have limited diversity. The initial regex scores use validation text from the training template families. Held-out test performance, clinical validity, and OCR impact on extraction remain unmeasured.
+- The five report templates and simulated scans have limited diversity. The regex and NER scores use validation text from the training template families. Held-out test performance, clinical validity, and OCR impact on extraction remain unmeasured.
 - HTTP document ingestion, the other extraction methods, the dashboard, and final scientific evaluation remain scheduled for later days.
 
 ## Technical decisions
@@ -43,7 +44,8 @@ Day 06 — Regex extraction baseline. Completed on 2026-12-14. The extractor pro
 - Use composite foreign keys to enforce patient and examination consistency. Store synthetic measurements and reference text with distinct provenance and keep them pending review.
 - Retain the raw text for each page and use normalized page offsets for evidence. Prefer the PDF text layer when it contains usable text, and enable full-page OCR explicitly when a text layer is incomplete.
 - Extract temporal roles from the surrounding text and use explicit millimeter or centimeter units. Score validation fields using lesion mentions with unique overlapping evidence on the same page.
+- Keep the spaCy dependency optional and the trained model local. Verify entity recognition by exact label and page-local offsets, and use the same schema and validation evaluator for structured extraction with either method.
 
 ## Next task
 
-Day 07 — Medical NLP and NER. Prepare the NER data, train and evaluate a lightweight model, and document a working demonstration once requested.
+Day 08 — LLM extraction, once requested.

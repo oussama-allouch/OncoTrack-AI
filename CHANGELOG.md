@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 07 — 2026-12-15
+
+- Added training for a French spaCy NER model with seven annotation labels and patient-disjoint validation.
+- Added an optional NER mode to the extraction CLI. It links predicted entities to structured findings and their source evidence.
+- Published reproducible validation metrics for exact entity spans and structured extraction on 83 synthetic reports.
+
 ## Day 06 — 2026-12-14
 
 - Added a French regex extractor and CLI for report metadata, lesion anatomy, and current or historical measurements in millimeters.

@@ -1,0 +1,226 @@
+{
+  "model": {
+    "library": "spaCy",
+    "version": "3.8.21",
+    "language": "fr",
+    "components": [
+      "ner"
+    ],
+    "seed": 7,
+    "epochs": 12,
+    "batch_size": 16,
+    "dropout": 0.2
+  },
+  "preparation": {
+    "train": {
+      "patients": 60,
+      "reports": 246,
+      "entities_by_label": {
+        "ANATOMICAL_LOCATION": 509,
+        "DATE": 246,
+        "LESION": 731,
+        "MEASUREMENT": 826,
+        "ORGAN": 533,
+        "TEMPORAL_REFERENCE": 676,
+        "UNIT": 826
+      }
+    },
+    "validation": {
+      "patients": 20,
+      "reports": 83,
+      "entities_by_label": {
+        "ANATOMICAL_LOCATION": 170,
+        "DATE": 83,
+        "LESION": 245,
+        "MEASUREMENT": 274,
+        "ORGAN": 176,
+        "TEMPORAL_REFERENCE": 224,
+        "UNIT": 274
+      }
+    }
+  },
+  "entity_metrics": {
+    "micro": {
+      "tp": 1446,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "by_label": {
+      "ANATOMICAL_LOCATION": {
+        "tp": 170,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DATE": {
+        "tp": 83,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "LESION": {
+        "tp": 245,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MEASUREMENT": {
+        "tp": 274,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ORGAN": {
+        "tp": 176,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TEMPORAL_REFERENCE": {
+        "tp": 224,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "UNIT": {
+        "tp": 274,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "structured_extraction": {
+    "method": "spacy_ner",
+    "split": "validation",
+    "input": "canonical_reference_text",
+    "dataset_version": "0.1.0",
+    "seed": 20261211,
+    "patients": 20,
+    "reports": 83,
+    "schema_valid_reports": 83,
+    "document_fields": {
+      "patient_id": {
+        "correct": 83,
+        "accuracy": 1.0
+      },
+      "exam_date": {
+        "correct": 83,
+        "accuracy": 1.0
+      },
+      "new_lesions": {
+        "correct": 83,
+        "accuracy": 1.0
+      }
+    },
+    "lesion_mentions": {
+      "tp": 170,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lesion_fields": {
+      "organ": {
+        "tp": 170,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "location": {
+        "tp": 170,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "presence": {
+        "tp": 170,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "lesion_type": {
+        "tp": 53,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "reported_lesion_id": {
+        "tp": 110,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "current_size_mm": {
+        "tp": 159,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "previous_size_mm": {
+        "tp": 115,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "current_axis": {
+        "tp": 159,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "previous_axis": {
+        "tp": 115,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "measurement_mae_mm": {
+      "current_size_mm": {
+        "paired_values": 159,
+        "mae_mm": 0.0
+      },
+      "previous_size_mm": {
+        "paired_values": 115,
+        "mae_mm": 0.0
+      }
+    }
+  }
+}
