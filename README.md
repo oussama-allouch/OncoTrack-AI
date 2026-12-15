@@ -16,7 +16,7 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Database persistence   | 13 SQLAlchemy models, an initial Alembic migration, and a repeatable demo import from the training split.        |
 | Document processing    | Local TXT and PDF reading, French OCR, and page-local evidence offsets.                                          |
 | Regex extraction       | French lesion, anatomy, date, and measurement extraction with page-local evidence and validation metrics.        |
-| spaCy NER              | Locally trained French entity recognition with structured extraction and held-out patient validation.             |
+| spaCy NER              | Locally trained French entity recognition with structured extraction and held-out patient validation.            |
 
 The web interface displays service health. The document reader and both extractors are available from the command line. Web upload and RECIST calculations are planned. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 07 verification log](docs/daily_logs/day_07.md)
 
@@ -223,11 +223,18 @@ python -m pip install --require-hashes -r backend/requirements.txt -r backend/re
 python -m experiments.scripts.train_ner --dataset data/generated
 ```
 
-From `backend/`, run the saved model on a synthetic training example. The result uses the same extraction schema and evidence coordinates as the regex baseline. The findings remain pending review.
+From `backend/`, run the saved model on a [synthetic PDF from the training split](data/synthetic/examples/DOC-P014-E02.pdf). The result uses the same extraction schema and evidence coordinates as the regex baseline.
 
 ```sh
-python -m app.extraction ../data/synthetic/examples/DOC-P051-E02.txt --ner-model ../experiments/artifacts/ner/model
+python -m app.extraction ../data/synthetic/examples/DOC-P014-E02.pdf --ner-model ../experiments/artifacts/ner/model
 ```
+
+| Reported lesion | Presence  | Current size | Previous size |
+| --------------- | --------- | -----------: | ------------: |
+| `R2`            | `present` |        17 mm |         17 mm |
+| `R1`            | `absent`  |       `null` |         45 mm |
+
+The report describes `R1` as having disappeared and still provides its previous measurement. The evidence for that measurement uses offsets 436–473 (end exclusive) in the normalized text of page 1. The output has `validation_status: pending` for human review.
 
 On 83 synthetic validation reports from 20 patients, the model matched all 1,446 annotated entities by exact label and span (micro F1 of 1.000). All 83 structured outputs passed schema validation. The validation reports share template families with training. [spaCy NER method](docs/research/ner-spacy.md) · [Recorded metrics](experiments/results/ner-validation.json)
 
