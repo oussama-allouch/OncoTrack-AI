@@ -256,7 +256,18 @@ Set-Content -LiteralPath $sample -Encoding Ascii -Value 'Nodule pulmonaire mesur
 python -m app.extraction $sample --llm
 ```
 
-The short example produced a current size of 12 mm with Qwen2.5-3B-Instruct Q4_K_M. To try a complete synthetic report, use `../data/synthetic/examples/DOC-P051-E02.txt` in place of `$sample`.
+With Qwen2.5-3B-Instruct Q4_K_M, the short example produced this excerpt from `lesions[0]`.
+
+```json
+{
+  "organ": "lung",
+  "current_size_mm": 12.0,
+  "current_axis": "unknown",
+  "requires_review": true
+}
+```
+
+`source_evidence.current_size_mm` locates the measurement in the normalized report. The sample gives a size but leaves the measurement axis unspecified, so the result flags the lesion for review. To try a complete synthetic report, use `../data/synthetic/examples/DOC-P051-E02.txt` in place of `$sample`.
 
 This mode sends normalized page text to the loopback server. Pydantic checks the draft, then the extractor resolves exact quotes and checks each cited size against its value and unit. Fields without citations remain unknown. A valid output uses the shared schema and remains pending human review. The command reports invalid responses on standard error. Regex remains the default CLI mode. [Configuration, checks, and limits](docs/research/extraction-llm.md)
 
