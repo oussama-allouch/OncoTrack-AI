@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 08 — 2026-12-16
+
+- Added an optional structured LLM mode to the extraction CLI with a configurable local model, endpoint, and timeout.
+- Added strict Pydantic validation, exact page-local evidence resolution, measurement checks, and explicit failure paths.
+- Added integration tests for the local HTTP interface, extraction, and abstention. Documented the local model checks and their limitations.
+
 ## Day 07 — 2026-12-15
 
 - Added training for a French spaCy NER model with seven annotation labels and patient-disjoint validation.

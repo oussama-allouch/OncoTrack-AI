@@ -1,11 +1,14 @@
 import argparse
 import json
 import sys
+from os import getenv
 from pathlib import Path
 
 import pymupdf
 
 from ..document_processing import process_document
+from .llm import extract_llm
+from .llm_client import DEFAULT_URL, LocalLlmClient
 from .ner import extract_ner
 from .regex import extract_regex
 
@@ -20,8 +23,12 @@ def main() -> None:
     )
     parser.add_argument("--ocr-language", default="fra")
     parser.add_argument("--force-ocr", action="store_true")
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--ner-model", type=Path, help="Path to a trained spaCy NER model"
+    )
+    mode.add_argument(
+        "--llm", action="store_true", help="Extract with a configured local LLM"
     )
     args = parser.parse_args()
     pymupdf.set_messages(stream=sys.stderr)
@@ -30,7 +37,14 @@ def main() -> None:
             args.document, ocr_language=args.ocr_language, force_ocr=args.force_ocr
         )
         document_id = args.document_id or args.document.stem
-        if args.ner_model is None:
+        if args.llm:
+            client = LocalLlmClient(
+                model=getenv("ONCOTRACK_LLM_MODEL", ""),
+                url=getenv("ONCOTRACK_LLM_URL", DEFAULT_URL),
+                timeout=float(getenv("ONCOTRACK_LLM_TIMEOUT", "120")),
+            )
+            result = extract_llm(document, document_id, client)
+        elif args.ner_model is None:
             result = extract_regex(document, document_id)
         else:
             try:
