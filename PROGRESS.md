@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 08 — Structured LLM extraction. Completed on 2026-12-16. The extraction CLI can use a configured local model and validate its draft before emitting evidence-backed JSON.
+Day 09 — Medical knowledge retrieval. Completed on 2026-12-17. The CLI can search a curated RECIST corpus and use the retrieved context in local LLM extraction.
 
 ## Completed
 
@@ -18,12 +18,15 @@ Day 08 — Structured LLM extraction. Completed on 2026-12-16. The extraction CL
 - Added the local French regex extractor, validation evaluator, and reproducible results on the 83 validation reports. [Regex method and metrics](docs/research/baseline-regex.md)
 - Added strict spaCy corpus preparation, CPU training, and structured extraction from predicted entities. [NER method and demonstration](docs/research/ner-spacy.md)
 - Added a local LLM client, a French extraction prompt, strict Pydantic models, and verification of reported measurements and quotes against the source. [LLM extraction method](docs/research/extraction-llm.md)
+- Added a curated French corpus, local embeddings, FAISS search, and a citation envelope for RAG extraction. [Retrieval and citations](docs/research/rag.md)
 
 ## Test status
 
 - The spaCy model matched 1,446 of 1,446 gold entities on validation reference text. Both extractors returned 83 schema-valid reports, 170 matched lesion mentions, and exact matches for 159 current and 115 historical measurements. [NER validation metrics](experiments/results/ner-validation.json)
 - The CLI produced valid extraction JSON for the three committed TXT, digital PDF, and OCR samples. The Day 05 mixed PDF test continues to use a real French Tesseract installation.
-- All 78 tests passed, including PostgreSQL integration, French Tesseract OCR, and 19 LLM cases covering the CLI, local HTTP protocol, validation and abstention. The regex validation file was reproduced byte for byte.
+- The retrieval check returned the expected section first for 7 of 9 authored queries and within the top three for 8 of 9. [Day 09 verification log](docs/daily_logs/day_09.md)
+- Local RAG inference retained a 12 mm measurement from a synthetic TXT and returned three traceable references alongside a schema-valid extraction.
+- All 84 tests passed with PostgreSQL and French OCR enabled, including six new retrieval and grounding cases. The Day 06 regex metrics remained byte-identical.
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -33,7 +36,8 @@ Day 08 — Structured LLM extraction. Completed on 2026-12-16. The extraction CL
 - The Windows Virtual Machine Platform is disabled. Verify the Compose stack on a host with a working Linux container engine. Clean-environment deployment validation remains scheduled for Day 19.
 - The five report templates and simulated scans have limited diversity. The regex and NER scores use validation text from the training template families. Held-out test performance, clinical validity, and OCR impact on extraction remain unmeasured.
 - The LLM requires a separately running loopback server with structured-output support. Its quality on complete reports remains model dependent. [Day 08 smoke checks](docs/daily_logs/day_08.md)
-- HTTP document ingestion, retrieval, the dashboard, and final scientific evaluation remain scheduled for later days.
+- The RAG corpus covers a limited set of RECIST topics. Its impact on report extraction accuracy remains to be measured.
+- HTTP document ingestion, the dashboard, and final scientific evaluation remain scheduled for later days.
 
 ## Technical decisions
 
@@ -48,7 +52,8 @@ Day 08 — Structured LLM extraction. Completed on 2026-12-16. The extraction CL
 - Extract temporal roles from the surrounding text and use explicit millimeter or centimeter units. Score validation fields using lesion mentions with unique overlapping evidence on the same page.
 - Keep the spaCy dependency optional and the trained model local. Verify entity recognition by exact label and page-local offsets, and use the same schema and validation evaluator for structured extraction with either method.
 - Resolve model-proposed excerpts into application-owned evidence spans, abstain from uncited values, and keep accepted LLM findings pending human review.
+- Build the knowledge index in memory from versioned French summaries and a local embedding model. Return reference passages alongside the report extraction so each retains its own provenance.
 
 ## Next task
 
-Day 09 — Medical RAG pipeline, once requested.
+Day 10 — Validation and explainability, once requested.

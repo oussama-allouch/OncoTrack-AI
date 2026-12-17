@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 09 — 2026-12-17
+
+- Added a curated French RECIST knowledge base with nine passages linked to their publications and sections.
+- Added local multilingual embeddings, an exact FAISS search CLI, and a retrieval relevance check.
+- Added a RAG extraction mode that returns the existing report schema with the references supplied to the model.
+
 ## Day 08 — 2026-12-16
 
 - Added an optional structured LLM mode to the extraction CLI with a configurable local model, endpoint, and timeout.

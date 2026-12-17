@@ -30,6 +30,11 @@ def main() -> None:
     mode.add_argument(
         "--llm", action="store_true", help="Extract with a configured local LLM"
     )
+    mode.add_argument(
+        "--rag-model",
+        type=Path,
+        help="Extract with a local LLM and Model2Vec retrieval",
+    )
     args = parser.parse_args()
     pymupdf.set_messages(stream=sys.stderr)
     try:
@@ -37,13 +42,24 @@ def main() -> None:
             args.document, ocr_language=args.ocr_language, force_ocr=args.force_ocr
         )
         document_id = args.document_id or args.document.stem
-        if args.llm:
+        if args.llm or args.rag_model is not None:
             client = LocalLlmClient(
                 model=getenv("ONCOTRACK_LLM_MODEL", ""),
                 url=getenv("ONCOTRACK_LLM_URL", DEFAULT_URL),
                 timeout=float(getenv("ONCOTRACK_LLM_TIMEOUT", "120")),
             )
-            result = extract_llm(document, document_id, client)
+            retrieve = None
+            if args.rag_model is not None:
+                try:
+                    from ..knowledge.retrieval import KnowledgeIndex
+                except ModuleNotFoundError as error:
+                    if error.name not in {"faiss", "model2vec", "numpy"}:
+                        raise
+                    raise ValueError(
+                        "Install backend/requirements-rag.txt to use retrieval"
+                    ) from error
+                retrieve = KnowledgeIndex.from_model(args.rag_model).search
+            result = extract_llm(document, document_id, client, retrieve=retrieve)
         elif args.ner_model is None:
             result = extract_regex(document, document_id)
         else:

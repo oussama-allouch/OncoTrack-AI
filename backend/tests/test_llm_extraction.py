@@ -268,3 +268,53 @@ def test_cli_preserves_explicit_abstention(tmp_path, monkeypatch, server):
 def test_llm_rejects_nonlocal_destination():
     with pytest.raises(LlmExtractionError, match="loopback"):
         LocalLlmClient("local-test", "http://example.org/v1")
+
+
+def test_rag_injects_curated_context_and_returns_application_citations(
+    report, draft, server
+):
+    url, state = server
+    state["response"] = completion(draft)
+    citation = {
+        "chunk_id": "recist/axes/0",
+        "heading": "Axes",
+        "text": "Utiliser le petit axe pour un ganglion.",
+        "url": "https://recist.eortc.org/recist-1-1/",
+        "similarity": 0.5,
+    }
+    retrieve = Mock(return_value=[citation])
+    result = extract_llm(
+        report, "DEMO", LocalLlmClient("local-test", url, 5), retrieve=retrieve
+    )
+    retrieve.assert_called_once_with("\n".join(page.text for page in report.pages))
+    payload = state["request"][1]
+    context = json.loads(payload["messages"][0]["content"].splitlines()[-1])
+    assert context == [{key: citation[key] for key in ("chunk_id", "heading", "text")}]
+    assert (
+        json.loads(payload["messages"][1]["content"])[0]["text"] == report.pages[0].text
+    )
+    assert result["knowledge_citations"] == [citation]
+    assert (
+        result["extraction"]["lesions"][0]["source_evidence"]["current_size_mm"]["text"]
+        == "1,2 cm"
+    )
+    assert result["extraction"]["validation_status"] == "pending"
+
+
+def test_rag_rejects_quotes_present_only_in_knowledge_context(report, draft):
+    lesion = draft["lesions"][0]
+    lesion["current_size_mm"] = 15
+    lesion["source_evidence"]["current_size_mm"] = quote("15 mm")
+    client = Mock(spec=LocalLlmClient)
+    client.complete.return_value = json.dumps(draft)
+    citations = [
+        {
+            "chunk_id": "recist/ganglions/0",
+            "heading": "Ganglions",
+            "text": "Seuil de 15 mm.",
+        }
+    ]
+    with pytest.raises(
+        LlmExtractionError, match="unique source quote for current_size_mm"
+    ):
+        extract_llm(report, "DEMO", client, retrieve=lambda _: citations)

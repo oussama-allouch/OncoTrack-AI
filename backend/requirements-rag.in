@@ -1,0 +1,3 @@
+-c requirements.txt
+faiss-cpu==1.16.1
+model2vec==0.13.0

@@ -1,6 +1,7 @@
 """Extract a structured draft and resolve its quotes against normalized pages."""
 
 import json
+from collections.abc import Callable
 from decimal import Decimal
 
 from pydantic import ValidationError
@@ -42,6 +43,13 @@ Exemple fictif pour le texte TXT « Masse hépatique de 9 mm. »
 "mention":{"page":null,"text":"Masse hépatique de 9 mm."},
 "organ":{"page":null,"text":"hépatique"},
 "current_size_mm":{"page":null,"text":"9 mm"}}}],"source_evidence":{}}"""
+KNOWLEDGE_PROMPT = """
+
+Les références documentaires ci-dessous éclairent le vocabulaire médical. Cite uniquement
+des extraits des pages du message utilisateur dans source_evidence. Laisse inconnue toute
+valeur absente de ces pages, y compris lorsqu'une référence donne un seuil ou un axe.
+Conserve le schéma JSON demandé.
+Références documentaires en JSON\n"""
 
 
 def resolve_quote(
@@ -149,9 +157,13 @@ def ground_lesion(
 
 
 def extract_llm(
-    document: ProcessedDocument, document_id: str, client: LocalLlmClient
+    document: ProcessedDocument,
+    document_id: str,
+    client: LocalLlmClient,
+    *,
+    retrieve: Callable[[str], list[dict]] | None = None,
 ) -> dict:
-    """Return a grounded Day 02 extraction result or fail the whole attempt."""
+    """Extract grounded findings, with a citation envelope when retrieval is enabled."""
     if not document_id.strip():
         raise LlmExtractionError("document_id must identify the source document")
     pages = {page.page: page for page in document.pages if page.text.strip()}
@@ -161,15 +173,19 @@ def extract_llm(
         raise LlmExtractionError(
             f"LLM extraction accepts at most {MAX_INPUT_CHARACTERS} text characters"
         )
+    report_pages = [{"page": page.page, "text": page.text} for page in pages.values()]
+    citations = None
+    prompt = SYSTEM_PROMPT
+    if retrieve is not None:
+        citations = retrieve("\n".join(page.text for page in pages.values()))
+        context = [
+            {key: citation[key] for key in ("chunk_id", "heading", "text")}
+            for citation in citations
+        ]
+        prompt += KNOWLEDGE_PROMPT + json.dumps(context, ensure_ascii=False)
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {
-            "role": "user",
-            "content": json.dumps(
-                [{"page": page.page, "text": page.text} for page in pages.values()],
-                ensure_ascii=False,
-            ),
-        },
+        {"role": "system", "content": prompt},
+        {"role": "user", "content": json.dumps(report_pages, ensure_ascii=False)},
     ]
     raw = client.complete(messages, ReportDraft.model_json_schema())
     try:
@@ -187,7 +203,7 @@ def extract_llm(
     evidence, unsupported = ground_fields(values, draft.source_evidence, pages)
     for field in unsupported:
         values[field] = None
-    return {
+    extraction = {
         "schema_version": "0.1.0",
         "document_id": document_id,
         **values,
@@ -198,3 +214,6 @@ def extract_llm(
         "validation_status": "pending",
         "source_evidence": evidence,
     }
+    if citations is None:
+        return extraction
+    return {"extraction": extraction, "knowledge_citations": citations}

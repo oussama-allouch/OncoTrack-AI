@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -18,8 +18,9 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Regex extraction       | French lesion, anatomy, date, and measurement extraction with page-local evidence and validation metrics.        |
 | spaCy NER              | Locally trained French entity recognition with structured extraction and held-out patient validation.            |
 | Local LLM extraction   | Optional structured output from a local model, with Pydantic validation and checked source citations.            |
+| Medical retrieval      | French RECIST summaries, local embeddings, FAISS search, and traceable references in the RAG mode.               |
 
-The web interface displays service health. The document reader and all three extractors are available from the command line. Web upload and RECIST calculations are planned. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 08 verification log](docs/daily_logs/day_08.md)
+The web interface displays service health. Document reading, extraction, and knowledge retrieval are available from the command line. Web upload and RECIST calculations are planned. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 09 verification log](docs/daily_logs/day_09.md)
 
 ## Research specification
 
@@ -271,6 +272,24 @@ With Qwen2.5-3B-Instruct Q4_K_M, the short example produced this excerpt from `l
 
 This mode sends normalized page text to the loopback server. Pydantic checks the draft, then the extractor resolves exact quotes and checks each cited size against its value and unit. Fields without citations remain unknown. A valid output uses the shared schema and remains pending human review. The command reports invalid responses on standard error. Regex remains the default CLI mode. [Configuration, checks, and limits](docs/research/extraction-llm.md)
 
+## RECIST knowledge retrieval
+
+Install the optional retrieval dependencies and download the pinned embedding model from the repository root. [Setup commands](docs/research/rag.md#installation)
+
+From `backend/`, query the curated RECIST corpus with local embeddings and FAISS.
+
+```sh
+python -m app.knowledge "Quel diamètre utiliser quand des adénopathies confluent ?" --model ../experiments/artifacts/rag/potion-multilingual-128M
+```
+
+With the local LLM running and `$sample` set as in the example above, run extraction with retrieval.
+
+```powershell
+python -m app.extraction $sample --rag-model ../experiments/artifacts/rag/potion-multilingual-128M
+```
+
+The `extraction` object follows the shared schema. `knowledge_citations` lists the excerpts supplied to the LLM and includes each publication URL and section locator. Patient findings are still grounded in the report's `source_evidence`. [Corpus and verification](docs/research/rag.md)
+
 ## Development checks
 
 Run the backend commands from `backend/` with its virtual environment available.
@@ -301,7 +320,7 @@ The report templates and simulated scans cover a limited range of clinical phras
 
 ## Résumé en français
 
-OncoTrack AI est un prototype académique consacré à l’analyse intelligente et au suivi longitudinal des comptes rendus oncologiques. Les modes Regex, NER spaCy et LLM local extraient des observations associées à leur texte source. Le corpus synthétique reproductible permet d’évaluer l’extraction sur des patients distincts. [Fiche du corpus](data/DATASET_CARD.md) · [Extraction LLM](docs/research/extraction-llm.md)
+OncoTrack AI est un prototype académique consacré à l’analyse et au suivi longitudinal des comptes rendus oncologiques. Les modes Regex, NER spaCy et LLM local extraient des observations associées à leur texte source. Le mode RAG fournit au LLM des passages RECIST avec leurs références. Le corpus synthétique reproductible permet d’évaluer l’extraction sur des patients distincts. [Fiche du corpus](data/DATASET_CARD.md) · [Pipeline RAG](docs/research/rag.md)
 
 ## Author
 
