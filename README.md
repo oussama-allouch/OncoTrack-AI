@@ -288,7 +288,18 @@ With the local LLM running and `$sample` set as in the example above, run extrac
 python -m app.extraction $sample --rag-model ../experiments/artifacts/rag/potion-multilingual-128M
 ```
 
-The `extraction` object follows the shared schema. `knowledge_citations` lists the excerpts supplied to the LLM and includes each publication URL and section locator. Patient findings are still grounded in the report's `source_evidence`. [Corpus and verification](docs/research/rag.md)
+The `extraction` object follows the shared schema, and `source_evidence` points to passages in the patient report. The same response lists the references supplied to the model in `knowledge_citations`. The 12 mm example returned this citation excerpt.
+
+```json
+{
+  "chunk_id": "recist-2009/axes/0",
+  "heading": "Axes et mesures des lésions non ganglionnaires",
+  "locator": "Sections 3.1.1 et 4.2",
+  "url": "https://recist.eortc.org/recist/wp-content/uploads/sites/14/2025/12/RECISTGuidelines.pdf"
+}
+```
+
+Use `locator` to find the relevant sections in the publication. [Corpus and verification](docs/research/rag.md)
 
 ## Development checks
 
