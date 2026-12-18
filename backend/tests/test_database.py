@@ -32,6 +32,32 @@ from app.models import (
     User,
 )
 from app.seed import seed_demo
+from app.document_processing import process_bytes
+from app.extraction import extract_regex
+from app.extraction.validation import validate_extraction
+from app.extraction.validation_audit import record_validation
+
+
+def test_validation_audit_records_provenance_without_report_text(migrated):
+    document = process_bytes(b"Patient P001. Nodule pulmonaire de 12 mm.", "audit.txt")
+    extraction = extract_regex(document, "DEMO")
+    accepted = validate_extraction(document, extraction, "DEMO")
+    accepted_id = record_validation(migrated, accepted)
+    extraction["lesions"][0]["current_size_mm"] = 99
+    rejected = validate_extraction(document, extraction, "DEMO")
+    rejected_id = record_validation(migrated, rejected)
+    with Session(migrated) as session:
+        first, second = (
+            session.get(AuditLog, key) for key in (accepted_id, rejected_id)
+        )
+        assert first.action == second.action == "validate_extraction"
+        assert first.entity_key == second.entity_key == document.sha256
+        assert first.created_at is not None and first.actor_user_id is None
+        assert first.details["status"] == "review_required"
+        assert second.details["status"] == "invalid"
+        assert second.details["issue_counts"]["measurement_mismatch"] == 1
+        assert first.details["extraction_sha256"] != second.details["extraction_sha256"]
+        assert "P001" not in json.dumps(first.details)
 
 
 @pytest.fixture

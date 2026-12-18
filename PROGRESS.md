@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 09 — Medical knowledge retrieval. Completed on 2026-12-17. The CLI can search a curated RECIST corpus and use the retrieved context in local LLM extraction.
+Day 10 — Extraction validation and provenance. Completed on 2026-12-18. The CLI can check an extraction against its normalized source and record a validation event.
 
 ## Completed
 
@@ -19,6 +19,7 @@ Day 09 — Medical knowledge retrieval. Completed on 2026-12-17. The CLI can sea
 - Added strict spaCy corpus preparation, CPU training, and structured extraction from predicted entities. [NER method and demonstration](docs/research/ner-spacy.md)
 - Added a local LLM client, a French extraction prompt, strict Pydantic models, and verification of reported measurements and quotes against the source. [LLM extraction method](docs/research/extraction-llm.md)
 - Added a curated French corpus, local embeddings, FAISS search, and a citation envelope for RAG extraction. [Retrieval and citations](docs/research/rag.md)
+- Added deterministic checks of values, temporal context, consistency, patient evidence, and knowledge citations. Added review flags, source fingerprints, and optional PostgreSQL audit events. [Validation guide](docs/research/validation-extraction.md)
 
 ## Test status
 
@@ -26,7 +27,8 @@ Day 09 — Medical knowledge retrieval. Completed on 2026-12-17. The CLI can sea
 - The CLI produced valid extraction JSON for the three committed TXT, digital PDF, and OCR samples. The Day 05 mixed PDF test continues to use a real French Tesseract installation.
 - The retrieval check returned the expected section first for 7 of 9 authored queries and within the top three for 8 of 9. [Day 09 verification log](docs/daily_logs/day_09.md)
 - Local RAG inference retained a 12 mm measurement from a synthetic TXT and returned three traceable references alongside a schema-valid extraction.
-- All 84 tests passed with PostgreSQL and French OCR enabled, including six new retrieval and grounding cases. The Day 06 regex metrics remained byte-identical.
+- On the 83 canonical validation reports, the added checks returned 77 `review_required` and six `pending` outcomes for the regex extraction. The Day 06 regex metrics remained byte-identical.
+- All 104 tests passed with PostgreSQL and French OCR enabled, including 20 additional validation and audit cases. The CLI persisted and retrieved an audit event for each of two controlled validation attempts.
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -53,7 +55,8 @@ Day 09 — Medical knowledge retrieval. Completed on 2026-12-17. The CLI can sea
 - Keep the spaCy dependency optional and the trained model local. Verify entity recognition by exact label and page-local offsets, and use the same schema and validation evaluator for structured extraction with either method.
 - Resolve model-proposed excerpts into application-owned evidence spans, abstain from uncited values, and keep accepted LLM findings pending human review.
 - Build the knowledge index in memory from versioned French summaries and a local embedding model. Return reference passages alongside the report extraction so each retains its own provenance.
+- Keep extraction candidates available for review and attach a versioned validation report. Audit fingerprints and issue counts in PostgreSQL without storing report excerpts in the audit event.
 
 ## Next task
 
-Day 10 — Validation and explainability, once requested.
+Day 11 — RECIST rules engine, once requested.

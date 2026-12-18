@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 10 — 2026-12-18
+
+- Added deterministic extraction and source-evidence checks across the four extraction modes and saved results.
+- Added structured validation issues, lesion review flags, and SHA-256 provenance fingerprints.
+- Added optional audit persistence for validation attempts using the existing PostgreSQL audit table.
+
 ## Day 09 — 2026-12-17
 
 - Added a curated French RECIST knowledge base with nine passages linked to their publications and sections.

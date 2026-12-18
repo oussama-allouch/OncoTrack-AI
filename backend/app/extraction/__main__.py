@@ -35,14 +35,33 @@ def main() -> None:
         type=Path,
         help="Extract with a local LLM and Model2Vec retrieval",
     )
+    mode.add_argument(
+        "--validate-json",
+        type=Path,
+        help="Validate previously extracted JSON against this document",
+    )
+    parser.add_argument(
+        "--validate",
+        action="store_true",
+        help="Return deterministic validation and provenance with the extraction",
+    )
+    parser.add_argument(
+        "--audit-db",
+        action="store_true",
+        help="Persist the validation event to the configured PostgreSQL audit table",
+    )
     args = parser.parse_args()
+    if args.audit_db and not (args.validate or args.validate_json is not None):
+        parser.error("--audit-db requires --validate or --validate-json")
     pymupdf.set_messages(stream=sys.stderr)
     try:
         document = process_document(
             args.document, ocr_language=args.ocr_language, force_ocr=args.force_ocr
         )
         document_id = args.document_id or args.document.stem
-        if args.llm or args.rag_model is not None:
+        if args.validate_json is not None:
+            result = json.loads(args.validate_json.read_bytes())
+        elif args.llm or args.rag_model is not None:
             client = LocalLlmClient(
                 model=getenv("ONCOTRACK_LLM_MODEL", ""),
                 url=getenv("ONCOTRACK_LLM_URL", DEFAULT_URL),
@@ -77,9 +96,41 @@ def main() -> None:
                     "The spaCy model must include an enabled ner component"
                 )
             result = extract_ner(document, document_id, model)
+        status = 0
+        if args.validate or args.validate_json is not None:
+            from .validation import validate_extraction
+
+            validation = validate_extraction(document, result, document_id)
+            if args.audit_db:
+                from sqlalchemy.exc import SQLAlchemyError
+
+                from ..core.database import database_engine
+                from .validation_audit import record_validation
+
+                engine = database_engine()
+                try:
+                    validation["audit_log_id"] = record_validation(engine, validation)
+                except SQLAlchemyError:
+                    parser.exit(1, "Could not persist the validation audit event\n")
+                finally:
+                    engine.dispose()
+            if validation["status"] == "invalid":
+                status = 2
+            if validation["structure_valid"]:
+                envelope = result if "extraction" in result else {"extraction": result}
+                # An invalid external envelope might contain non-JSON numeric values.
+                try:
+                    json.dumps(envelope, allow_nan=False)
+                except ValueError:
+                    envelope = {}
+                result = {**envelope, "validation": validation}
+            else:
+                result = {"validation": validation}
     except (ValueError, OSError) as error:
         parser.exit(1, f"Extraction failed: {error}\n")
     print(json.dumps(result, indent=2))
+    if status:
+        raise SystemExit(status)
 
 
 if __name__ == "__main__":

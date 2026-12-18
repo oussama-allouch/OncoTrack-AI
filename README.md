@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -19,8 +19,9 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | spaCy NER              | Locally trained French entity recognition with structured extraction and held-out patient validation.            |
 | Local LLM extraction   | Optional structured output from a local model, with Pydantic validation and checked source citations.            |
 | Medical retrieval      | French RECIST summaries, local embeddings, FAISS search, and traceable references in the RAG mode.               |
+| Extraction validation  | Deterministic consistency and evidence checks, review flags, fingerprints, and optional PostgreSQL audit.        |
 
-The web interface displays service health. Document reading, extraction, and knowledge retrieval are available from the command line. Web upload and RECIST calculations are planned. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 09 verification log](docs/daily_logs/day_09.md)
+The web interface displays service health. Document reading, extraction, knowledge retrieval, and deterministic validation are available from the command line. Web upload and RECIST calculations are planned. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 10 verification log](docs/daily_logs/day_10.md)
 
 ## Research specification
 
@@ -300,6 +301,24 @@ The `extraction` object follows the shared schema, and `source_evidence` points 
 ```
 
 Use `locator` to find the relevant sections in the publication. [Corpus and verification](docs/research/rag.md)
+
+## Extraction validation and provenance
+
+From `backend/`, run the extraction with its deterministic checks. The same `--validate` flag works with the spaCy, LLM, and RAG modes.
+
+```sh
+python -m app.extraction ../data/synthetic/examples/DOC-P051-E02.txt --validate
+```
+
+To check a previously exported extraction JSON against the original document, use `--validate-json path/to/extraction.json`. The `validation` object provides field-specific issues, lesion review flags, and fingerprints of the original file, normalized text, and extraction.
+
+| Validation status | Meaning                                                              |
+| ----------------- | -------------------------------------------------------------------- |
+| `pending`         | The deterministic checks found no issues.                            |
+| `review_required` | The checks identified uncertainty or missing information.            |
+| `invalid`         | At least one error requires correction. The CLI returns exit code 2. |
+
+Human review remains pending for every outcome. Add `--audit-db` with the migrated PostgreSQL database configured to persist the validation event. [Validation and audit guide](docs/research/validation-extraction.md)
 
 ## Development checks
 
