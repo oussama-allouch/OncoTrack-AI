@@ -318,6 +318,17 @@ To check a previously exported extraction JSON against the original document, us
 | `review_required` | The checks identified uncertainty or missing information.            |
 | `invalid`         | At least one error requires correction. The CLI returns exit code 2. |
 
+In a synthetic example, the source evidence reads `3,5 cm grand axe`, which corresponds to 35 mm. If the extraction reports 3.5 mm, the validator returns this issue.
+
+```json
+{
+  "code": "measurement_mismatch",
+  "path": "lesions[0].current_size_mm",
+  "severity": "error",
+  "message": "The numeric value in millimeters differs from the cited measurement."
+}
+```
+
 Human review remains pending for every outcome. Add `--audit-db` with the migrated PostgreSQL database configured to persist the validation event. [Validation and audit guide](docs/research/validation-extraction.md)
 
 ## Development checks
