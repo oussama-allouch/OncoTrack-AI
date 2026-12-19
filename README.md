@@ -4,24 +4,25 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
-| Milestone              | Available in the repository                                                                                      |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Application foundation | React and Tailwind service status page, FastAPI health endpoints, Swagger UI, and PostgreSQL connectivity.       |
-| Research specification | RECIST 1.1 target-lesion scope, evidence requirements, a shared JSON extraction schema, and expected test cases. |
-| Synthetic dataset      | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
-| Database persistence   | 13 SQLAlchemy models, an initial Alembic migration, and a repeatable demo import from the training split.        |
-| Document processing    | Local TXT and PDF reading, French OCR, and page-local evidence offsets.                                          |
-| Regex extraction       | French lesion, anatomy, date, and measurement extraction with page-local evidence and validation metrics.        |
-| spaCy NER              | Locally trained French entity recognition with structured extraction and held-out patient validation.            |
-| Local LLM extraction   | Optional structured output from a local model, with Pydantic validation and checked source citations.            |
-| Medical retrieval      | French RECIST summaries, local embeddings, FAISS search, and traceable references in the RAG mode.               |
-| Extraction validation  | Deterministic consistency and evidence checks, review flags, fingerprints, and optional PostgreSQL audit.        |
+| Milestone                | Available in the repository                                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Application foundation   | React and Tailwind service status page, FastAPI health endpoints, Swagger UI, and PostgreSQL connectivity.       |
+| Research specification   | RECIST 1.1 target-lesion scope, evidence requirements, a shared JSON extraction schema, and expected test cases. |
+| Synthetic dataset        | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
+| Database persistence     | 13 SQLAlchemy models, an initial Alembic migration, and a repeatable demo import from the training split.        |
+| Document processing      | Local TXT and PDF reading, French OCR, and page-local evidence offsets.                                          |
+| Regex extraction         | French lesion, anatomy, date, and measurement extraction with page-local evidence and validation metrics.        |
+| spaCy NER                | Locally trained French entity recognition with structured extraction and held-out patient validation.            |
+| Local LLM extraction     | Optional structured output from a local model, with Pydantic validation and checked source citations.            |
+| Medical retrieval        | French RECIST summaries, local embeddings, FAISS search, and traceable references in the RAG mode.               |
+| Extraction validation    | Deterministic consistency and evidence checks, review flags, fingerprints, and optional PostgreSQL audit.        |
+| RECIST target assessment | Decimal calculations for baseline, nadir, category, missing-data reasons, and separate new-lesion alerts.        |
 
-The web interface displays service health. Document reading, extraction, knowledge retrieval, and deterministic validation are available from the command line. Web upload and RECIST calculations are planned. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 10 verification log](docs/daily_logs/day_10.md)
+The web interface displays service health. Document reading, extraction, knowledge retrieval, validation, and RECIST target assessment are available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 11 verification log](docs/daily_logs/day_11.md)
 
 ## Research specification
 
@@ -330,6 +331,25 @@ In a synthetic example, the source evidence reads `3,5 cm grand axe`, which corr
 ```
 
 Human review remains pending for every outcome. Add `--audit-db` with the migrated PostgreSQL database configured to persist the validation event. [Validation and audit guide](docs/research/validation-extraction.md)
+
+## RECIST target-lesion engine
+
+From `backend/`, assess the synthetic case with simulated selection and review attestations.
+
+```sh
+python -m app.recist ../data/synthetic/examples/recist-assessment.json
+```
+
+| Result               |         Value |
+| -------------------- | ------------: |
+| Baseline target sum  |        100 mm |
+| Prior nadir          |         50 mm |
+| Current target sum   |         60 mm |
+| Change from baseline |          −40% |
+| Change from nadir    | +20% (+10 mm) |
+| Target category      |          `PD` |
+
+The engine applies the RECIST 1.1 target progression criteria against the prior nadir. Its output includes the arithmetic, rule, cited measurements, and review status. Overall response also depends on new lesions and non-target disease. [Engine input, result format, and scope](docs/research/moteur-recist.md)
 
 ## Development checks
 

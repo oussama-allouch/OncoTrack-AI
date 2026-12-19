@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 10 — Extraction validation and provenance. Completed on 2026-12-18. The CLI can check an extraction against its normalized source and record a validation event.
+Day 11 — RECIST assessment engine. Completed on 2026-12-19. The CLI assesses the target category from explicitly selected, reviewed observations and comparable CT examinations.
 
 ## Completed
 
@@ -20,6 +20,7 @@ Day 10 — Extraction validation and provenance. Completed on 2026-12-18. The CL
 - Added a local LLM client, a French extraction prompt, strict Pydantic models, and verification of reported measurements and quotes against the source. [LLM extraction method](docs/research/extraction-llm.md)
 - Added a curated French corpus, local embeddings, FAISS search, and a citation envelope for RAG extraction. [Retrieval and citations](docs/research/rag.md)
 - Added deterministic checks of values, temporal context, consistency, patient evidence, and knowledge citations. Added review flags, source fingerprints, and optional PostgreSQL audit events. [Validation guide](docs/research/validation-extraction.md)
+- Added baseline and historical nadir calculation, exact threshold decisions, measurement provenance, and new-lesion warnings. [RECIST engine](docs/research/moteur-recist.md)
 
 ## Test status
 
@@ -28,7 +29,8 @@ Day 10 — Extraction validation and provenance. Completed on 2026-12-18. The CL
 - The retrieval check returned the expected section first for 7 of 9 authored queries and within the top three for 8 of 9. [Day 09 verification log](docs/daily_logs/day_09.md)
 - Local RAG inference retained a 12 mm measurement from a synthetic TXT and returned three traceable references alongside a schema-valid extraction.
 - On the 83 canonical validation reports, the added checks returned 77 `review_required` and six `pending` outcomes for the regex extraction. The Day 06 regex metrics remained byte-identical.
-- All 104 tests passed with PostgreSQL and French OCR enabled, including 20 additional validation and audit cases. The CLI persisted and retrieved an audit event for each of two controlled validation attempts.
+- All 150 tests passed with PostgreSQL and French OCR enabled, including 46 new RECIST cases. The previous validation and audit checks passed again.
+- The synthetic RECIST demonstration returned target `PD` for a baseline of 100 mm, a nadir of 50 mm and a current sum of 60 mm.
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -39,6 +41,7 @@ Day 10 — Extraction validation and provenance. Completed on 2026-12-18. The CL
 - The five report templates and simulated scans have limited diversity. The regex and NER scores use validation text from the training template families. Held-out test performance, clinical validity, and OCR impact on extraction remain unmeasured.
 - The LLM requires a separately running loopback server with structured-output support. Its quality on complete reports remains model dependent. [Day 08 smoke checks](docs/daily_logs/day_08.md)
 - The RAG corpus covers a limited set of RECIST topics. Its impact on report extraction accuracy remains to be measured.
+- The RECIST engine needs explicit human-reviewed target correspondences, complete comparable examination history, and reviewed measurements.
 - HTTP document ingestion, the dashboard, and final scientific evaluation remain scheduled for later days.
 
 ## Technical decisions
@@ -56,7 +59,8 @@ Day 10 — Extraction validation and provenance. Completed on 2026-12-18. The CL
 - Resolve model-proposed excerpts into application-owned evidence spans, abstain from uncited values, and keep accepted LLM findings pending human review.
 - Build the knowledge index in memory from versioned French summaries and a local embedding model. Return reference passages alongside the report extraction so each retains its own provenance.
 - Keep extraction candidates available for review and attach a versioned validation report. Audit fingerprints and issue counts in PostgreSQL without storing report excerpts in the audit event.
+- Evaluate target response with decimal arithmetic and the smallest admissible baseline or prior sum. Keep new-lesion warnings separate from the target category, and preserve unknown measurements and their review reasons.
 
 ## Next task
 
-Day 11 — RECIST rules engine, once requested.
+Day 12 — Longitudinal lesion tracking, once requested.

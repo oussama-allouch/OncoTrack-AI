@@ -1,6 +1,6 @@
 # RECIST 1.1 et périmètre expérimental
 
-RECIST 1.1 (*Response Evaluation Criteria in Solid Tumors*) standardise la mesure de la réponse tumorale dans les essais sur les tumeurs solides. OncoTrack AI prévoit une évaluation expérimentale des lésions cibles à une visite, à partir de comptes rendus TDM synthétiques et d’observations validées. [EORTC, RECIST 1.1](https://recist.eortc.org/recist-1-1/)
+RECIST 1.1 (*Response Evaluation Criteria in Solid Tumors*) standardise la mesure de la réponse tumorale dans les essais sur les tumeurs solides. OncoTrack AI propose une évaluation expérimentale des lésions cibles à une visite, à partir de comptes rendus TDM synthétiques et d’observations validées. [EORTC, RECIST 1.1](https://recist.eortc.org/recist-1-1/) · [Moteur et commande de démonstration](moteur-recist.md)
 
 ## Sélection et suivi des lésions
 
@@ -47,7 +47,7 @@ La réponse globale à une visite tient compte des cibles, des non-cibles et des
 
 Chaque résultat prévu affiche les cibles et les preuves validées, l’examen initial, la visite ayant fixé le nadir, les sommes et variations, la règle appliquée, les alertes et le statut de validation. Étiquette prévue « Évaluation expérimentale des lésions cibles · validation humaine requise ».
 
-## Scénarios de test du futur moteur
+## Scénarios de test du moteur
 
 Les sommes `B`, `N` et `C` sont exprimées en mm. Les valeurs hypothétiques supposent des cibles mesurables et validées sauf indication contraire. Les résultats ci-dessous sont des attendus de spécification.
 

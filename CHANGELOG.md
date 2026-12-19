@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 11 — 2026-12-19
+
+- Added a deterministic RECIST 1.1 target-lesion assessment service and JSON CLI for explicitly selected, reviewed observations.
+- Added exact decimal baseline and nadir calculations, category thresholds, non-evaluable reasons, and separate new-lesion warnings.
+- Added synthetic boundary-case tests and a reproducible assessment example with measurement provenance.
+
 ## Day 10 — 2026-12-18
 
 - Added deterministic extraction and source-evidence checks across the four extraction modes and saved results.

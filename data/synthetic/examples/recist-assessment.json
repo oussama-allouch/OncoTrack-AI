@@ -1,0 +1,151 @@
+{
+  "patient_id": "RECIST-DEMO",
+  "baseline_examination_id": "E1",
+  "current_examination_id": "E3",
+  "targets": [
+    {
+      "lesion_id": "L1",
+      "patient_id": "RECIST-DEMO",
+      "organ": "lung",
+      "selected_role": "target",
+      "selected_by": "simulated-reviewer"
+    }
+  ],
+  "examinations": [
+    {
+      "examination_id": "E1",
+      "patient_id": "RECIST-DEMO",
+      "exam_date": "2026-01-01",
+      "modality": "CT",
+      "slice_thickness_mm": "5",
+      "comparable": true,
+      "new_lesions": false,
+      "observations": [
+        {
+          "lesion_id": "L1",
+          "document_id": "DOC-E1",
+          "review_status": "validated",
+          "presence": "present",
+          "current_size_mm": "100",
+          "current_axis": "long",
+          "source_evidence": {
+            "mention": {
+              "page": null,
+              "start": 0,
+              "end": 31,
+              "text": "Cible L1 de 100 mm (grand axe)."
+            },
+            "presence": {
+              "page": null,
+              "start": 0,
+              "end": 31,
+              "text": "Cible L1 de 100 mm (grand axe)."
+            },
+            "current_size_mm": {
+              "page": null,
+              "start": 12,
+              "end": 18,
+              "text": "100 mm"
+            },
+            "current_axis": {
+              "page": null,
+              "start": 20,
+              "end": 29,
+              "text": "grand axe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "examination_id": "E2",
+      "patient_id": "RECIST-DEMO",
+      "exam_date": "2026-01-02",
+      "modality": "CT",
+      "slice_thickness_mm": "5",
+      "comparable": true,
+      "new_lesions": false,
+      "observations": [
+        {
+          "lesion_id": "L1",
+          "document_id": "DOC-E2",
+          "review_status": "validated",
+          "presence": "present",
+          "current_size_mm": "50",
+          "current_axis": "long",
+          "source_evidence": {
+            "mention": {
+              "page": null,
+              "start": 0,
+              "end": 30,
+              "text": "Cible L1 de 50 mm (grand axe)."
+            },
+            "presence": {
+              "page": null,
+              "start": 0,
+              "end": 30,
+              "text": "Cible L1 de 50 mm (grand axe)."
+            },
+            "current_size_mm": {
+              "page": null,
+              "start": 12,
+              "end": 17,
+              "text": "50 mm"
+            },
+            "current_axis": {
+              "page": null,
+              "start": 19,
+              "end": 28,
+              "text": "grand axe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "examination_id": "E3",
+      "patient_id": "RECIST-DEMO",
+      "exam_date": "2026-01-03",
+      "modality": "CT",
+      "slice_thickness_mm": "5",
+      "comparable": true,
+      "new_lesions": false,
+      "observations": [
+        {
+          "lesion_id": "L1",
+          "document_id": "DOC-E3",
+          "review_status": "validated",
+          "presence": "present",
+          "current_size_mm": "60",
+          "current_axis": "long",
+          "source_evidence": {
+            "mention": {
+              "page": null,
+              "start": 0,
+              "end": 30,
+              "text": "Cible L1 de 60 mm (grand axe)."
+            },
+            "presence": {
+              "page": null,
+              "start": 0,
+              "end": 30,
+              "text": "Cible L1 de 60 mm (grand axe)."
+            },
+            "current_size_mm": {
+              "page": null,
+              "start": 12,
+              "end": 17,
+              "text": "60 mm"
+            },
+            "current_axis": {
+              "page": null,
+              "start": 19,
+              "end": 28,
+              "text": "grand axe"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
