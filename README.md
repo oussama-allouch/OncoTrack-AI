@@ -367,7 +367,21 @@ python -m app.longitudinal ../data/synthetic/examples/longitudinal-tracking.json
 
 The service proposes associations using explicit lesion markers, anatomical location and, when needed, a comparable historical measurement. It flags ambiguous matches, retains the original evidence and calculates measurement changes for comparable adjacent observations. Every proposed link requires human review.
 
+For example, the segment VI lesion decreases by 1 mm (−2.08%) between March and May, then increases by 1 mm (+2.13%) between May and July. The output includes the following information for review.
+
+- `timeline` contains examinations in chronological order, with each observation and its source evidence.
+- `tracks` contains the proposed lesion histories linked to their original documents.
+- `change` records the reference observation, measurement differences and reasons why a comparison may be unavailable.
+
 On the annotated structured validation inputs (20 synthetic patients, 83 reports), the exact predecessor-link precision was 96.77%, recall 93.75% and F1 95.24%. The held-out test split remains reserved. [Tracking guide and evaluation](docs/research/suivi-longitudinal.md)
+
+After generating the reference dataset, reproduce these metrics from the repository root.
+
+```sh
+python -m experiments.scripts.evaluate_tracking
+```
+
+[Published validation metrics](experiments/results/tracking-validation.json)
 
 ## Development checks
 
@@ -400,6 +414,8 @@ The report templates and simulated scans cover a limited range of clinical phras
 ## Résumé en français
 
 OncoTrack AI est un prototype académique consacré à l’analyse et au suivi longitudinal des comptes rendus oncologiques. Les modes Regex, NER spaCy et LLM local extraient des observations associées à leur texte source. Le mode RAG fournit au LLM des passages RECIST avec leurs références. Le corpus synthétique reproductible permet d’évaluer l’extraction sur des patients distincts. [Fiche du corpus](data/DATASET_CARD.md) · [Pipeline RAG](docs/research/rag.md)
+
+Le suivi longitudinal rapproche les lésions entre examens, calcule les écarts de mesure comparables et conserve les correspondances incertaines pour la relecture humaine. [Guide du suivi longitudinal](docs/research/suivi-longitudinal.md)
 
 ## Author
 
