@@ -1,0 +1,495 @@
+{
+  "patient_id": "P051",
+  "reports": [
+    {
+      "schema_version": "0.1.0",
+      "document_id": "DOC-P051-E01",
+      "lesions": [
+        {
+          "lesion_id": "L001",
+          "reported_lesion_id": "R2",
+          "organ": "liver",
+          "location": "segment II",
+          "lesion_type": "unknown",
+          "presence": "present",
+          "source_evidence": {
+            "mention": {
+              "page": null,
+              "start": 142,
+              "end": 230,
+              "text": "Résultat : lésion hépatique, siège segment II [repère R2].\nAu bilan : 2,4 cm (grand axe)"
+            },
+            "organ": {
+              "page": null,
+              "start": 160,
+              "end": 169,
+              "text": "hépatique"
+            },
+            "location": {
+              "page": null,
+              "start": 177,
+              "end": 187,
+              "text": "segment II"
+            },
+            "reported_lesion_id": {
+              "page": null,
+              "start": 189,
+              "end": 198,
+              "text": "repère R2"
+            },
+            "presence": {
+              "page": null,
+              "start": 142,
+              "end": 230,
+              "text": "Résultat : lésion hépatique, siège segment II [repère R2].\nAu bilan : 2,4 cm (grand axe)"
+            },
+            "current_size_mm": {
+              "page": null,
+              "start": 201,
+              "end": 230,
+              "text": "Au bilan : 2,4 cm (grand axe)"
+            },
+            "current_axis": {
+              "page": null,
+              "start": 220,
+              "end": 229,
+              "text": "grand axe"
+            }
+          },
+          "current_size_mm": 24.0,
+          "current_axis": "long",
+          "previous_size_mm": null,
+          "previous_axis": "unknown",
+          "requires_review": true,
+          "review_reasons": [
+            "unknown_lesion_type"
+          ]
+        },
+        {
+          "lesion_id": "L002",
+          "reported_lesion_id": "R1",
+          "organ": "liver",
+          "location": "segment VI",
+          "lesion_type": "unknown",
+          "presence": "present",
+          "source_evidence": {
+            "mention": {
+              "page": null,
+              "start": 233,
+              "end": 321,
+              "text": "Résultat : lésion hépatique, siège segment VI [repère R1].\nAu bilan : 4,8 cm (grand axe)"
+            },
+            "organ": {
+              "page": null,
+              "start": 251,
+              "end": 260,
+              "text": "hépatique"
+            },
+            "location": {
+              "page": null,
+              "start": 268,
+              "end": 278,
+              "text": "segment VI"
+            },
+            "reported_lesion_id": {
+              "page": null,
+              "start": 280,
+              "end": 289,
+              "text": "repère R1"
+            },
+            "presence": {
+              "page": null,
+              "start": 233,
+              "end": 321,
+              "text": "Résultat : lésion hépatique, siège segment VI [repère R1].\nAu bilan : 4,8 cm (grand axe)"
+            },
+            "current_size_mm": {
+              "page": null,
+              "start": 292,
+              "end": 321,
+              "text": "Au bilan : 4,8 cm (grand axe)"
+            },
+            "current_axis": {
+              "page": null,
+              "start": 311,
+              "end": 320,
+              "text": "grand axe"
+            }
+          },
+          "current_size_mm": 48.0,
+          "current_axis": "long",
+          "previous_size_mm": null,
+          "previous_axis": "unknown",
+          "requires_review": true,
+          "review_reasons": [
+            "unknown_lesion_type"
+          ]
+        }
+      ],
+      "validation_status": "pending",
+      "source_evidence": {
+        "patient_id": {
+          "page": null,
+          "start": 67,
+          "end": 71,
+          "text": "P051"
+        },
+        "exam_date": {
+          "page": null,
+          "start": 84,
+          "end": 94,
+          "text": "21/03/2024"
+        },
+        "new_lesions": {
+          "page": null,
+          "start": 324,
+          "end": 357,
+          "text": "Aucune nouvelle lésion identifiée"
+        }
+      },
+      "patient_id": "P051",
+      "exam_date": "2024-03-21",
+      "new_lesions": false
+    },
+    {
+      "schema_version": "0.1.0",
+      "document_id": "DOC-P051-E02",
+      "lesions": [
+        {
+          "lesion_id": "L001",
+          "reported_lesion_id": null,
+          "organ": "liver",
+          "location": "segment VI",
+          "lesion_type": "unknown",
+          "presence": "present",
+          "source_evidence": {
+            "mention": {
+              "page": null,
+              "start": 142,
+              "end": 248,
+              "text": "Résultat : lésion hépatique, siège segment VI.\nActuellement : 4,7 cm (grand axe), contre 48 mm (grand axe)"
+            },
+            "organ": {
+              "page": null,
+              "start": 160,
+              "end": 169,
+              "text": "hépatique"
+            },
+            "location": {
+              "page": null,
+              "start": 177,
+              "end": 187,
+              "text": "segment VI"
+            },
+            "presence": {
+              "page": null,
+              "start": 142,
+              "end": 248,
+              "text": "Résultat : lésion hépatique, siège segment VI.\nActuellement : 4,7 cm (grand axe), contre 48 mm (grand axe)"
+            },
+            "current_size_mm": {
+              "page": null,
+              "start": 189,
+              "end": 222,
+              "text": "Actuellement : 4,7 cm (grand axe)"
+            },
+            "current_axis": {
+              "page": null,
+              "start": 212,
+              "end": 221,
+              "text": "grand axe"
+            },
+            "previous_size_mm": {
+              "page": null,
+              "start": 224,
+              "end": 248,
+              "text": "contre 48 mm (grand axe)"
+            },
+            "previous_axis": {
+              "page": null,
+              "start": 238,
+              "end": 247,
+              "text": "grand axe"
+            }
+          },
+          "current_size_mm": 47.0,
+          "current_axis": "long",
+          "previous_size_mm": 48.0,
+          "previous_axis": "long",
+          "requires_review": true,
+          "review_reasons": [
+            "unknown_lesion_type"
+          ]
+        },
+        {
+          "lesion_id": "L002",
+          "reported_lesion_id": "R2",
+          "organ": "liver",
+          "location": "segment II",
+          "lesion_type": "non_target",
+          "presence": "present",
+          "source_evidence": {
+            "mention": {
+              "page": null,
+              "start": 251,
+              "end": 381,
+              "text": "Résultat : lésion hépatique, siège segment II [repère R2] (non cible).\nActuellement : 2,4 cm (grand axe), contre 24 mm (grand axe)"
+            },
+            "organ": {
+              "page": null,
+              "start": 269,
+              "end": 278,
+              "text": "hépatique"
+            },
+            "location": {
+              "page": null,
+              "start": 286,
+              "end": 296,
+              "text": "segment II"
+            },
+            "reported_lesion_id": {
+              "page": null,
+              "start": 298,
+              "end": 307,
+              "text": "repère R2"
+            },
+            "lesion_type": {
+              "page": null,
+              "start": 309,
+              "end": 320,
+              "text": "(non cible)"
+            },
+            "presence": {
+              "page": null,
+              "start": 251,
+              "end": 381,
+              "text": "Résultat : lésion hépatique, siège segment II [repère R2] (non cible).\nActuellement : 2,4 cm (grand axe), contre 24 mm (grand axe)"
+            },
+            "current_size_mm": {
+              "page": null,
+              "start": 322,
+              "end": 355,
+              "text": "Actuellement : 2,4 cm (grand axe)"
+            },
+            "current_axis": {
+              "page": null,
+              "start": 345,
+              "end": 354,
+              "text": "grand axe"
+            },
+            "previous_size_mm": {
+              "page": null,
+              "start": 357,
+              "end": 381,
+              "text": "contre 24 mm (grand axe)"
+            },
+            "previous_axis": {
+              "page": null,
+              "start": 371,
+              "end": 380,
+              "text": "grand axe"
+            }
+          },
+          "current_size_mm": 24.0,
+          "current_axis": "long",
+          "previous_size_mm": 24.0,
+          "previous_axis": "long",
+          "requires_review": false,
+          "review_reasons": []
+        }
+      ],
+      "validation_status": "pending",
+      "source_evidence": {
+        "patient_id": {
+          "page": null,
+          "start": 67,
+          "end": 71,
+          "text": "P051"
+        },
+        "exam_date": {
+          "page": null,
+          "start": 84,
+          "end": 94,
+          "text": "23/05/2024"
+        },
+        "new_lesions": {
+          "page": null,
+          "start": 384,
+          "end": 417,
+          "text": "Aucune nouvelle lésion identifiée"
+        }
+      },
+      "patient_id": "P051",
+      "exam_date": "2024-05-23",
+      "new_lesions": false
+    },
+    {
+      "schema_version": "0.1.0",
+      "document_id": "DOC-P051-E03",
+      "lesions": [
+        {
+          "lesion_id": "L001",
+          "reported_lesion_id": "R2",
+          "organ": "liver",
+          "location": "segment II",
+          "lesion_type": "unknown",
+          "presence": "present",
+          "source_evidence": {
+            "mention": {
+              "page": 1,
+              "start": 165,
+              "end": 307,
+              "text": "Foyer étudié : lésion hépatique, localisation segment II [repère R2].\nActuellement 2,4 cm en grand axe. Valeur antérieure : 24 mm en grand axe"
+            },
+            "organ": {
+              "page": 1,
+              "start": 187,
+              "end": 196,
+              "text": "hépatique"
+            },
+            "location": {
+              "page": 1,
+              "start": 211,
+              "end": 221,
+              "text": "segment II"
+            },
+            "reported_lesion_id": {
+              "page": 1,
+              "start": 223,
+              "end": 232,
+              "text": "repère R2"
+            },
+            "presence": {
+              "page": 1,
+              "start": 165,
+              "end": 307,
+              "text": "Foyer étudié : lésion hépatique, localisation segment II [repère R2].\nActuellement 2,4 cm en grand axe. Valeur antérieure : 24 mm en grand axe"
+            },
+            "current_size_mm": {
+              "page": 1,
+              "start": 235,
+              "end": 267,
+              "text": "Actuellement 2,4 cm en grand axe"
+            },
+            "current_axis": {
+              "page": 1,
+              "start": 258,
+              "end": 267,
+              "text": "grand axe"
+            },
+            "previous_size_mm": {
+              "page": 1,
+              "start": 269,
+              "end": 307,
+              "text": "Valeur antérieure : 24 mm en grand axe"
+            },
+            "previous_axis": {
+              "page": 1,
+              "start": 298,
+              "end": 307,
+              "text": "grand axe"
+            }
+          },
+          "current_size_mm": 24.0,
+          "current_axis": "long",
+          "previous_size_mm": 24.0,
+          "previous_axis": "long",
+          "requires_review": true,
+          "review_reasons": [
+            "unknown_lesion_type"
+          ]
+        },
+        {
+          "lesion_id": "L002",
+          "reported_lesion_id": null,
+          "organ": "liver",
+          "location": "segment VI",
+          "lesion_type": "unknown",
+          "presence": "present",
+          "source_evidence": {
+            "mention": {
+              "page": 1,
+              "start": 310,
+              "end": 440,
+              "text": "Foyer étudié : lésion hépatique, localisation segment VI.\nActuellement 4,8 cm en grand axe. Valeur antérieure : 47 mm en grand axe"
+            },
+            "organ": {
+              "page": 1,
+              "start": 332,
+              "end": 341,
+              "text": "hépatique"
+            },
+            "location": {
+              "page": 1,
+              "start": 356,
+              "end": 366,
+              "text": "segment VI"
+            },
+            "presence": {
+              "page": 1,
+              "start": 310,
+              "end": 440,
+              "text": "Foyer étudié : lésion hépatique, localisation segment VI.\nActuellement 4,8 cm en grand axe. Valeur antérieure : 47 mm en grand axe"
+            },
+            "current_size_mm": {
+              "page": 1,
+              "start": 368,
+              "end": 400,
+              "text": "Actuellement 4,8 cm en grand axe"
+            },
+            "current_axis": {
+              "page": 1,
+              "start": 391,
+              "end": 400,
+              "text": "grand axe"
+            },
+            "previous_size_mm": {
+              "page": 1,
+              "start": 402,
+              "end": 440,
+              "text": "Valeur antérieure : 47 mm en grand axe"
+            },
+            "previous_axis": {
+              "page": 1,
+              "start": 431,
+              "end": 440,
+              "text": "grand axe"
+            }
+          },
+          "current_size_mm": 48.0,
+          "current_axis": "long",
+          "previous_size_mm": 47.0,
+          "previous_axis": "long",
+          "requires_review": true,
+          "review_reasons": [
+            "unknown_lesion_type"
+          ]
+        }
+      ],
+      "validation_status": "pending",
+      "source_evidence": {
+        "patient_id": {
+          "page": 1,
+          "start": 115,
+          "end": 119,
+          "text": "P051"
+        },
+        "exam_date": {
+          "page": 1,
+          "start": 89,
+          "end": 99,
+          "text": "24/07/2024"
+        },
+        "new_lesions": {
+          "page": 1,
+          "start": 443,
+          "end": 476,
+          "text": "Aucune nouvelle lésion identifiée"
+        }
+      },
+      "patient_id": "P051",
+      "exam_date": "2024-07-24",
+      "new_lesions": false
+    }
+  ]
+}

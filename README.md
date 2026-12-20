@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Track lesions](#longitudinal-lesion-tracking) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -21,8 +21,9 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Medical retrieval        | French RECIST summaries, local embeddings, FAISS search, and traceable references in the RAG mode.               |
 | Extraction validation    | Deterministic consistency and evidence checks, review flags, fingerprints, and optional PostgreSQL audit.        |
 | RECIST target assessment | Decimal calculations for baseline, nadir, category, missing-data reasons, and separate new-lesion alerts.        |
+| Longitudinal tracking    | Patient timelines, proposed lesion links, historical measurements, and ambiguity flags for review.               |
 
-The web interface displays service health. Document reading, extraction, knowledge retrieval, validation, and RECIST target assessment are available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 11 verification log](docs/daily_logs/day_11.md)
+The web interface displays service health. Document reading, extraction, knowledge retrieval, validation, RECIST target assessment, and longitudinal lesion tracking are available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 12 verification log](docs/daily_logs/day_12.md)
 
 ## Research specification
 
@@ -350,6 +351,23 @@ python -m app.recist ../data/synthetic/examples/recist-assessment.json
 | Target category      |          `PD` |
 
 The engine applies the RECIST 1.1 target progression criteria against the prior nadir. Its output includes the arithmetic, rule, cited measurements, and review status. Overall response also depends on new lesions and non-target disease. [Engine input, result format, and scope](docs/research/moteur-recist.md)
+
+## Longitudinal lesion tracking
+
+From `backend/`, build a patient timeline from three structured synthetic extraction results.
+
+```sh
+python -m app.longitudinal ../data/synthetic/examples/longitudinal-tracking.json
+```
+
+| Patient P051 | 2024-03-21 | 2024-05-23 | 2024-07-24 |
+| ------------ | ---------: | ---------: | ---------: |
+| Segment II   |      24 mm |      24 mm |      24 mm |
+| Segment VI   |      48 mm |      47 mm |      48 mm |
+
+The service proposes associations using explicit lesion markers, anatomical location and, when needed, a comparable historical measurement. It flags ambiguous matches, retains the original evidence and calculates measurement changes for comparable adjacent observations. Every proposed link requires human review.
+
+On the annotated structured validation inputs (20 synthetic patients, 83 reports), the exact predecessor-link precision was 96.77%, recall 93.75% and F1 95.24%. The held-out test split remains reserved. [Tracking guide and evaluation](docs/research/suivi-longitudinal.md)
 
 ## Development checks
 

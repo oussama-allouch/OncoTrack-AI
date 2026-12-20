@@ -1,0 +1,21 @@
+{
+  "split": "validation",
+  "input": "annotated_structured_extractions",
+  "patients": 20,
+  "documents": 83,
+  "observations": 170,
+  "association_statuses": {
+    "ambiguous": 4,
+    "first_observation": 42,
+    "matched": 124
+  },
+  "proposed_links_with_same_reference_identity": 124,
+  "edges": {
+    "tp": 120,
+    "fp": 4,
+    "fn": 8,
+    "precision": 0.967742,
+    "recall": 0.9375,
+    "f1": 0.952381
+  }
+}

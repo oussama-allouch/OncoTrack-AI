@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 12 — 2026-12-20
+
+- Added deterministic longitudinal lesion association and patient timelines, with explicit abstention for ambiguous identities and competing matches.
+- Preserved source observations, added lesion histories and comparable measurement changes, and retained pending review status throughout.
+- Added a CLI demonstration, synthetic validation-edge evaluator, observed metrics and longitudinal regression tests.
+
 ## Day 11 — 2026-12-19
 
 - Added a deterministic RECIST 1.1 target-lesion assessment service and JSON CLI for explicitly selected, reviewed observations.

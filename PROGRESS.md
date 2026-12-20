@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 11 — RECIST assessment engine. Completed on 2026-12-19. The CLI assesses the target category from explicitly selected, reviewed observations and comparable CT examinations.
+Day 12 — Longitudinal lesion tracking. Completed on 2026-12-20. The CLI builds a patient timeline with proposed associations, measurement changes and review flags from structured extractions.
 
 ## Completed
 
@@ -21,6 +21,7 @@ Day 11 — RECIST assessment engine. Completed on 2026-12-19. The CLI assesses t
 - Added a curated French corpus, local embeddings, FAISS search, and a citation envelope for RAG extraction. [Retrieval and citations](docs/research/rag.md)
 - Added deterministic checks of values, temporal context, consistency, patient evidence, and knowledge citations. Added review flags, source fingerprints, and optional PostgreSQL audit events. [Validation guide](docs/research/validation-extraction.md)
 - Added baseline and historical nadir calculation, exact threshold decisions, measurement provenance, and new-lesion warnings. [RECIST engine](docs/research/moteur-recist.md)
+- Added deterministic lesion association across examinations, patient timelines, chronological histories, measurement changes, and abstention for ambiguous associations. [Longitudinal tracking](docs/research/suivi-longitudinal.md)
 
 ## Test status
 
@@ -31,6 +32,8 @@ Day 11 — RECIST assessment engine. Completed on 2026-12-19. The CLI assesses t
 - On the 83 canonical validation reports, the added checks returned 77 `review_required` and six `pending` outcomes for the regex extraction. The Day 06 regex metrics remained byte-identical.
 - All 150 tests passed with PostgreSQL and French OCR enabled, including 46 new RECIST cases. The previous validation and audit checks passed again.
 - The synthetic RECIST demonstration returned target `PD` for a baseline of 100 mm, a nadir of 50 mm and a current sum of 60 mm.
+- The full suite passed 181 tests with isolated PostgreSQL and French OCR, including 31 new Day 12 cases.
+- The tracking evaluator processed 83 annotated structured validation reports from 20 patients. It returned 120 exact predecessor links, four other links with the correct reference identity, and eight missed exact links (precision 96.77%, recall 93.75%, F1 95.24%). [Tracking metrics](experiments/results/tracking-validation.json)
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -42,6 +45,7 @@ Day 11 — RECIST assessment engine. Completed on 2026-12-19. The CLI assesses t
 - The LLM requires a separately running loopback server with structured-output support. Its quality on complete reports remains model dependent. [Day 08 smoke checks](docs/daily_logs/day_08.md)
 - The RAG corpus covers a limited set of RECIST topics. Its impact on report extraction accuracy remains to be measured.
 - The RECIST engine needs explicit human-reviewed target correspondences, complete comparable examination history, and reviewed measurements.
+- Longitudinal proposals require human review. Matching on real extraction outputs, additional anatomical vocabulary, and held-out test patients remains to be evaluated.
 - HTTP document ingestion, the dashboard, and final scientific evaluation remain scheduled for later days.
 
 ## Technical decisions
@@ -60,7 +64,8 @@ Day 11 — RECIST assessment engine. Completed on 2026-12-19. The CLI assesses t
 - Build the knowledge index in memory from versioned French summaries and a local embedding model. Return reference passages alongside the report extraction so each retains its own provenance.
 - Keep extraction candidates available for review and attach a versioned validation report. Audit fingerprints and issue counts in PostgreSQL without storing report excerpts in the audit event.
 - Evaluate target response with decimal arithmetic and the smallest admissible baseline or prior sum. Keep new-lesion warnings separate from the target category, and preserve unknown measurements and their review reasons.
+- Associate lesions conservatively using explicit markers, compatible anatomy and comparable prior measurements. Preserve gaps, evidence references, and uncertainty, and keep first observations distinct from the report's new-lesion flag.
 
 ## Next task
 
-Day 12 — Longitudinal lesion tracking, once requested.
+Day 13 — Backend API completion, once requested.
