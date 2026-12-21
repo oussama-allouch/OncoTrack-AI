@@ -1,9 +1,7 @@
 import json
 import subprocess
 import sys
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Thread
 from unittest.mock import Mock
 
 import pytest
@@ -60,31 +58,6 @@ def draft():
             "new_lesions": quote("Aucune nouvelle lésion."),
         },
     }
-
-
-@pytest.fixture
-def server():
-    state = {"status": 200, "response": b"", "request": None}
-
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *_):
-            pass
-
-        def do_POST(self):
-            body = self.rfile.read(int(self.headers["Content-Length"]))
-            state["request"] = self.path, json.loads(body)
-            self.send_response(state["status"])
-            self.end_headers()
-            self.wfile.write(state["response"])
-
-    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as http:
-        thread = Thread(target=http.serve_forever, daemon=True)
-        thread.start()
-        try:
-            yield f"http://127.0.0.1:{http.server_port}/v1", state
-        finally:
-            http.shutdown()
-            thread.join()
 
 
 def completion(draft, reason="stop"):

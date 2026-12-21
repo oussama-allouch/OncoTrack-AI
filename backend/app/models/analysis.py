@@ -37,7 +37,7 @@ class ExtractionRun(Record, Base):
     model_name: Mapped[str | None] = mapped_column(String(200))
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    result: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
+    result: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), deferred=True)
 
     document: Mapped[MedicalDocument] = relationship(back_populates="extraction_runs")
     entities: Mapped[list["ExtractedEntity"]] = relationship(

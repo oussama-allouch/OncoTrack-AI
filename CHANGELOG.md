@@ -1,5 +1,12 @@
 # Changelog
 
+## Day 13 — 2026-12-21
+
+- Added authenticated REST endpoints for patients, examinations, document processing, extraction and validation, knowledge retrieval, tracking, RECIST calculation, and statistics.
+- Added local account provisioning, salted password hashing, revocable expiring bearer sessions, role enforcement, and login throttling.
+- Bound request bodies, validated PDF/TXT uploads, retained source bytes and normalized pages transactionally, and associated validation audits with the authenticated account.
+- Added Alembic revision `0002`, backend integration tests, and API reference documentation.
+
 ## Day 12 — 2026-12-20
 
 - Added deterministic longitudinal lesion association and patient timelines, with explicit abstention for ambiguous identities and competing matches.

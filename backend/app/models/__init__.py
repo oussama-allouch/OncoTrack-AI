@@ -1,6 +1,7 @@
 from .analysis import ExtractedEntity, ExtractionRun, GeneratedReport, RecistAssessment
 from .base import Base
 from .clinical import (
+    AuthSession,
     Examination,
     Lesion,
     LesionMeasurement,
@@ -12,6 +13,7 @@ from .research import AuditLog, BenchmarkResult, KnowledgeSource
 
 __all__ = [
     "AuditLog",
+    "AuthSession",
     "Base",
     "BenchmarkResult",
     "Examination",

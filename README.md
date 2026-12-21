@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Track lesions](#longitudinal-lesion-tracking) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Use the secure API](#secure-local-api) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Track lesions](#longitudinal-lesion-tracking) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -13,7 +13,7 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Application foundation   | React and Tailwind service status page, FastAPI health endpoints, Swagger UI, and PostgreSQL connectivity.       |
 | Research specification   | RECIST 1.1 target-lesion scope, evidence requirements, a shared JSON extraction schema, and expected test cases. |
 | Synthetic dataset        | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
-| Database persistence     | 13 SQLAlchemy models, an initial Alembic migration, and a repeatable demo import from the training split.        |
+| Database persistence     | 14 SQLAlchemy models, two Alembic migrations, and a repeatable demo import from the training split.              |
 | Document processing      | Local TXT and PDF reading, French OCR, and page-local evidence offsets.                                          |
 | Regex extraction         | French lesion, anatomy, date, and measurement extraction with page-local evidence and validation metrics.        |
 | spaCy NER                | Locally trained French entity recognition with structured extraction and held-out patient validation.            |
@@ -22,8 +22,9 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Extraction validation    | Deterministic consistency and evidence checks, review flags, fingerprints, and optional PostgreSQL audit.        |
 | RECIST target assessment | Decimal calculations for baseline, nadir, category, missing-data reasons, and separate new-lesion alerts.        |
 | Longitudinal tracking    | Patient timelines, proposed lesion links, historical measurements, and ambiguity flags for review.               |
+| Secure local API         | Local accounts, revocable sessions, role checks, bounded document uploads, and authenticated analysis routes.    |
 
-The web interface displays service health. Document reading, extraction, knowledge retrieval, validation, RECIST target assessment, and longitudinal lesion tracking are available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 12 verification log](docs/daily_logs/day_12.md)
+The web interface displays service health. The backend exposes authenticated clinical and analysis endpoints. Document reading, extraction, knowledge retrieval, validation, RECIST target assessment, and longitudinal lesion tracking are also available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 13 verification log](docs/daily_logs/day_13.md)
 
 ## Research specification
 
@@ -127,7 +128,7 @@ With the default API port, inspect the readiness response using `curl -i http://
 
 ## Database migration and demo data
 
-With PostgreSQL running, set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the target database. From `backend/` with its virtual environment active, apply the migration, confirm revision `0001` is current, and compare the database schema with the models.
+With PostgreSQL running, set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the target database. From `backend/` with its virtual environment active, apply the migrations, confirm revision `0002` is current, and compare the database schema with the models.
 
 ```sh
 python -m alembic upgrade head
@@ -144,6 +145,29 @@ python -m app.seed --dataset ../data/generated
 For seed `20261211`, the training import contains **60 patients, 246 examinations, 246 documents, 126 lesions, and 509 observations**. The first run returns `"inserted": true`. Running it again with the same corpus returns `"inserted": false` and the same counts. The observations retain their synthetic provenance and `pending` review status. [Schema, Compose commands, and PostgreSQL tests](docs/architecture/base-de-donnees.md)
 
 The Day 04 verification on PostgreSQL 18.1 covered migration, rollback, schema consistency, and repeated imports. The backend and corpus test run passed all 15 tests. [Verification results](docs/daily_logs/day_04.md)
+
+## Secure local API
+
+After migrating the database, create local accounts from `backend/` with interactive password prompts.
+
+```sh
+python -m app.users local-admin --role admin
+python -m app.users local-reviewer --role reviewer
+```
+
+Open [Swagger UI](http://127.0.0.1:8000/docs), use `POST /api/v1/auth/login`, then authorize with the returned bearer token. Sessions expire after one hour and can be revoked with `POST /api/v1/auth/logout`.
+
+| Workflow         | Protected endpoint                                |
+| ---------------- | ------------------------------------------------- |
+| Manage patients  | `/api/v1/patients`                                |
+| List exams       | `/api/v1/patients/{patient_id}/examinations`      |
+| Import PDF/TXT   | `/api/v1/examinations/{examination_id}/documents` |
+| Extract/validate | `/api/v1/documents/{document_id}/extractions`     |
+| Build timeline   | `/api/v1/patients/{patient_id}/timeline`          |
+| Search knowledge | `/api/v1/knowledge/search`                        |
+| Calculate RECIST | `/api/v1/analysis/recist`                         |
+
+The API enforces administrator permissions for patient and examination management, validates raw PDF/TXT uploads, and preserves source bytes, page offsets and extraction audit information. The optional analysis models are configured on the server. [API contract, role matrix, upload example, and configuration](docs/architecture/api-securisee.md)
 
 ## Document processing
 
@@ -416,6 +440,8 @@ The report templates and simulated scans cover a limited range of clinical phras
 OncoTrack AI est un prototype académique consacré à l’analyse et au suivi longitudinal des comptes rendus oncologiques. Les modes Regex, NER spaCy et LLM local extraient des observations associées à leur texte source. Le mode RAG fournit au LLM des passages RECIST avec leurs références. Le corpus synthétique reproductible permet d’évaluer l’extraction sur des patients distincts. [Fiche du corpus](data/DATASET_CARD.md) · [Pipeline RAG](docs/research/rag.md)
 
 Le suivi longitudinal rapproche les lésions entre examens, calcule les écarts de mesure comparables et conserve les correspondances incertaines pour la relecture humaine. [Guide du suivi longitudinal](docs/research/suivi-longitudinal.md)
+
+L’API locale protège l’accès aux patients synthétiques avec des comptes et sessions révocables, contrôle les imports PDF/TXT et relie les services d’analyse et leurs preuves. [Documentation de l’API](docs/architecture/api-securisee.md)
 
 ## Author
 

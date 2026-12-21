@@ -1,6 +1,6 @@
 # Schéma PostgreSQL
 
-Le schéma du jour 04 utilise SQLAlchemy avec psycopg et une migration Alembic initiale `0001`. Les clés primaires sont des identifiants entiers PostgreSQL. Chaque table enregistre un horodatage de création avec fuseau. Les identifiants du corpus figurent dans les codes de démonstration. [Modèles SQLAlchemy](../../backend/app/models/) · [Migration initiale](../../backend/alembic/versions/0001_create_oncology_database_schema.py)
+Le schéma utilise SQLAlchemy avec psycopg. La migration initiale `0001` regroupe les 13 tables du jour 04. La révision `0002` ajoute la table de sessions locales et les colonnes de stockage des sources importées et des pages normalisées. Les clés primaires sont des identifiants entiers PostgreSQL. Chaque table enregistre un horodatage de création avec fuseau. Les identifiants du corpus figurent dans les codes de démonstration. [Modèles SQLAlchemy](../../backend/app/models/) · [Migration initiale](../../backend/alembic/versions/0001_create_oncology_database_schema.py) · [Migration de l’API](../../backend/alembic/versions/0002_secure_api.py)
 
 ```mermaid
 erDiagram
@@ -15,15 +15,16 @@ erDiagram
     EXAMINATIONS ||--o{ RECIST_ASSESSMENTS : anchor
     EXAMINATIONS ||--o{ GENERATED_REPORTS : anchor
     RECIST_ASSESSMENTS o|--o{ GENERATED_REPORTS : inform
+    USERS ||--o{ AUTH_SESSIONS : authenticate
 ```
 
 | Tables | Rôle |
 | --- | --- |
-| `patients`, `examinations`, `medical_documents` | Patients, chronologie des examens et référence des fichiers, avec format, taille et empreinte SHA-256. Un index unique partiel impose au plus un examen initial par patient. |
+| `patients`, `examinations`, `medical_documents` | Patients, chronologie des examens et référence des fichiers, avec format, taille et empreinte SHA-256. Les octets vérifiés et les pages normalisées des imports sont conservés dans le document. Un index unique partiel impose au plus un examen initial par patient. |
 | `lesions`, `lesion_measurements` | Identité longitudinale et observation d’une lésion par examen. Les mesures en millimètres utilisent un type décimal et les valeurs inconnues restent `NULL`. L’axe, la présence et les preuves JSONB sont conservés. |
 | `extraction_runs`, `extracted_entities` | Méthode, état, résultat brut et entités avec indices de page et de texte. |
 | `recist_assessments`, `generated_reports` | Stockage des évaluations des cibles, des examens de référence et des synthèses à relire. Les calculs et la génération de synthèses relèvent de jalons ultérieurs. |
-| `users`, `audit_logs` | Identités des réviseurs et événements d’audit. Une sélection de cible et une décision sur une synthèse nécessitent un réviseur horodaté. |
+| `users`, `auth_sessions`, `audit_logs` | Identités, sessions révocables et événements d’audit. Une sélection de cible et une décision sur une synthèse nécessitent un réviseur horodaté. |
 | `knowledge_sources`, `benchmark_results` | Références versionnées et stockage des configurations et mesures d’expériences. |
 
 Les clés étrangères composites garantissent que la lésion et l’examen d’une observation appartiennent au même patient et que son document provient du même examen. Elles imposent également la cohérence du patient des examens initial et nadir d’une évaluation. La désignation de cible rapportée dans le texte est conservée au niveau de l’observation. La sélection validée reste au niveau de la lésion avec son réviseur.
@@ -44,7 +45,7 @@ Dans la pile Compose démarrée, le backend reçoit déjà les paramètres Postg
 docker compose exec backend python -m alembic upgrade head
 ```
 
-La migration est une opération explicite. La route de disponibilité conserve sa vérification `SELECT 1`. La rétrogradation `downgrade base` supprime les tables de cette révision et a été testée dans un schéma isolé.
+La migration est une opération explicite. La route de disponibilité conserve sa vérification `SELECT 1`. La révision courante est `0002`. Les documents antérieurs conservent leurs métadonnées et les nouvelles colonnes restent nulles jusqu’au traitement via l’API. La rétrogradation vers `0001` supprime les sessions et les nouvelles colonnes, y compris les octets importés et les pages qui y sont stockées. La rétrogradation `downgrade base` supprime toutes les tables et a été testée dans un schéma isolé. [API et comptes locaux](api-securisee.md)
 
 ## Peupler la démonstration
 

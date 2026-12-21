@@ -8,6 +8,7 @@ from sqlalchemy import (
     ForeignKey,
     ForeignKeyConstraint,
     Index,
+    LargeBinary,
     Numeric,
     String,
     Text,
@@ -31,6 +32,19 @@ class User(Record, Base):
     password_hash: Mapped[str] = mapped_column(Text)
     role: Mapped[str] = mapped_column(String(20), server_default="reviewer")
     is_active: Mapped[bool] = mapped_column(server_default=text("true"))
+
+
+class AuthSession(Record, Base):
+    __tablename__ = "auth_sessions"
+    __table_args__ = (
+        CheckConstraint("char_length(token_hash) = 64", name="token_hash_length"),
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
 
 
 class Patient(Record, Base):
@@ -99,6 +113,10 @@ class MedicalDocument(Record, Base):
     sha256: Mapped[str] = mapped_column(String(64))
     processing_status: Mapped[str] = mapped_column(String(20), server_default="pending")
     synthetic_reference_text: Mapped[str | None] = mapped_column(Text)
+    file_content: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
+    processed_payload: Mapped[dict | None] = mapped_column(
+        JSONB(none_as_null=True), deferred=True
+    )
 
     examination: Mapped[Examination] = relationship(back_populates="documents")
     extraction_runs: Mapped[list["ExtractionRun"]] = relationship(

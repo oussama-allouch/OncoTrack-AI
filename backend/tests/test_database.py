@@ -2,18 +2,12 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from decimal import Decimal
-from os import getenv
-from pathlib import Path
-from uuid import uuid4
-
 import pytest
-from sqlalchemy import CheckConstraint, create_engine, func, inspect, select
+from sqlalchemy import CheckConstraint, func, inspect, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from sqlalchemy.schema import CreateSchema, DropSchema
-
 from alembic import command
-from alembic.config import Config
+from conftest import migrate
 from app.core.database import postgres_url
 from app.models import (
     AuditLog,
@@ -58,46 +52,6 @@ def test_validation_audit_records_provenance_without_report_text(migrated):
         assert second.details["issue_counts"]["measurement_mismatch"] == 1
         assert first.details["extraction_sha256"] != second.details["extraction_sha256"]
         assert "P001" not in json.dumps(first.details)
-
-
-@pytest.fixture
-def postgres():
-    database = getenv("ONCOTRACK_TEST_POSTGRES_DB")
-    if not database:
-        pytest.skip(
-            "Set ONCOTRACK_TEST_POSTGRES_DB to run PostgreSQL integration tests"
-        )
-    url = postgres_url().set(database=database)
-    schema = f"day04_{uuid4().hex}"
-    admin = create_engine(url, connect_args={"connect_timeout": 3})
-    with admin.begin() as connection:
-        connection.execute(CreateSchema(schema))
-    engine = create_engine(
-        url, connect_args={"options": f"-csearch_path={schema}", "connect_timeout": 3}
-    )
-    try:
-        yield engine
-    finally:
-        engine.dispose()
-        with admin.begin() as connection:
-            connection.execute(DropSchema(schema, cascade=True))
-        admin.dispose()
-
-
-def migrate(engine, action=command.upgrade, revision="head"):
-    config = Config(Path(__file__).resolve().parents[1] / "alembic.ini")
-    with engine.connect() as connection:
-        config.attributes["connection"] = connection
-        if action is command.check:
-            action(config)
-        else:
-            action(config, revision)
-
-
-@pytest.fixture
-def migrated(postgres):
-    migrate(postgres)
-    return postgres
 
 
 def create_exam(session: Session, code: str):
@@ -145,7 +99,7 @@ def test_migration_round_trip_and_metadata_agreement(postgres):
         *Base.metadata.tables,
         "alembic_version",
     }
-    assert len(Base.metadata.tables) == 13
+    assert len(Base.metadata.tables) == 14
     for table in Base.metadata.sorted_tables:
         names = {
             constraint.name
