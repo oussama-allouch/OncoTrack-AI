@@ -169,6 +169,15 @@ Open [Swagger UI](http://127.0.0.1:8000/docs), use `POST /api/v1/auth/login`, th
 
 The API enforces administrator permissions for patient and examination management, validates raw PDF/TXT uploads, and preserves source bytes, page offsets and extraction audit information. The optional analysis models are configured on the server. [API contract, role matrix, upload example, and configuration](docs/architecture/api-securisee.md)
 
+### Try the API with a synthetic report
+
+1. Sign in with an administrator account and create the patient `P051` with an examination dated `2024-05-23`.
+2. Upload [DOC-P051-E02.txt](data/synthetic/examples/DOC-P051-E02.txt) to that examination using its raw bytes, `X-Filename: DOC-P051-E02.txt` and `Content-Type: text/plain`.
+3. Read the document's normalized pages with `GET /api/v1/documents/{document_id}/text`.
+4. Submit `{"method":"regex"}` to `POST /api/v1/documents/{document_id}/extractions` to obtain the structured observations, validation flags, and audit reference.
+
+The Day 13 native HTTP verification recovered a current lesion measurement of 47 mm with both Regex and spaCy. On a separate short synthetic report, the local LLM and LLM+RAG each recovered 12 mm, with three knowledge citations in the RAG result. These observations remained flagged for human review. The complete test suite passed 198 tests. [Verification log](docs/daily_logs/day_13.md)
+
 ## Document processing
 
 Run the three committed examples from `backend/` with its virtual environment active and the backend requirements installed. The TXT and text PDF examples use the Python dependencies. For the scanned PDF, verify that `tesseract --list-langs` includes `fra`. [Tesseract setup](docs/architecture/traitement-documents.md#exécuter-sur-les-exemples-synthétiques)
