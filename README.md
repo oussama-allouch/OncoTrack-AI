@@ -122,14 +122,18 @@ The URLs match the Compose setup. If you use a different local API port, set `AP
 
 After starting the services, [migrate the database](#database-migration-and-demo-data), [provision a local account](#secure-local-api), and sign in on the dashboard at `http://127.0.0.1:5173`. The frontend provides a French research workspace with a responsive sidebar, light and dark themes, service status, and four live counters from PostgreSQL.
 
-| Indicator   | Source                       |
-| ----------- | ---------------------------- |
-| Patients    | Stored patient records       |
-| Examens     | Stored examinations          |
-| Documents   | Medical document records     |
-| Extractions | All recorded extraction runs |
+| Indicator   | Source                       | Verified demo count |
+| ----------- | ---------------------------- | ------------------: |
+| Patients    | Stored patient records       |                  60 |
+| Examens     | Stored examinations          |                 246 |
+| Documents   | Medical document records     |                 246 |
+| Extractions | All recorded extraction runs |                   1 |
+
+These counts were observed during the Day 14 browser verification after loading the synthetic training dataset and running one Regex extraction through the API. Your dashboard reflects the current contents of your own database.
 
 The dashboard handles locked, loading, empty, error, and populated states. Its bar chart represents the current totals provided by `GET /api/v1/stats`. Sign-in uses the locally provisioned account and the token stays in memory until logout, expiration, or a full page reload. The theme preference is saved in the browser. [Frontend architecture and verification](docs/architecture/frontend-dashboard.md)
+
+Use **Actualiser** to refresh the statistics and service checks, **État des services** to inspect API and database availability, and **Mon compte** to check your role or sign out. The theme control is available in the header, including on mobile. Navigation was verified in Microsoft Edge at widths from 320 to 1440 pixels. [Day 14 browser checks](docs/daily_logs/day_14.md)
 
 ## Health API
 
