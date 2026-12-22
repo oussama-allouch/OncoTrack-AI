@@ -1,6 +1,6 @@
 # Architecture prévue pour l’analyse longitudinale
 
-Cette architecture décrit le flux prévu. Le socle déployable fournit les routes de santé, l’interface de vérification et la connexion à PostgreSQL. Le jour 13 relie les services de traitement, d’extraction, de validation, de suivi et de calcul RECIST à des routes authentifiées. [Contrat HTTP et sécurité locale](api-securisee.md)
+Cette architecture décrit le flux prévu. Le socle déployable fournit les routes de santé, l’interface de vérification et la connexion à PostgreSQL. Le jour 13 relie les services de traitement, d’extraction, de validation, de suivi et de calcul RECIST à des routes authentifiées. Le jour 14 ajoute un tableau de bord responsive connecté aux statistiques et aux contrôles de disponibilité. [Contrat HTTP et sécurité locale](api-securisee.md) · [Architecture du tableau de bord](frontend-dashboard.md)
 
 ```mermaid
 flowchart LR

@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 13 — Backend API completion. Completed on 2026-12-21. The backend exposes authenticated patient, document and analysis routes with local accounts, input validation and provenance.
+Day 14 — Frontend architecture and design. Completed on 2026-12-22. The French responsive dashboard shows authenticated database statistics, service availability and local session controls.
 
 ## Completed
 
@@ -23,6 +23,7 @@ Day 13 — Backend API completion. Completed on 2026-12-21. The backend exposes 
 - Added baseline and historical nadir calculation, exact threshold decisions, measurement provenance, and new-lesion warnings. [RECIST engine](docs/research/moteur-recist.md)
 - Added deterministic lesion association across examinations, patient timelines, chronological histories, measurement changes, and abstention for ambiguous associations. [Longitudinal tracking](docs/research/suivi-longitudinal.md)
 - Added authenticated REST endpoints, local account provisioning, role-based access, expiring revocable sessions, bounded uploads and transactional document storage. Alembic revision `0002` adds the session table and source-document columns. [Secure API](docs/architecture/api-securisee.md)
+- Added responsive browser navigation, reusable interface components, light and dark themes, local authentication, live statistics, and loading, empty, locked and error states. [Frontend dashboard](docs/architecture/frontend-dashboard.md)
 
 ## Test status
 
@@ -36,6 +37,7 @@ Day 13 — Backend API completion. Completed on 2026-12-21. The backend exposes 
 - The full suite passed 181 tests with isolated PostgreSQL and French OCR, including 31 new Day 12 cases.
 - The tracking evaluator processed 83 annotated structured validation reports from 20 patients. It returned 120 exact predecessor links, four other links with the correct reference identity, and eight missed exact links (precision 96.77%, recall 93.75%, F1 95.24%). [Tracking metrics](experiments/results/tracking-validation.json)
 - All 198 backend, corpus and experiment tests passed with PostgreSQL and French OCR, including 17 new API/security cases. The native HTTP smoke check returned 47 mm through both Regex and spaCy and three citations through the real FAISS retrieval service. Real local Qwen2.5-3B inference retained 12 mm through both LLM and LLM+RAG; the latter returned three citations. All four extraction results required review.
+- All seven frontend API client tests and the 198 existing backend, corpus and experiment tests passed. ESLint, Prettier and the TypeScript/Vite production build passed. Microsoft Edge checks confirmed live counts of 60 patients, 246 examinations, 246 documents and one executed Regex extraction, the empty state, loading, real API outage/recovery, revoked sessions, theme persistence and responsive navigation from 320 to 1440 pixels. [Day 14 verification](docs/daily_logs/day_14.md)
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -48,7 +50,8 @@ Day 13 — Backend API completion. Completed on 2026-12-21. The backend exposes 
 - The RAG corpus covers a limited set of RECIST topics. Its impact on report extraction accuracy remains to be measured.
 - The RECIST engine needs explicit human-reviewed target correspondences, complete comparable examination history, and reviewed measurements.
 - Longitudinal proposals require human review. Matching on real extraction outputs, additional anatomical vocabulary, and held-out test patients remains to be evaluated.
-- Local API authorization uses two shared workspace roles. The prototype needs further deployment security work before use outside the local synthetic research environment. The dashboard and final scientific evaluation remain scheduled for later days.
+- Local API authorization uses two shared workspace roles. The prototype needs further deployment security work before use outside the local synthetic research environment. Patient and document management interfaces, analysis visualizations, and the final scientific evaluation remain scheduled for later days.
+- The dashboard shows current aggregate counts. Detailed accessibility and deployment validation remain to be completed.
 
 ## Technical decisions
 
@@ -68,7 +71,8 @@ Day 13 — Backend API completion. Completed on 2026-12-21. The backend exposes 
 - Evaluate target response with decimal arithmetic and the smallest admissible baseline or prior sum. Keep new-lesion warnings separate from the target category, and preserve unknown measurements and their review reasons.
 - Associate lesions conservatively using explicit markers, compatible anatomy and comparable prior measurements. Preserve gaps, evidence references, and uncertainty, and keep first observations distinct from the report's new-lesion flag.
 - Provision local accounts interactively, store salted password hashes and hashed opaque session tokens, and check the account and expiration on each protected request. Store validated source bytes with their processed text and keep extraction and assessment results pending human review.
+- Keep frontend sessions in memory, persist only the theme preference, and use the same-origin Vite proxy for the API and its documentation. Display unknown or unavailable statistics explicitly and render zero only when the backend returns zero.
 
 ## Next task
 
-Day 14 — Frontend architecture and design, once requested.
+Day 15 — Patient and document interfaces, once requested.

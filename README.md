@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Use the secure API](#secure-local-api) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Track lesions](#longitudinal-lesion-tracking) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Dashboard](#frontend-dashboard) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Use the secure API](#secure-local-api) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Track lesions](#longitudinal-lesion-tracking) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -23,8 +23,9 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | RECIST target assessment | Decimal calculations for baseline, nadir, category, missing-data reasons, and separate new-lesion alerts.        |
 | Longitudinal tracking    | Patient timelines, proposed lesion links, historical measurements, and ambiguity flags for review.               |
 | Secure local API         | Local accounts, revocable sessions, role checks, bounded document uploads, and authenticated analysis routes.    |
+| Frontend dashboard       | Responsive navigation, light and dark themes, local sign-in, live database counts, and service status.           |
 
-The web interface displays service health. The backend exposes authenticated clinical and analysis endpoints. Document reading, extraction, knowledge retrieval, validation, RECIST target assessment, and longitudinal lesion tracking are also available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 13 verification log](docs/daily_logs/day_13.md)
+The web interface provides a responsive research dashboard with authenticated statistics and independent service status checks. The backend exposes authenticated clinical and analysis endpoints. Document reading, extraction, knowledge retrieval, validation, RECIST target assessment, and longitudinal lesion tracking are also available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 14 verification log](docs/daily_logs/day_14.md)
 
 ## Research specification
 
@@ -84,7 +85,7 @@ docker compose up --build --wait
 docker compose ps
 ```
 
-The web app should display **FastAPI and PostgreSQL are ready.** Use `FRONTEND_PORT` and `BACKEND_PORT` in `.env` to select different host ports. PostgreSQL stays inside the Compose network. Run `docker compose down` to stop the stack while retaining the database volume. [Web app](http://127.0.0.1:5173) · [Swagger UI](http://127.0.0.1:8000/docs)
+The web app's service panel should display **Services opérationnels** when FastAPI and PostgreSQL are ready. Use `FRONTEND_PORT` and `BACKEND_PORT` in `.env` to select different host ports. PostgreSQL stays inside the Compose network. Run `docker compose down` to stop the stack while retaining the database volume. [Web app](http://127.0.0.1:5173) · [Swagger UI](http://127.0.0.1:8000/docs)
 
 Project verification covers the Compose configuration and native Windows startup. Compose container startup remains to be verified. [Integration verification](docs/daily_logs/day_01.md)
 
@@ -116,6 +117,19 @@ npm.cmd run dev
 ```
 
 The URLs match the Compose setup. If you use a different local API port, set `API_PROXY_TARGET` in the frontend terminal before starting Vite.
+
+## Frontend dashboard
+
+After starting the services, [migrate the database](#database-migration-and-demo-data), [provision a local account](#secure-local-api), and sign in on the dashboard at `http://127.0.0.1:5173`. The frontend provides a French research workspace with a responsive sidebar, light and dark themes, service status, and four live counters from PostgreSQL.
+
+| Indicator   | Source                       |
+| ----------- | ---------------------------- |
+| Patients    | Stored patient records       |
+| Examens     | Stored examinations          |
+| Documents   | Medical document records     |
+| Extractions | All recorded extraction runs |
+
+The dashboard handles locked, loading, empty, error, and populated states. Its bar chart represents the current totals provided by `GET /api/v1/stats`. Sign-in uses the locally provisioned account and the token stays in memory until logout, expiration, or a full page reload. The theme preference is saved in the browser. [Frontend architecture and verification](docs/architecture/frontend-dashboard.md)
 
 ## Health API
 
@@ -433,6 +447,7 @@ Run the frontend commands from `frontend/`.
 
 ```sh
 npm ci
+npm test
 npm run lint
 npm run format:check
 npm run build
@@ -451,6 +466,8 @@ OncoTrack AI est un prototype académique consacré à l’analyse et au suivi l
 Le suivi longitudinal rapproche les lésions entre examens, calcule les écarts de mesure comparables et conserve les correspondances incertaines pour la relecture humaine. [Guide du suivi longitudinal](docs/research/suivi-longitudinal.md)
 
 L’API locale protège l’accès aux patients synthétiques avec des comptes et sessions révocables, contrôle les imports PDF/TXT et relie les services d’analyse et leurs preuves. [Documentation de l’API](docs/architecture/api-securisee.md)
+
+Le tableau de bord responsive affiche les vrais décomptes de PostgreSQL après connexion, avec une navigation en français, des thèmes clair et sombre et des états de chargement et d’erreur. [Architecture du frontend](docs/architecture/frontend-dashboard.md)
 
 ## Author
 

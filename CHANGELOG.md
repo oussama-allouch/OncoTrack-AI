@@ -1,5 +1,12 @@
 # Changelog
 
+## Day 14 — 2026-12-22
+
+- Added a responsive French research dashboard, shared navigation, reusable interface components, and light/dark themes.
+- Connected authenticated live patient, examination, document, and extraction counts to the backend and added loading, empty, locked, and error states.
+- Added local sign-in/logout integration, independent service status checks, and API documentation navigation. Kept session tokens in memory and persisted the theme preference.
+- Added frontend API client tests and dashboard architecture documentation.
+
 ## Day 13 — 2026-12-21
 
 - Added authenticated REST endpoints for patients, examinations, document processing, extraction and validation, knowledge retrieval, tracking, RECIST calculation, and statistics.

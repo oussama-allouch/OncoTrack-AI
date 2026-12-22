@@ -1,75 +1,153 @@
 import { useEffect, useState } from "react";
+import { Dashboard } from "./Dashboard";
+import {
+  Button,
+  LoginForm,
+  Panel,
+  Icon,
+  roleLabel,
+  ServicePanel,
+  formatTime,
+} from "./components";
+import { useAuth, useHealth, useTheme } from "./hooks";
+import { BackToDashboard, PageHeading, Shell, type Page } from "./Shell";
 
-const readinessMessages = {
-  checking: "Checking the API and database…",
-  ready: "FastAPI and PostgreSQL are ready.",
-  unavailable:
-    "The API or database is unavailable. Check the services and retry.",
-};
+function currentPage(): Page {
+  const hash = window.location.hash.slice(1);
+  return hash === "services" || hash === "account" ? hash : "dashboard";
+}
+
+function Account({ auth }: { auth: ReturnType<typeof useAuth> }) {
+  return (
+    <>
+      <PageHeading
+        title="Mon compte"
+        description="Gestion de votre session locale."
+      >
+        <BackToDashboard />
+      </PageHeading>
+      <div className="detail-grid">
+        {auth.session ? (
+          <Panel className="account-panel">
+            <div className="account-profile">
+              <span className="avatar avatar-large">
+                {auth.session.user.username.slice(0, 2).toUpperCase()}
+              </span>
+              <div>
+                <h2>{auth.session.user.username}</h2>
+                <p>{roleLabel(auth.session.user)}</p>
+              </div>
+            </div>
+            <dl className="account-details">
+              <div>
+                <dt>Rôle</dt>
+                <dd>{roleLabel(auth.session.user)}</dd>
+              </div>
+              <div>
+                <dt>Expiration de la session</dt>
+                <dd>{formatTime(new Date(auth.session.expiresAt))}</dd>
+              </div>
+            </dl>
+            <Button icon="logout" onClick={() => void auth.signOut()}>
+              Se déconnecter
+            </Button>
+          </Panel>
+        ) : (
+          <LoginForm
+            onLogin={auth.signIn}
+            phase={auth.phase}
+            notice={auth.notice}
+          />
+        )}
+        <Panel className="info-panel">
+          <Icon name="shield" size={26} className="info-icon" />
+          <h2>Accès local</h2>
+          <p>
+            Les comptes sont créés par l’administrateur du backend. Les
+            statistiques et analyses nécessitent une session active.
+          </p>
+          <p>
+            Le jeton de session est conservé uniquement en mémoire dans cette
+            page.
+          </p>
+        </Panel>
+      </div>
+    </>
+  );
+}
+
+function Services({ services }: { services: ReturnType<typeof useHealth> }) {
+  return (
+    <>
+      <PageHeading
+        title="État des services"
+        description="Contrôlez la disponibilité du serveur et de la base PostgreSQL."
+      >
+        <BackToDashboard />
+      </PageHeading>
+      <div className="detail-grid">
+        <ServicePanel
+          health={services.health}
+          checkedAt={services.checkedAt}
+          onRetry={services.retry}
+          detailed
+        />
+        <Panel className="info-panel">
+          <Icon name="server" size={26} className="info-icon" />
+          <h2>Interface de l’API</h2>
+          <p>
+            Consultez les contrats HTTP et les opérations disponibles dans
+            Swagger.
+          </p>
+          <a
+            className="button button-secondary"
+            href="/docs"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Documentation API <Icon name="external" size={16} />
+          </a>
+        </Panel>
+      </div>
+    </>
+  );
+}
 
 export default function App() {
-  const [readiness, setReadiness] =
-    useState<keyof typeof readinessMessages>("checking");
-  const [attempt, setAttempt] = useState(0);
+  const [page, setPage] = useState<Page>(currentPage);
+  const auth = useAuth();
+  const services = useHealth();
+  const { theme, toggle } = useTheme();
 
   useEffect(() => {
-    const controller = new AbortController();
-    const signal = AbortSignal.any([
-      controller.signal,
-      AbortSignal.timeout(7000),
-    ]);
-
-    fetch("/api/v1/health/ready", { cache: "no-store", signal })
-      .then((response) => {
-        if (!controller.signal.aborted) {
-          setReadiness(response.ok ? "ready" : "unavailable");
-        }
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) {
-          setReadiness("unavailable");
-        }
-      });
-
-    return () => controller.abort();
-  }, [attempt]);
-
-  function recheck() {
-    setReadiness("checking");
-    setAttempt((previous) => previous + 1);
-  }
+    const navigate = () => {
+      // The skip link targets the current page's main landmark.
+      if (window.location.hash === "#main-content") return;
+      setPage(currentPage());
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
 
   return (
-    <main className="min-h-screen bg-slate-50 px-6 py-16 text-slate-900 sm:py-24">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          OncoTrack AI
-        </h1>
-        <p className="mt-3 text-lg text-slate-600">
-          Academic research prototype for longitudinal analysis of oncology
-          reports.
-        </p>
-
-        <section className="my-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold">Service status</h2>
-          <p className="mt-2 text-slate-700" role="status">
-            {readinessMessages[readiness]}
-          </p>
-          <button
-            className="mt-4 rounded-md bg-teal-800 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 disabled:opacity-60"
-            disabled={readiness === "checking"}
-            onClick={recheck}
-            type="button"
-          >
-            Check again
-          </button>
-        </section>
-
-        <p className="text-sm leading-relaxed text-slate-600">
-          Research and educational prototype. Not clinically validated. Not
-          intended for diagnosis or treatment decisions.
-        </p>
-      </div>
-    </main>
+    <Shell
+      page={page}
+      session={auth.session}
+      health={services.health}
+      theme={theme}
+      onTheme={toggle}
+      onLogout={() => void auth.signOut()}
+    >
+      {page === "dashboard" && (
+        <Dashboard
+          key={auth.session?.token ?? "guest"}
+          auth={auth}
+          services={services}
+        />
+      )}
+      {page === "services" && <Services services={services} />}
+      {page === "account" && <Account auth={auth} />}
+    </Shell>
   );
 }
