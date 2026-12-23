@@ -24,7 +24,7 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Longitudinal tracking    | Patient timelines, proposed lesion links, historical measurements, and ambiguity flags for review.               |
 | Secure local API         | Local accounts, revocable sessions, role checks, bounded document uploads, and authenticated analysis routes.    |
 | Frontend dashboard       | Responsive navigation, light and dark themes, local sign-in, live database counts, and service status.           |
-| Patient and documents    | Searchable patient records, examination history, PDF/TXT import, processing status, and page previews.           |
+| Patients and documents   | Searchable patient records, examination history, PDF/TXT import, processing status, and page previews.           |
 
 The web interface provides a responsive research dashboard, searchable patient records, examination histories, and PDF/TXT import and preview. The backend exposes authenticated clinical and analysis endpoints. Document reading, extraction, knowledge retrieval, validation, RECIST target assessment, and longitudinal lesion tracking are also available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 15 verification log](docs/daily_logs/day_15.md)
 
@@ -146,6 +146,20 @@ Sign in with a local account and open **Patients**, **Examens**, or **Documents*
 4. Open **Aperçu** to view a rendered PDF page or the normalized text. Page identity, reading method, status, and source fingerprint are preserved. **Télécharger l’original** retrieves the verified source file.
 
 Both administrators and reviewers can consult the records and import documents. The backend validates every upload and produces bounded PNG previews for PDF pages. The existing migration `0002` remains current. [Patient/document architecture and routes](docs/architecture/patients-documents.md)
+
+### Try a synthetic report
+
+The repository includes three annotated training documents that can be opened through the workspace after associating them with their corresponding synthetic examination.
+
+| Sample                                                  | What to inspect                              |
+| ------------------------------------------------------- | -------------------------------------------- |
+| [TXT report](data/synthetic/examples/DOC-P051-E02.txt)  | Normalized text and mixed measurement units. |
+| [Digital PDF](data/synthetic/examples/DOC-P014-E02.pdf) | Rendered pages and the extracted text layer. |
+| [Scanned PDF](data/synthetic/examples/DOC-P006-E02.pdf) | Page image and French OCR output.            |
+
+During import, the transfer percentage measures the bytes sent by the browser. The subsequent processing indicator remains active until the API responds. If the wait is interrupted, refresh the document list to check the stored status before trying the import again.
+
+**Verified on Day 15** — 200 backend, corpus and experiment tests and 15 frontend tests passed. A native Microsoft Edge session verified the patient forms, real PDF/TXT imports, French OCR, original downloads, role permissions, and responsive layouts. [Verification details](docs/daily_logs/day_15.md)
 
 ## Health API
 
@@ -486,6 +500,8 @@ L’API locale protège l’accès aux patients synthétiques avec des comptes e
 Le tableau de bord responsive affiche les vrais décomptes de PostgreSQL après connexion, avec une navigation en français, des thèmes clair et sombre et des états de chargement et d’erreur. [Architecture du frontend](docs/architecture/frontend-dashboard.md)
 
 Les rubriques Patients, Examens et Documents permettent de gérer les dossiers synthétiques, consulter la chronologie, importer un compte rendu et vérifier son aperçu PDF ou son texte normalisé. [Guide des dossiers](docs/architecture/patients-documents.md)
+
+Pour essayer l'importation et comparer les modes de lecture, trois comptes rendus synthétiques annotés sont disponibles dans le dépôt. [Exemples de documents](data/synthetic/examples/README.md)
 
 ## Author
 
