@@ -4,7 +4,7 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
-[Run the app](#run-the-app) · [Dashboard](#frontend-dashboard) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Use the secure API](#secure-local-api) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Track lesions](#longitudinal-lesion-tracking) · [Résumé en français](#résumé-en-français)
+[Run the app](#run-the-app) · [Dashboard](#frontend-dashboard) · [Patient and document workspace](#patient-and-document-workspace) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Use the secure API](#secure-local-api) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Track lesions](#longitudinal-lesion-tracking) · [Résumé en français](#résumé-en-français)
 
 ## Project status
 
@@ -24,8 +24,9 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Longitudinal tracking    | Patient timelines, proposed lesion links, historical measurements, and ambiguity flags for review.               |
 | Secure local API         | Local accounts, revocable sessions, role checks, bounded document uploads, and authenticated analysis routes.    |
 | Frontend dashboard       | Responsive navigation, light and dark themes, local sign-in, live database counts, and service status.           |
+| Patient and documents    | Searchable patient records, examination history, PDF/TXT import, processing status, and page previews.           |
 
-The web interface provides a responsive research dashboard with authenticated statistics and independent service status checks. The backend exposes authenticated clinical and analysis endpoints. Document reading, extraction, knowledge retrieval, validation, RECIST target assessment, and longitudinal lesion tracking are also available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 14 verification log](docs/daily_logs/day_14.md)
+The web interface provides a responsive research dashboard, searchable patient records, examination histories, and PDF/TXT import and preview. The backend exposes authenticated clinical and analysis endpoints. Document reading, extraction, knowledge retrieval, validation, RECIST target assessment, and longitudinal lesion tracking are also available from the command line. [Research protocol](#research-specification) · [Roadmap](PROJECT_PLAN.md) · [Project progress](PROGRESS.md) · [Day 15 verification log](docs/daily_logs/day_15.md)
 
 ## Research specification
 
@@ -134,6 +135,17 @@ These counts were observed during the Day 14 browser verification after loading 
 The dashboard handles locked, loading, empty, error, and populated states. Its bar chart represents the current totals provided by `GET /api/v1/stats`. Sign-in uses the locally provisioned account and the token stays in memory until logout, expiration, or a full page reload. The theme preference is saved in the browser. [Frontend architecture and verification](docs/architecture/frontend-dashboard.md)
 
 Use **Actualiser** to refresh the statistics and service checks, **État des services** to inspect API and database availability, and **Mon compte** to check your role or sign out. The theme control is available in the header, including on mobile. Navigation was verified in Microsoft Edge at widths from 320 to 1440 pixels. [Day 14 browser checks](docs/daily_logs/day_14.md)
+
+## Patient and document workspace
+
+Sign in with a local account and open **Patients**, **Examens**, or **Documents** in the sidebar.
+
+1. Search for a patient by code or oncology context. Administrators can create a synthetic patient and edit the context.
+2. Open the examination history. Administrators can register an examination with its date, modality, optional slice thickness, and baseline designation.
+3. Open **Voir les documents** for an examination, select or drop a PDF/TXT (up to 20 MiB), and import it. The interface shows actual transfer progress followed by the server's processing stage.
+4. Open **Aperçu** to view a rendered PDF page or the normalized text. Page identity, reading method, status, and source fingerprint are preserved. **Télécharger l’original** retrieves the verified source file.
+
+Both administrators and reviewers can consult the records and import documents. The backend validates every upload and produces bounded PNG previews for PDF pages. The existing migration `0002` remains current. [Patient/document architecture and routes](docs/architecture/patients-documents.md)
 
 ## Health API
 
@@ -472,6 +484,8 @@ Le suivi longitudinal rapproche les lésions entre examens, calcule les écarts 
 L’API locale protège l’accès aux patients synthétiques avec des comptes et sessions révocables, contrôle les imports PDF/TXT et relie les services d’analyse et leurs preuves. [Documentation de l’API](docs/architecture/api-securisee.md)
 
 Le tableau de bord responsive affiche les vrais décomptes de PostgreSQL après connexion, avec une navigation en français, des thèmes clair et sombre et des états de chargement et d’erreur. [Architecture du frontend](docs/architecture/frontend-dashboard.md)
+
+Les rubriques Patients, Examens et Documents permettent de gérer les dossiers synthétiques, consulter la chronologie, importer un compte rendu et vérifier son aperçu PDF ou son texte normalisé. [Guide des dossiers](docs/architecture/patients-documents.md)
 
 ## Author
 

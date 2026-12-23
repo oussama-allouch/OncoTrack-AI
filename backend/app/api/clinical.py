@@ -6,6 +6,7 @@ from urllib.parse import quote
 from fastapi import APIRouter, Body, Header, Path, Query, Response
 
 from ..data import clinical
+from ..document_processing.processor import MAX_PAGES
 from ..models import Examination, ExtractionRun, MedicalDocument, Patient
 from ..services import analysis, documents
 from .auth import Admin, Authenticated, Db
@@ -36,9 +37,13 @@ def stats(db: Db, principal: Authenticated) -> dict[str, int]:
 
 @router.get("/patients", response_model=list[PatientView])
 def list_patients(
-    db: Db, principal: Authenticated, offset: Offset = 0, limit: Limit = 50
+    db: Db,
+    principal: Authenticated,
+    offset: Offset = 0,
+    limit: Limit = 50,
+    q: Annotated[str | None, Query(max_length=80)] = None,
 ):
-    return clinical.patients(db, offset, limit)
+    return clinical.patients(db, offset, limit, q)
 
 
 @router.post("/patients", response_model=PatientView, status_code=201)
@@ -147,6 +152,21 @@ def download_document(document_id: Id, db: Db, principal: Authenticated):
 @router.post("/documents/{document_id}/process")
 def process_document(document_id: Id, db: Db, principal: Authenticated):
     return documents.process_existing(db, document_id, principal.user.id)
+
+
+@router.get(
+    "/documents/{document_id}/preview/{page}",
+    response_class=Response,
+    responses={200: {"content": {"image/png": {}}}},
+)
+def preview_document(
+    document_id: Id,
+    page: Annotated[int, Path(ge=1, le=MAX_PAGES)],
+    db: Db,
+    principal: Authenticated,
+):
+    row = clinical.required(db, MedicalDocument, document_id)
+    return Response(documents.preview_page(row, page), media_type="image/png")
 
 
 @router.get("/documents/{document_id}/text")

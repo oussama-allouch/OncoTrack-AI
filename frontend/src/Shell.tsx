@@ -2,25 +2,27 @@ import { useEffect, useRef, type ReactNode } from "react";
 import type { Health, Session } from "./api";
 import { healthSummary, Icon, roleLabel, type IconName } from "./components";
 import type { Theme } from "./hooks";
-
-export type Page = "dashboard" | "services" | "account";
+import type { Page } from "./navigation";
 
 export const pageTitles: Record<Page, string> = {
   dashboard: "Tableau de bord",
+  patients: "Patients",
+  examinations: "Examens",
+  documents: "Documents",
   services: "État des services",
   account: "Mon compte",
 };
 
 const navigation: { page: Page; icon: IconName }[] = [
   { page: "dashboard", icon: "dashboard" },
+  { page: "patients", icon: "patients" },
+  { page: "examinations", icon: "calendar" },
+  { page: "documents", icon: "documents" },
   { page: "services", icon: "activity" },
   { page: "account", icon: "user" },
 ];
 
 const upcoming: { label: string; icon: IconName }[] = [
-  { label: "Patients", icon: "patients" },
-  { label: "Examens", icon: "calendar" },
-  { label: "Documents", icon: "documents" },
   { label: "Analyses IA", icon: "scan" },
   { label: "Suivi RECIST", icon: "chart" },
   { label: "Rapports", icon: "report" },

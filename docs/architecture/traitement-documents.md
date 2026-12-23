@@ -15,7 +15,7 @@ python -m app.document_processing ../data/synthetic/examples/DOC-P014-E02.pdf
 python -m app.document_processing ../data/synthetic/examples/DOC-P006-E02.pdf
 ```
 
-`--ocr-language fra+eng` active deux langues si les deux modèles sont disponibles. `--force-ocr` permet de relire les pages d’un PDF lorsqu’une couche texte partielle ou incorrecte a été détectée lors de la relecture. Le module retourne le JSON sur la sortie standard. L’API du jour 13 réutilise le traitement par défaut et stocke la source et les pages normalisées dans PostgreSQL. [Import HTTP](api-securisee.md#import-et-chaîne-danalyse)
+`--ocr-language fra+eng` active deux langues si les deux modèles sont disponibles. `--force-ocr` permet de relire les pages d’un PDF lorsqu’une couche texte partielle ou incorrecte a été détectée lors de la relecture. Le module retourne le JSON sur la sortie standard. L’API du jour 13 réutilise le traitement par défaut et stocke la source et les pages normalisées dans PostgreSQL. Le jour 15 ajoute l’import depuis l’interface et l’aperçu visuel PNG des pages PDF. [Import HTTP](api-securisee.md#import-et-chaîne-danalyse) · [Dossiers et documents](patients-documents.md)
 
 ## Coordonnées et normalisation
 

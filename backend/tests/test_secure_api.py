@@ -42,6 +42,102 @@ def test_password_hash_is_salted_and_verifies():
         hash_password("short")
 
 
+def test_patient_search_is_case_insensitive_paginated_and_literal(client, accounts):
+    admin = login(client, accounts)
+    reviewer = login(client, accounts, "reviewer")
+    first = post(client, "/patients", admin, {"code": "P001", "cancer_context": "Lung"})
+    second = post(
+        client, "/patients", admin, {"code": "P002", "cancer_context": "Liver"}
+    )
+    third = post(
+        client, "/patients", admin, {"code": "P003", "cancer_context": "100% synthetic"}
+    )
+    response = client.get(
+        f"{API}/patients",
+        headers=reviewer,
+        params={"q": "p00", "limit": 1, "offset": 1},
+    )
+    assert response.status_code == 200 and response.json() == [second]
+    assert client.get(
+        f"{API}/patients", headers=reviewer, params={"q": "lung"}
+    ).json() == [first]
+    assert client.get(
+        f"{API}/patients", headers=reviewer, params={"q": "%"}
+    ).json() == [third]
+    assert len(client.get(f"{API}/patients", headers=reviewer).json()) == 3
+
+
+def test_pdf_preview_is_authenticated_bounded_and_source_verified(
+    client, accounts, migrated, monkeypatch
+):
+    admin = login(client, accounts)
+    reviewer = login(client, accounts, "reviewer")
+    examination = exam(client, admin, patient(client, admin)["id"])
+    with pymupdf.open() as pdf:
+        pdf.new_page(width=200, height=300).insert_text((20, 30), "Synthetic page 1")
+        pdf.new_page(width=5000, height=5000).insert_text((50, 60), "Synthetic page 2")
+        content = pdf.tobytes()
+    imported = upload(
+        client, reviewer, examination["id"], content, "preview.pdf", "application/pdf"
+    )
+    assert imported.status_code == 201
+    doc = imported.json()
+    path = f"{API}/documents/{doc['id']}/preview"
+    assert client.get(f"{path}/1").status_code == 401
+    first = client.get(f"{path}/1", headers=reviewer)
+    second = client.get(f"{path}/2", headers=reviewer)
+    for response in (first, second):
+        assert (
+            response.status_code == 200
+            and response.headers["Content-Type"] == "image/png"
+        )
+        assert response.headers["Cache-Control"] == "no-store"
+        assert response.content.startswith(b"\x89PNG\r\n\x1a\n")
+        assert 0 < int.from_bytes(response.content[16:20], "big") <= 1602
+        assert 0 < int.from_bytes(response.content[20:24], "big") <= 1602
+    assert first.content != second.content
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    from time import sleep
+    from app.services import documents as document_service
+
+    holding = Event()
+    reading_source = Event()
+    original_source = document_service.source_bytes
+
+    def source_bytes(row):
+        content = original_source(row)
+        reading_source.set()
+        return content
+
+    monkeypatch.setattr(document_service, "source_bytes", source_bytes)
+
+    def short_render():
+        with document_service.processing_lock:
+            holding.set()
+            assert reading_source.wait(timeout=2)
+            sleep(0.15)
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        pending = executor.submit(short_render)
+        assert holding.wait(timeout=2)
+        assert client.get(f"{path}/1", headers=reviewer).status_code == 200
+        pending.result()
+    assert client.get(f"{path}/3", headers=reviewer).status_code == 404
+    assert client.get(f"{path}/0", headers=reviewer).status_code == 422
+    txt = upload(client, reviewer, examination["id"], b"Fictional report.").json()
+    assert (
+        client.get(
+            f"{API}/documents/{txt['id']}/preview/1", headers=reviewer
+        ).status_code
+        == 415
+    )
+    with Session(migrated) as db:
+        db.get(MedicalDocument, doc["id"]).file_content = b"changed source"
+        db.commit()
+    assert client.get(f"{path}/1", headers=reviewer).status_code == 409
+
+
 def test_revision_0002_preserves_existing_records(postgres):
     from sqlalchemy import text
     from conftest import migrate

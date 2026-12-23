@@ -29,13 +29,14 @@ Toutes les routes du tableau sont préfixées par `/api/v1`. `A` désigne un adm
 | `POST /auth/login` | Public | Connexion locale, retour du jeton. |
 | `GET /auth/me`, `POST /auth/logout` | A/R | Identité du compte, révocation de la session. Déconnexion `204`. |
 | `GET /stats` | A/R | Décomptes des patients, examens, documents et exécutions d’extraction. |
-| `GET /patients`, `POST /patients` | A/R lecture, A création | Liste paginée et création d’un patient synthétique (`code`, `cancer_context` facultatif). |
+| `GET /patients`, `POST /patients` | A/R lecture, A création | Liste paginée, recherche facultative `q` sur le code/contexte, et création d’un patient synthétique (`code`, `cancer_context` facultatif). |
 | `GET /patients/{patient_id}`, `PATCH /patients/{patient_id}` | A/R lecture, A modification | Détail et modification du contexte oncologique. Le code reste stable. |
 | `GET /patients/{patient_id}/examinations`, `POST /patients/{patient_id}/examinations` | A/R lecture, A création | Chronologie et création d’un examen (`code`, `exam_date` ISO, `modality`, `slice_thickness_mm` facultatif, `is_baseline`). |
 | `GET /examinations/{examination_id}` | A/R | Métadonnées d’un examen. |
 | `GET /examinations/{examination_id}/documents`, `POST /examinations/{examination_id}/documents` | A/R | Liste et import binaire PDF/TXT avec contrôle et normalisation. |
 | `GET /documents/{document_id}` | A/R | Métadonnées et statut du document. |
 | `GET /documents/{document_id}/content` | A/R | Téléchargement en pièce jointe de la source vérifiée. |
+| `GET /documents/{document_id}/preview/{page}` | A/R | Rendu statique PNG d’une page PDF vérifiée, introduit au jour 15. |
 | `POST /documents/{document_id}/process`, `GET /documents/{document_id}/text` | A/R | Traitement d’un document existant et consultation de ses pages normalisées avec les preuves. |
 | `GET /documents/{document_id}/extractions`, `POST /documents/{document_id}/extractions` | A/R | Historique et lancement synchrone d’une méthode (`regex`, `ner`, `llm`, `llm_rag`). |
 | `GET /extractions/{run_id}` | A/R | Résultat structuré, citations éventuelles, validation et référence d’audit. |

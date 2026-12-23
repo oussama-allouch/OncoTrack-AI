@@ -87,6 +87,30 @@ const paths = {
     </>
   ),
   chevron: <path d="m9 18 6-6-6-6" />,
+  chevronLeft: <path d="m15 18-6-6 6-6" />,
+  plus: <path d="M12 4v16M4 12h16" />,
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m16 16 5 5" />
+    </>
+  ),
+  edit: (
+    <>
+      <path d="m13 5 6 6M4 20l4-1 13-13-5-5L3 14z" />
+      <path d="M13 21h8" />
+    </>
+  ),
+  upload: (
+    <>
+      <path d="M12 16V3m-5 5 5-5 5 5M3 15v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 3v13m-5-5 5 5 5-5M3 16v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4" />
+    </>
+  ),
   arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
   external: (
     <>

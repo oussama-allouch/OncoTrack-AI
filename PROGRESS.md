@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 14 — Frontend architecture and design. Completed on 2026-12-22. The French responsive dashboard shows authenticated database statistics, service availability and local session controls.
+Day 15 — Patient and document interfaces. Completed on 2026-12-23. The authenticated French workspace supports patient records, examination history, PDF/TXT import, processing progress, and document previews.
 
 ## Completed
 
@@ -24,6 +24,7 @@ Day 14 — Frontend architecture and design. Completed on 2026-12-22. The French
 - Added deterministic lesion association across examinations, patient timelines, chronological histories, measurement changes, and abstention for ambiguous associations. [Longitudinal tracking](docs/research/suivi-longitudinal.md)
 - Added authenticated REST endpoints, local account provisioning, role-based access, expiring revocable sessions, bounded uploads and transactional document storage. Alembic revision `0002` adds the session table and source-document columns. [Secure API](docs/architecture/api-securisee.md)
 - Added responsive browser navigation, reusable interface components, light and dark themes, local authentication, live statistics, and loading, empty, locked and error states. [Frontend dashboard](docs/architecture/frontend-dashboard.md)
+- Added searchable patient records, role-aware patient and examination forms, chronological examination history, paginated lists, PDF/TXT import, actual transfer progress, normalized text and bounded page previews. [Patient and document interfaces](docs/architecture/patients-documents.md)
 
 ## Test status
 
@@ -38,6 +39,7 @@ Day 14 — Frontend architecture and design. Completed on 2026-12-22. The French
 - The tracking evaluator processed 83 annotated structured validation reports from 20 patients. It returned 120 exact predecessor links, four other links with the correct reference identity, and eight missed exact links (precision 96.77%, recall 93.75%, F1 95.24%). [Tracking metrics](experiments/results/tracking-validation.json)
 - All 198 backend, corpus and experiment tests passed with PostgreSQL and French OCR, including 17 new API/security cases. The native HTTP smoke check returned 47 mm through both Regex and spaCy and three citations through the real FAISS retrieval service. Real local Qwen2.5-3B inference retained 12 mm through both LLM and LLM+RAG; the latter returned three citations. All four extraction results required review.
 - All seven frontend API client tests and the 198 existing backend, corpus and experiment tests passed. ESLint, Prettier and the TypeScript/Vite production build passed. Microsoft Edge checks confirmed live counts of 60 patients, 246 examinations, 246 documents and one executed Regex extraction, the empty state, loading, real API outage/recovery, revoked sessions, theme persistence and responsive navigation from 320 to 1440 pixels. [Day 14 verification](docs/daily_logs/day_14.md)
+- All 200 backend, corpus and experiment tests and 15 frontend client tests passed on Day 15. Ruff, ESLint, Prettier and the TypeScript/Vite production build passed. Microsoft Edge verified patient and examination forms, digital and scanned PDF import, real French OCR, TXT import, original downloads, preview navigation, role enforcement and responsive views with PostgreSQL. [Day 15 verification](docs/daily_logs/day_15.md)
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -50,7 +52,8 @@ Day 14 — Frontend architecture and design. Completed on 2026-12-22. The French
 - The RAG corpus covers a limited set of RECIST topics. Its impact on report extraction accuracy remains to be measured.
 - The RECIST engine needs explicit human-reviewed target correspondences, complete comparable examination history, and reviewed measurements.
 - Longitudinal proposals require human review. Matching on real extraction outputs, additional anatomical vocabulary, and held-out test patients remains to be evaluated.
-- Local API authorization uses two shared workspace roles. The prototype needs further deployment security work before use outside the local synthetic research environment. Patient and document management interfaces, analysis visualizations, and the final scientific evaluation remain scheduled for later days.
+- Local API authorization uses two shared workspace roles. The prototype needs further deployment security work before use outside the local synthetic research environment. Analysis visualizations and the final scientific evaluation remain scheduled for later days.
+- Document processing is synchronous on the server. The browser reports actual transfer progress followed by an indeterminate processing stage, and a cancelled wait may leave a completed import. Clinical analysis and correction screens remain scheduled for later days.
 - The dashboard shows current aggregate counts. Detailed accessibility and deployment validation remain to be completed.
 
 ## Technical decisions
@@ -72,7 +75,8 @@ Day 14 — Frontend architecture and design. Completed on 2026-12-22. The French
 - Associate lesions conservatively using explicit markers, compatible anatomy and comparable prior measurements. Preserve gaps, evidence references, and uncertainty, and keep first observations distinct from the report's new-lesion flag.
 - Provision local accounts interactively, store salted password hashes and hashed opaque session tokens, and check the account and expiration on each protected request. Store validated source bytes with their processed text and keep extraction and assessment results pending human review.
 - Keep frontend sessions in memory, persist only the theme preference, and use the same-origin Vite proxy for the API and its documentation. Display unknown or unavailable statistics explicitly and render zero only when the backend returns zero.
+- Use the existing binary document API for imports, verify parent record relationships in the interface and render PDF pages on the server as bounded static PNGs from fingerprint-verified sources. Keep the recorded page text, status and original file accessible through authenticated requests.
 
 ## Next task
 
-Day 15 — Patient and document interfaces, once requested.
+Day 16 — AI analysis interfaces, once requested.

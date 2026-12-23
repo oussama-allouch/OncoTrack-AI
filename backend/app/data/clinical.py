@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from ..api.errors import ApiError
@@ -44,10 +44,17 @@ def persist(db: Session, row, actor: int, action: str, entity_type: str):
     return row
 
 
-def patients(db: Session, offset: int, limit: int):
-    return db.scalars(
-        select(Patient).order_by(Patient.id).offset(offset).limit(limit)
-    ).all()
+def patients(db: Session, offset: int, limit: int, search: str | None = None):
+    query = select(Patient)
+    if search and search.strip():
+        term = search.strip()
+        query = query.where(
+            or_(
+                Patient.code.icontains(term, autoescape=True),
+                Patient.cancer_context.icontains(term, autoescape=True),
+            )
+        )
+    return db.scalars(query.order_by(Patient.id).offset(offset).limit(limit)).all()
 
 
 def examinations(db: Session, patient_id: int, offset: int, limit: int):

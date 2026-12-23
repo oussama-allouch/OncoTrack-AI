@@ -1359,3 +1359,734 @@ a.nav-item:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Patient, examination and document workspaces. */
+.record-form-panel {
+  margin-bottom: 18px;
+}
+.record-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 18px;
+}
+.field-hint {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 0 14px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.checkbox-field input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+}
+.record-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.records-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.records-toolbar > div {
+  min-width: 0;
+}
+.records-toolbar h2 {
+  font-size: 17px;
+}
+.records-toolbar p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.search-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 165px;
+  width: 230px;
+}
+.search-input > svg {
+  position: absolute;
+  left: 11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input input {
+  width: 100%;
+  min-height: 39px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  color: var(--text);
+  padding: 8px 10px 8px 36px;
+  font-size: 13px;
+}
+.search-input input::placeholder {
+  color: var(--muted);
+}
+.record-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+}
+.table-scroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+.record-table thead th {
+  color: var(--muted);
+  background: var(--surface-muted);
+  font-size: 11px;
+  font-weight: 650;
+  padding: 12px 14px;
+  white-space: nowrap;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.record-table thead th:first-child {
+  border-left: 1px solid var(--line);
+  border-radius: 8px 0 0 8px;
+}
+.record-table thead th:last-child {
+  text-align: right;
+  border-right: 1px solid var(--line);
+  border-radius: 0 8px 8px 0;
+}
+.record-table tbody td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.record-table tbody td:last-child {
+  text-align: right;
+}
+.record-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.record-table tbody tr:hover {
+  background: color-mix(in srgb, var(--surface-muted) 65%, var(--surface));
+}
+.record-table .button {
+  min-height: 34px;
+  font-size: 11.5px;
+  padding: 7px 10px;
+}
+.record-table .nowrap {
+  white-space: nowrap;
+}
+.record-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.record-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+}
+.record-identity > div {
+  min-width: 0;
+}
+.record-identity strong {
+  display: block;
+  font-weight: 680;
+  overflow-wrap: anywhere;
+}
+.record-identity small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.record-badge {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--surface-muted);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.record-badge.status-ready {
+  color: var(--teal-ink);
+  background: var(--teal-soft);
+}
+.record-badge.status-unavailable {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.record-badge.status-unknown {
+  color: var(--amber-ink);
+  background: var(--amber-soft);
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  margin-top: 9px;
+  padding-top: 13px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pagination .button {
+  min-height: 34px;
+  font-size: 11.5px;
+  padding-inline: 9px;
+}
+.record-loading {
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.record-success {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 13px;
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.patient-summary {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.patient-summary-main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.patient-summary-main h2 {
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+.patient-avatar {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+.patient-facts {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex: 1;
+  flex-wrap: wrap;
+  margin: 0;
+  min-width: 0;
+}
+.patient-facts div {
+  min-width: 0;
+}
+.patient-facts dt,
+.record-properties dt {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.patient-facts dd,
+.record-properties dd {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--text);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.page-heading h1 {
+  overflow-wrap: anywhere;
+}
+.exam-context-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.exam-context-panel > div {
+  flex: 1;
+  min-width: 100px;
+}
+.exam-context-panel strong {
+  font-weight: 680;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.exam-context-panel > div > span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.documents-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.document-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.document-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 80px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.document-list li:last-child {
+  border-bottom: 0;
+}
+.document-list-copy {
+  flex: 1;
+  min-width: 0;
+}
+.document-list-copy strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 680;
+  overflow-wrap: anywhere;
+}
+.document-list-copy > span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.document-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.document-row-actions .button {
+  min-height: 33px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+}
+.upload-dropzone {
+  padding: 20px 13px 16px;
+  background: var(--surface-muted);
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.upload-dropzone:focus-within {
+  border-color: var(--primary);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.upload-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+.upload-dropzone label {
+  font-size: 13px;
+  font-weight: 650;
+}
+.upload-dropzone p {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.file-picker {
+  cursor: pointer;
+  white-space: normal;
+}
+.file-picker-disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+.selected-file {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 13px 0;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--muted);
+}
+.selected-file > div {
+  flex: 1;
+  min-width: 0;
+}
+.selected-file strong {
+  display: block;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.selected-file span {
+  display: block;
+  font-size: 11px;
+  margin-top: 4px;
+}
+.selected-file .icon-button {
+  width: 30px;
+  height: 30px;
+}
+.upload-submit {
+  width: 100%;
+  margin-top: 12px;
+}
+.upload-footnote {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+.upload-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-muted);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  margin: 12px 0 7px;
+}
+.upload-progress strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+.upload-progress progress {
+  display: block;
+  width: 100%;
+  height: 11px;
+  accent-color: var(--primary);
+}
+.upload-progress p {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.record-back {
+  margin: 0 0 16px;
+}
+.document-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.document-preview-panel {
+  overflow: hidden;
+}
+.document-preview-panel .panel-heading p {
+  overflow-wrap: anywhere;
+}
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+}
+.preview-tabs,
+.page-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.preview-toolbar .button {
+  font-size: 11.5px;
+  padding-inline: 10px;
+  min-height: 34px;
+}
+.page-controls .icon-button {
+  width: 31px;
+  height: 34px;
+  border: 1px solid var(--line);
+}
+.page-controls select {
+  min-height: 34px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 7px;
+}
+.page-controls select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.preview-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 13px 0;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.pdf-canvas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 320px;
+  padding: 16px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.pdf-canvas img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 12px #00000012;
+}
+.document-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  font-size: 12.5px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  max-height: 70vh;
+  min-height: 250px;
+  overflow: auto;
+  color: var(--text);
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 16px;
+  margin: 0;
+}
+.document-properties .panel-heading {
+  flex-wrap: wrap;
+}
+.record-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 0 0 19px;
+}
+.record-properties > div {
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.record-properties .hash-value {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.document-properties > .button {
+  width: 100%;
+}
+.document-properties .notice {
+  margin: 12px 0 0;
+}
+
+@media (min-width: 960px) and (max-width: 1190px) {
+  .documents-grid,
+  .document-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .search-form {
+    justify-content: flex-start;
+  }
+  .records-toolbar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .documents-grid,
+  .document-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .records-toolbar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .search-form {
+    flex: 1;
+    justify-content: flex-start;
+  }
+  .search-input {
+    flex: 1;
+  }
+  .patient-summary {
+    gap: 12px;
+  }
+  .patient-facts {
+    flex: 1 0 100%;
+    gap: 18px;
+  }
+  .pdf-canvas {
+    padding: 9px;
+    min-height: 220px;
+  }
+}
+@media (max-width: 530px) {
+  .record-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .record-table,
+  .record-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .record-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .record-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .record-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .record-table tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    text-align: left;
+  }
+  .record-table tbody td:first-child,
+  .record-table tbody td:last-child {
+    grid-column: 1/-1;
+  }
+  .record-table tbody td:last-child {
+    text-align: left;
+  }
+  .record-table tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .record-table tbody td:last-child .button {
+    width: 100%;
+  }
+  .search-form {
+    width: 100%;
+  }
+  .search-input {
+    min-width: 130px;
+  }
+  .pagination {
+    flex-wrap: wrap;
+  }
+  .form-actions .button {
+    flex: 1;
+  }
+  .document-list li {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .document-row-actions {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    padding-left: 47px;
+  }
+  .patient-summary-main {
+    flex: 1 0 100%;
+  }
+  .exam-context-panel .button {
+    flex: 1 0 100%;
+  }
+  .preview-toolbar {
+    align-items: flex-start;
+  }
+  .document-text {
+    padding: 12px;
+  }
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## Day 15 — 2026-12-23
+
+- Added searchable, paginated patient management, context editing, examination creation and chronological examination history with role-aware forms.
+- Added examination-linked PDF/TXT upload, actual transfer progress, processing states, page previews, normalized text, and verified original downloads.
+- Added authenticated, bounded server-side PDF page rendering and optional patient search to the existing API.
+- Added frontend record client tests, backend API regressions, and patient/document interface documentation.
+
 ## Day 14 — 2026-12-22
 
 - Added a responsive French research dashboard, shared navigation, reusable interface components, and light/dark themes.

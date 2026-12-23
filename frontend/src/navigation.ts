@@ -1,0 +1,42 @@
+export type Page =
+  | "dashboard"
+  | "patients"
+  | "examinations"
+  | "documents"
+  | "services"
+  | "account";
+
+export type Route = {
+  page: Page;
+  patientId?: number;
+  examinationId?: number;
+  documentId?: number;
+};
+
+function parseId(value: string): number | undefined {
+  if (!/^[1-9]\d*$/.test(value)) return undefined;
+  const id = Number(value);
+  return Number.isSafeInteger(id) && id <= 2_147_483_647 ? id : undefined;
+}
+
+export function parseRoute(hash: string): Route {
+  const [page, ...parts] = hash.replace(/^#/, "").split("/");
+  if (page === "services" || page === "account") return { page };
+  if (page !== "patients" && page !== "examinations" && page !== "documents")
+    return { page: "dashboard" };
+  const ids = parts.map(parseId);
+  if (
+    ids.some((id) => id === undefined) ||
+    ids.length > (page === "documents" ? 3 : 1)
+  )
+    return { page };
+  return { page, patientId: ids[0], examinationId: ids[1], documentId: ids[2] };
+}
+
+export function documentPath(
+  patientId: number,
+  examinationId?: number,
+  documentId?: number,
+) {
+  return `#documents/${patientId}${examinationId === undefined ? "" : `/${examinationId}`}${documentId === undefined ? "" : `/${documentId}`}`;
+}

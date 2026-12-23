@@ -2,11 +2,13 @@
 
 from dataclasses import asdict
 from hashlib import sha256
+from math import isfinite
 from os import getenv
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
 
+import pymupdf
 from sqlalchemy.orm import Session
 
 from ..api.errors import ApiError
@@ -17,7 +19,7 @@ from ..document_processing import (
     ProcessedPage,
     process_bytes,
 )
-from ..document_processing.processor import MAX_FILE_BYTES
+from ..document_processing.processor import MAX_FILE_BYTES, MAX_PAGES
 from ..document_processing.text import LineSpan
 from ..models import Examination, MedicalDocument
 
@@ -121,6 +123,39 @@ def source_bytes(row: MedicalDocument) -> bytes:
     ):
         raise ApiError(409, "Source document fingerprint mismatch")
     return content
+
+
+def preview_page(row: MedicalDocument, page_number: int) -> bytes:
+    """Render a verified PDF page into a bounded, non-interactive PNG."""
+    if row.format not in {"digital_pdf", "scanned_pdf"}:
+        raise ApiError(415, "Visual preview requires a PDF document")
+    content = source_bytes(row)
+    # A canceled browser request may still be finishing its short render.
+    # Wait briefly for that render while keeping long OCR work bounded.
+    if not processing_lock.acquire(timeout=3):
+        raise ApiError(503, "Document processor busy; retry later")
+    try:
+        with pymupdf.open(stream=content, filetype="pdf") as pdf:
+            if pdf.needs_pass or not 1 <= pdf.page_count <= MAX_PAGES:
+                raise ApiError(422, "PDF cannot be previewed")
+            if not 1 <= page_number <= pdf.page_count:
+                raise ApiError(404, "PDF page not found")
+            page = pdf[page_number - 1]
+            longest = max(page.rect.width, page.rect.height)
+            if not isfinite(longest) or longest <= 0:
+                raise ApiError(422, "Invalid PDF page dimensions")
+            scale = min(2.0, 1600 / longest)
+            matrix = pymupdf.Matrix(scale, scale)
+            bounds = (page.rect * matrix).irect
+            if not (0 < bounds.width <= 1602 and 0 < bounds.height <= 1602):
+                raise ApiError(422, "Invalid PDF page dimensions")
+            return page.get_pixmap(
+                matrix=matrix, colorspace=pymupdf.csRGB, alpha=False, annots=False
+            ).tobytes("png")
+    except (RuntimeError, ValueError, OverflowError):
+        raise ApiError(422, "PDF page could not be rendered") from None
+    finally:
+        processing_lock.release()
 
 
 def reconstruct(row: MedicalDocument) -> ProcessedDocument:

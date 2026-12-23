@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Dashboard } from "./Dashboard";
+import { DocumentWorkspace } from "./Documents";
+import { PatientDirectory, PatientWorkspace } from "./Patients";
 import {
   Button,
   LoginForm,
@@ -10,12 +12,8 @@ import {
   formatTime,
 } from "./components";
 import { useAuth, useHealth, useTheme } from "./hooks";
-import { BackToDashboard, PageHeading, Shell, type Page } from "./Shell";
-
-function currentPage(): Page {
-  const hash = window.location.hash.slice(1);
-  return hash === "services" || hash === "account" ? hash : "dashboard";
-}
+import { BackToDashboard, PageHeading, Shell, pageTitles } from "./Shell";
+import { parseRoute, type Route } from "./navigation";
 
 function Account({ auth }: { auth: ReturnType<typeof useAuth> }) {
   return (
@@ -114,7 +112,10 @@ function Services({ services }: { services: ReturnType<typeof useHealth> }) {
 }
 
 export default function App() {
-  const [page, setPage] = useState<Page>(currentPage);
+  const [route, setRoute] = useState<Route>(() =>
+    parseRoute(window.location.hash),
+  );
+  const { page, patientId, examinationId, documentId } = route;
   const auth = useAuth();
   const services = useHealth();
   const { theme, toggle } = useTheme();
@@ -123,7 +124,7 @@ export default function App() {
     const navigate = () => {
       // The skip link targets the current page's main landmark.
       if (window.location.hash === "#main-content") return;
-      setPage(currentPage());
+      setRoute(parseRoute(window.location.hash));
       window.scrollTo({ top: 0 });
     };
     window.addEventListener("hashchange", navigate);
@@ -148,6 +149,60 @@ export default function App() {
       )}
       {page === "services" && <Services services={services} />}
       {page === "account" && <Account auth={auth} />}
+      {(page === "patients" ||
+        page === "examinations" ||
+        page === "documents") &&
+        (auth.session ? (
+          <ClinicalPage
+            key={`${auth.session.token}-${page}-${patientId ?? "list"}-${examinationId ?? ""}-${documentId ?? ""}`}
+            route={route}
+            session={auth.session}
+            onExpired={auth.expire}
+          />
+        ) : (
+          <>
+            <PageHeading
+              title={pageTitles[page]}
+              description="Connectez-vous pour accéder aux dossiers de recherche."
+            />
+            <div className="detail-grid">
+              <LoginForm
+                onLogin={auth.signIn}
+                phase={auth.phase}
+                notice={auth.notice}
+              />
+            </div>
+          </>
+        ))}
     </Shell>
+  );
+}
+
+function ClinicalPage({
+  route,
+  session,
+  onExpired,
+}: {
+  route: Route;
+  session: NonNullable<ReturnType<typeof useAuth>["session"]>;
+  onExpired: (token: string) => void;
+}) {
+  const { page, patientId, examinationId, documentId } = route;
+  if (page !== "patients" && page !== "examinations" && page !== "documents")
+    return null;
+  const access = { session, onExpired };
+  if (patientId === undefined)
+    return <PatientDirectory access={access} section={page} />;
+  if (page === "documents" && examinationId !== undefined)
+    return (
+      <DocumentWorkspace
+        access={access}
+        patientId={patientId}
+        examinationId={examinationId}
+        documentId={documentId}
+      />
+    );
+  return (
+    <PatientWorkspace access={access} patientId={patientId} section={page} />
   );
 }
