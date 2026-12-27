@@ -13,7 +13,7 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Application foundation   | React and Tailwind service status page, FastAPI health endpoints, Swagger UI, and PostgreSQL connectivity.       |
 | Research specification   | RECIST 1.1 target-lesion scope, evidence requirements, a shared JSON extraction schema, and expected test cases. |
 | Synthetic dataset        | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
-| Database persistence     | 14 SQLAlchemy models, two Alembic migrations, and a repeatable demo import from the training split.              |
+| Database persistence     | 15 SQLAlchemy models, three Alembic migrations, and a repeatable demo import from the training split.            |
 | Document processing      | Local TXT and PDF reading, French OCR, and page-local evidence offsets.                                          |
 | Regex extraction         | French lesion, anatomy, date, and measurement extraction with page-local evidence and validation metrics.        |
 | spaCy NER                | Locally trained French entity recognition with structured extraction and held-out patient validation.            |
@@ -145,7 +145,7 @@ Sign in with a local account and open **Patients**, **Examens**, or **Documents*
 3. Open **Voir les documents** for an examination, select or drop a PDF/TXT (up to 20 MiB), and import it. The interface shows actual transfer progress followed by the server's processing stage.
 4. Open **Aperçu** to view a rendered PDF page or the normalized text. Page identity, reading method, status, and source fingerprint are preserved. **Télécharger l’original** retrieves the verified source file.
 
-Both administrators and reviewers can consult the records and import documents. The backend validates every upload and produces bounded PNG previews for PDF pages. The existing migration `0002` remains current. [Patient/document architecture and routes](docs/architecture/patients-documents.md)
+Both administrators and reviewers can consult the records and import documents. The backend validates every upload and produces bounded PNG previews for PDF pages. [Patient/document architecture and routes](docs/architecture/patients-documents.md)
 
 ### Try a synthetic report
 
@@ -161,6 +161,10 @@ During import, the transfer percentage measures the bytes sent by the browser. T
 
 **Verified on Day 15** — 200 backend, corpus and experiment tests and 15 frontend tests passed. A native Microsoft Edge session verified the patient forms, real PDF/TXT imports, French OCR, original downloads, role permissions, and responsive layouts. [Verification details](docs/daily_logs/day_15.md)
 
+## Analysis workspace
+
+Open **Analyses IA** to run an extraction and verify its values against highlighted passages. Save a versioned review before selecting the validated observations and confirming correspondences in **Suivi RECIST**. [Day 16 verification](docs/daily_logs/day_16.md)
+
 ## Health API
 
 | Route                      | Success response                                | Purpose                                                                                       |
@@ -172,7 +176,7 @@ With the default API port, inspect the readiness response using `curl -i http://
 
 ## Database migration and demo data
 
-With PostgreSQL running, set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the target database. From `backend/` with its virtual environment active, apply the migrations, confirm revision `0002` is current, and compare the database schema with the models.
+With PostgreSQL running, set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the target database. From `backend/` with its virtual environment active, apply the migrations, confirm revision `0003` is current, and compare the database schema with the models.
 
 ```sh
 python -m alembic upgrade head

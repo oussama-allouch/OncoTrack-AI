@@ -3,6 +3,8 @@ export type Page =
   | "patients"
   | "examinations"
   | "documents"
+  | "analysis"
+  | "recist"
   | "services"
   | "account";
 
@@ -22,12 +24,18 @@ function parseId(value: string): number | undefined {
 export function parseRoute(hash: string): Route {
   const [page, ...parts] = hash.replace(/^#/, "").split("/");
   if (page === "services" || page === "account") return { page };
-  if (page !== "patients" && page !== "examinations" && page !== "documents")
+  if (
+    page !== "patients" &&
+    page !== "examinations" &&
+    page !== "documents" &&
+    page !== "analysis" &&
+    page !== "recist"
+  )
     return { page: "dashboard" };
   const ids = parts.map(parseId);
   if (
     ids.some((id) => id === undefined) ||
-    ids.length > (page === "documents" ? 3 : 1)
+    ids.length > (page === "documents" || page === "analysis" ? 3 : 1)
   )
     return { page };
   return { page, patientId: ids[0], examinationId: ids[1], documentId: ids[2] };

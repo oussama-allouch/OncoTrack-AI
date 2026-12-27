@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AnalysisWorkspace } from "./AnalysisWorkspace";
 import { Dashboard } from "./Dashboard";
 import { DocumentWorkspace } from "./Documents";
 import { PatientDirectory, PatientWorkspace } from "./Patients";
@@ -151,7 +152,9 @@ export default function App() {
       {page === "account" && <Account auth={auth} />}
       {(page === "patients" ||
         page === "examinations" ||
-        page === "documents") &&
+        page === "documents" ||
+        page === "analysis" ||
+        page === "recist") &&
         (auth.session ? (
           <ClinicalPage
             key={`${auth.session.token}-${page}-${patientId ?? "list"}-${examinationId ?? ""}-${documentId ?? ""}`}
@@ -188,11 +191,27 @@ function ClinicalPage({
   onExpired: (token: string) => void;
 }) {
   const { page, patientId, examinationId, documentId } = route;
-  if (page !== "patients" && page !== "examinations" && page !== "documents")
+  if (
+    page !== "patients" &&
+    page !== "examinations" &&
+    page !== "documents" &&
+    page !== "analysis" &&
+    page !== "recist"
+  )
     return null;
   const access = { session, onExpired };
   if (patientId === undefined)
     return <PatientDirectory access={access} section={page} />;
+  if (page === "analysis" || page === "recist")
+    return (
+      <AnalysisWorkspace
+        access={access}
+        patientId={patientId}
+        page={page}
+        examId={examinationId}
+        documentId={documentId}
+      />
+    );
   if (page === "documents" && examinationId !== undefined)
     return (
       <DocumentWorkspace

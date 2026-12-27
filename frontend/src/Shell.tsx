@@ -9,6 +9,8 @@ export const pageTitles: Record<Page, string> = {
   patients: "Patients",
   examinations: "Examens",
   documents: "Documents",
+  analysis: "Analyses IA",
+  recist: "Suivi RECIST",
   services: "État des services",
   account: "Mon compte",
 };
@@ -18,13 +20,13 @@ const navigation: { page: Page; icon: IconName }[] = [
   { page: "patients", icon: "patients" },
   { page: "examinations", icon: "calendar" },
   { page: "documents", icon: "documents" },
+  { page: "analysis", icon: "scan" },
+  { page: "recist", icon: "chart" },
   { page: "services", icon: "activity" },
   { page: "account", icon: "user" },
 ];
 
 const upcoming: { label: string; icon: IconName }[] = [
-  { label: "Analyses IA", icon: "scan" },
-  { label: "Suivi RECIST", icon: "chart" },
   { label: "Rapports", icon: "report" },
 ];
 

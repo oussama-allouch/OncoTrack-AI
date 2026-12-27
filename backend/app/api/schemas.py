@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from ..extraction.llm_schema import StrictModel
+from ..extraction.validation_schema import Extraction
 
 
 Code = Annotated[str, Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9_-]+$")]
@@ -58,6 +59,22 @@ class TimelineRequest(StrictModel):
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate extraction run")
         return ids
+
+
+class ReviewRequest(StrictModel):
+    previous_id: RecordId | None
+    status: Literal["draft", "validated", "rejected"]
+    reason: Annotated[str, Field(min_length=1, max_length=1000, pattern=r"\S")]
+    extraction: Extraction
+
+
+class ReviewedTimeline(StrictModel):
+    review_ids: Annotated[list[RecordId], Field(min_length=1, max_length=100)]
+
+
+class TargetRequest(ReviewedTimeline):
+    targets: Annotated[dict[Code, list[Code | None]], Field(min_length=1, max_length=5)]
+    confirmed: Literal[True]
 
 
 class KnowledgeQuery(StrictModel):

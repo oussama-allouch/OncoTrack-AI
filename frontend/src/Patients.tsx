@@ -131,9 +131,20 @@ function PatientForm({
 }
 
 const directoryTitles: Record<
-  PatientSection,
+  PatientSection | "analysis" | "recist",
   { title: string; description: string; action: string }
 > = {
+  analysis: {
+    title: "Analyses IA",
+    description:
+      "Choisissez un dossier pour extraire et relire les observations.",
+    action: "Analyser les documents",
+  },
+  recist: {
+    title: "Suivi RECIST",
+    description: "S?lectionnez un dossier pour comparer les examens relus.",
+    action: "?tudier le suivi",
+  },
   patients: {
     title: "Dossiers patients",
     description:
@@ -159,7 +170,7 @@ export function PatientDirectory({
   section,
 }: {
   access: RecordsAccess;
-  section: PatientSection;
+  section: PatientSection | "analysis" | "recist";
 }) {
   const token = access.session.token;
   const [offset, setOffset] = useState(0);
@@ -636,6 +647,14 @@ export function PatientWorkspace({
                       : "Patient non synthétique"}
                   </span>
                 </div>
+              </div>
+              <div className="analysis-actions">
+                <RecordLink href={`#analysis/${record.id}`}>
+                  Analyses IA
+                </RecordLink>
+                <RecordLink href={`#recist/${record.id}`}>
+                  Suivi RECIST
+                </RecordLink>
               </div>
               <dl className="patient-facts">
                 <div>

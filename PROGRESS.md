@@ -26,6 +26,8 @@ Day 15 — Patient and document interfaces. Completed on 2026-12-23. The authent
 - Added responsive browser navigation, reusable interface components, light and dark themes, local authentication, live statistics, and loading, empty, locked and error states. [Frontend dashboard](docs/architecture/frontend-dashboard.md)
 - Added searchable patient records, role-aware patient and examination forms, chronological examination history, paginated lists, PDF/TXT import, actual transfer progress, normalized text and bounded page previews. [Patient and document interfaces](docs/architecture/patients-documents.md)
 
+- Added extraction visualization, source highlighting, append-only human corrections, lesion trajectories and deterministic RECIST target assessment from reviewed inputs. [Day 16 log](docs/daily_logs/day_16.md)
+
 ## Test status
 
 - The spaCy model matched 1,446 of 1,446 gold entities on validation reference text. Both extractors returned 83 schema-valid reports, 170 matched lesion mentions, and exact matches for 159 current and 115 historical measurements. [NER validation metrics](experiments/results/ner-validation.json)
@@ -52,8 +54,8 @@ Day 15 — Patient and document interfaces. Completed on 2026-12-23. The authent
 - The RAG corpus covers a limited set of RECIST topics. Its impact on report extraction accuracy remains to be measured.
 - The RECIST engine needs explicit human-reviewed target correspondences, complete comparable examination history, and reviewed measurements.
 - Longitudinal proposals require human review. Matching on real extraction outputs, additional anatomical vocabulary, and held-out test patients remains to be evaluated.
-- Local API authorization uses two shared workspace roles. The prototype needs further deployment security work before use outside the local synthetic research environment. Analysis visualizations and the final scientific evaluation remain scheduled for later days.
-- Document processing is synchronous on the server. The browser reports actual transfer progress followed by an indeterminate processing stage, and a cancelled wait may leave a completed import. Clinical analysis and correction screens remain scheduled for later days.
+- Local API authorization uses two shared workspace roles. The prototype needs further deployment security work before use outside the local synthetic research environment. The final scientific evaluation remains scheduled for a later day.
+- Document processing is synchronous on the server. The browser reports actual transfer progress followed by an indeterminate processing stage, and a cancelled wait may leave a completed import.
 - The dashboard shows current aggregate counts. Detailed accessibility and deployment validation remain to be completed.
 
 ## Technical decisions

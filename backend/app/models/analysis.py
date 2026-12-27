@@ -45,6 +45,22 @@ class ExtractionRun(Record, Base):
     )
 
 
+class ExtractionReview(Record, Base):
+    """A human decision on a new snapshot. Machine output stays immutable."""
+
+    __tablename__ = "extraction_reviews"
+    __table_args__ = (
+        CheckConstraint("status IN ('draft', 'validated', 'rejected')", name="status"),
+    )
+
+    run_id: Mapped[int] = mapped_column(ForeignKey("extraction_runs.id"), index=True)
+    run: Mapped[ExtractionRun] = relationship()
+    reviewer_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    status: Mapped[str] = mapped_column(String(16))
+    reason: Mapped[str] = mapped_column(Text)
+    result: Mapped[dict] = mapped_column(JSONB, deferred=True)
+
+
 class ExtractedEntity(Record, Base):
     __tablename__ = "extracted_entities"
     __table_args__ = (

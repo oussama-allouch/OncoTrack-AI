@@ -602,6 +602,15 @@ function DocumentDetail({
           <Icon name="chevronLeft" size={17} />
           Tous les documents
         </a>
+        {document.state.status === "ready" &&
+          document.state.data.processing_status === "processed" && (
+            <RecordLink
+              primary
+              href={`#analysis/${patient.id}/${examination.id}/${documentId}`}
+            >
+              Analyser le document
+            </RecordLink>
+          )}
       </div>
       <ResourceContent state={document.state} onRetry={document.refresh}>
         {(record) => (

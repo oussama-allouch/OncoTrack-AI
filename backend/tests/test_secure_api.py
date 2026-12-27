@@ -681,3 +681,144 @@ def test_legacy_source_lookup_checks_root_and_fingerprint(
         client.get(f"{API}/documents/{document_id}/content", headers=headers).content
         == content
     )
+
+
+def reviewed_series(client, accounts):
+    admin, reviewer = login(client, accounts), login(client, accounts, "reviewer")
+    p = patient(client, admin)
+    runs = []
+    for number, month, size in [(1, "01", 20), (2, "03", 13)]:
+        visit = post(
+            client,
+            f"/patients/{p['id']}/examinations",
+            admin,
+            {
+                "code": f"R{number}",
+                "exam_date": f"2024-{month}-12",
+                "modality": "CT",
+                "slice_thickness_mm": "3.0",
+                "is_baseline": number == 1,
+            },
+        )
+        content = report_text(f"12/{month}/2024", size, 20 if number == 2 else None)
+        doc = upload(client, reviewer, visit["id"], content).json()
+        runs.append(
+            post(
+                client,
+                f"/documents/{doc['id']}/extractions",
+                reviewer,
+                {"method": "regex"},
+            )
+        )
+    return p["id"], reviewer, runs
+
+
+def review_payload(run, status="validated"):
+    return {
+        "previous_id": None,
+        "reason": "Checked against synthetic source",
+        "status": status,
+        "extraction": run["result"]["extraction"],
+    }
+
+
+def test_versioned_review_rechecks_evidence_and_preserves_original(client, accounts):
+    patient_id, headers, runs = reviewed_series(client, accounts)
+    run = runs[0]
+    path = f"/extractions/{run['id']}/reviews"
+    assert client.get(API + path).status_code == 401
+    data = review_payload(run)
+    lesion = data["extraction"]["lesions"][0]
+    post(client, path, headers, {**data, "reason": "    "}, 422)
+    post(client, path, headers, {**data, "status": "approved"}, 422)
+    post(client, path, headers, {**data, "reviewer_id": 123}, 422)
+    wrong_source = {**data["extraction"], "document_id": "wrong"}
+    post(client, path, headers, {**data, "extraction": wrong_source}, 422)
+    duplicated = {**data["extraction"], "lesions": [lesion, lesion]}
+    post(client, path, headers, {**data, "extraction": duplicated}, 422)
+    lesion["current_size_mm"] = 98
+    post(client, path, headers, data, 422)
+    data["status"] = "draft"
+    draft = post(client, path, headers, data)
+    post(client, path, headers, data, 409)
+    data.update(previous_id=draft["id"], status="validated")
+    lesion["current_size_mm"] = 20
+    original = lesion["source_evidence"]["current_size_mm"]["text"]
+    lesion["source_evidence"]["current_size_mm"]["text"] = "unsupported"
+    post(client, path, headers, data, 422)
+    lesion["source_evidence"]["current_size_mm"]["text"] = original
+    valid = post(client, path, headers, data)
+    history = client.get(API + path, headers=headers).json()
+    assert history["history"] == [valid, draft]
+    assert (
+        history["review"]["result"]["extraction"]["lesions"][0]["current_size_mm"] == 20
+    )
+    old = client.get(
+        API + path, params={"revision": draft["id"]}, headers=headers
+    ).json()
+    assert old["review"]["result"]["validation"]["status"] == "invalid"
+    original_run = client.get(f"{API}/extractions/{run['id']}", headers=headers).json()
+    assert original_run["result"]["extraction"]["lesions"][0]["current_size_mm"] == 20
+    assert original_run["result"]["extraction"]["validation_status"] == "pending"
+    data["previous_id"] = valid["id"]
+    data["extraction"]["patient_id"] = "P002"
+    post(client, path, headers, data, 422)
+    data.update(status="rejected")
+    post(client, path, headers, data)
+    post(
+        client,
+        f"/patients/{patient_id}/reviewed-timeline",
+        headers,
+        {"review_ids": [valid["id"]]},
+        409,
+    )
+
+
+def test_reviewed_targets_use_patient_history_and_explicit_correspondence(
+    client, accounts
+):
+    patient_id, headers, runs = reviewed_series(client, accounts)
+    base = f"/patients/{patient_id}"
+    ids = [
+        post(client, f"/extractions/{run['id']}/reviews", headers, review_payload(run))[
+            "id"
+        ]
+        for run in runs
+    ]
+    workspace = client.get(API + base + "/analysis", headers=headers).json()
+    assert [
+        exam["documents"][0]["runs"][0]["review"]["id"]
+        for exam in workspace["examinations"]
+    ] == ids
+    timeline = post(
+        client, base + "/reviewed-timeline", headers, {"review_ids": ids}, 200
+    )
+    assert len(timeline["timeline"]) == 2
+    assert len(timeline["tracks"]) == 1
+    links = [run["result"]["extraction"]["lesions"][0]["lesion_id"] for run in runs]
+    query = {"review_ids": ids, "confirmed": True, "targets": {links[0]: links}}
+    path = base + "/analysis/recist"
+    post(client, path, headers, {**query, "review_ids": ids[::-1]}, 422)
+    post(client, path, headers, {**query, "current_sum_mm": 1}, 422)
+    result = post(client, path, headers, query, 200)
+    assert result["category"] == "PR"
+    assert float(result["baseline_sum_mm"]) == 20
+    assert float(result["current_sum_mm"]) == 13
+    assert result["review_status"] == "pending"
+    post(client, path, headers, {**query, "confirmed": False}, 422)
+    post(client, path, headers, {**query, "review_ids": [ids[0], ids[0]]}, 404)
+    post(
+        client,
+        path,
+        headers,
+        {**query, "targets": {links[0]: [links[0], "fabricated"]}},
+        422,
+    )
+    missing = post(
+        client, path, headers, {**query, "targets": {links[0]: [links[0], None]}}, 200
+    )
+    assert missing["category"] == "NE" and missing["blocking_reasons"]
+    other = patient(client, login(client, accounts), "P002")
+    post(client, f"/patients/{other['id']}/analysis/recist", headers, query, 404)
+    exam(client, login(client, accounts), patient_id, "MISSING", "2024-02-12")
+    post(client, path, headers, query, 409)

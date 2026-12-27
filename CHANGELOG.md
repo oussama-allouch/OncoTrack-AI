@@ -1,5 +1,9 @@
 # Changelog
 
+## Day 16 ? verified 2026-12-27
+
+- Added evidence highlighting, versioned extraction review, and longitudinal and RECIST interfaces. Alembic revision `0003` adds extraction reviews.
+
 ## Day 15 — 2026-12-23
 
 - Added searchable, paginated patient management, context editing, examination creation and chronological examination history with role-aware forms.

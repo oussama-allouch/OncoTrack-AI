@@ -1,4 +1,10 @@
-from .analysis import ExtractedEntity, ExtractionRun, GeneratedReport, RecistAssessment
+from .analysis import (
+    ExtractedEntity,
+    ExtractionReview,
+    ExtractionRun,
+    GeneratedReport,
+    RecistAssessment,
+)
 from .base import Base
 from .clinical import (
     AuthSession,
@@ -18,6 +24,7 @@ __all__ = [
     "BenchmarkResult",
     "Examination",
     "ExtractedEntity",
+    "ExtractionReview",
     "ExtractionRun",
     "GeneratedReport",
     "KnowledgeSource",

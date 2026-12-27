@@ -99,7 +99,7 @@ def test_migration_round_trip_and_metadata_agreement(postgres):
         *Base.metadata.tables,
         "alembic_version",
     }
-    assert len(Base.metadata.tables) == 14
+    assert len(Base.metadata.tables) == 15
     for table in Base.metadata.sorted_tables:
         names = {
             constraint.name

@@ -26,7 +26,7 @@ export class ApiError extends Error {
   }
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -207,7 +207,7 @@ export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
 // The server permits 100 PDF pages, with up to 30 seconds of OCR per page.
 const PROCESSING_TIMEOUT = 65 * 60 * 1000;
 
-function isId(value: unknown): value is number {
+export function isId(value: unknown): value is number {
   return isCount(value) && value >= 1 && value <= 2_147_483_647;
 }
 
@@ -235,7 +235,7 @@ function parsePatient(data: unknown): Patient {
   };
 }
 
-function parseExamination(data: unknown): Examination {
+export function parseExamination(data: unknown): Examination {
   if (
     !isRecord(data) ||
     !isId(data.id) ||
@@ -262,7 +262,7 @@ function parseExamination(data: unknown): Examination {
   };
 }
 
-function parseDocument(data: unknown): DocumentRecord {
+export function parseDocument(data: unknown): DocumentRecord {
   if (
     !isRecord(data) ||
     !isId(data.id) ||
@@ -340,7 +340,7 @@ function parseList<T>(parse: Parser<T>): Parser<T[]> {
   };
 }
 
-async function authorizedJson<T>(
+export async function authorizedJson<T>(
   path: string,
   token: string,
   parse: Parser<T>,
