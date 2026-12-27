@@ -822,3 +822,122 @@ def test_reviewed_targets_use_patient_history_and_explicit_correspondence(
     post(client, f"/patients/{other['id']}/analysis/recist", headers, query, 404)
     exam(client, login(client, accounts), patient_id, "MISSING", "2024-02-12")
     post(client, path, headers, query, 409)
+
+
+def test_sourced_reports_review_pdf_and_provenance(client, accounts, migrated):
+    patient_id, headers, runs = reviewed_series(client, accounts)
+    path = f"/patients/{patient_id}/reports"
+    assert client.get(API + path).status_code == 401
+    assert client.get(API + path, headers=headers).json() == []
+    assert (
+        client.post(
+            API + path, headers=headers, json={"review_id": runs[0]["id"]}
+        ).status_code
+        == 404
+    )
+    revisions = [
+        post(client, f"/extractions/{run['id']}/reviews", headers, review_payload(run))
+        for run in runs
+    ]
+    source = post(client, path, headers, {"review_id": revisions[0]["id"]})
+    assert len(source["sources"]) == 1
+    assert "20.0 mm" in source["content"]
+    assert "[S1.1]" in source["content"]
+    assert "lobe supérieur droit" in source["content"]
+    assert "RECIST" not in source["content"]
+    assert source["sources"][0]["review_id"] == revisions[0]["id"]
+    assert (
+        source["sources"][0]["sha256"]
+        == runs[0]["result"]["validation"]["document_sha256"]
+    )
+    cross = patient(client, login(client, accounts), "P002")
+    post(
+        client,
+        f"/patients/{cross['id']}/reports",
+        headers,
+        {"review_id": revisions[0]["id"]},
+        404,
+    )
+
+    links = [run["result"]["extraction"]["lesions"][0]["lesion_id"] for run in runs]
+    target = post(
+        client,
+        path,
+        headers,
+        {
+            "review_ids": [rev["id"] for rev in revisions],
+            "confirmed": True,
+            "targets": {links[0]: links},
+        },
+    )
+    assert "PR · Réponse partielle des cibles" in target["content"]
+    assert "[S2.1]" in target["content"]
+    assert target["review_status"] == "pending"
+    assert (
+        client.get(API + path, params={"limit": 1}, headers=headers).json()[0]["id"]
+        == target["id"]
+    )
+    root = f"/reports/{target['id']}"
+    assert client.get(API + root + "/pdf").status_code == 401
+    assert client.get(API + root + "/pdf", headers=headers).status_code == 409
+    post(
+        client, root + "/decision", headers, {"status": "approved", "reason": "  "}, 422
+    )
+    approved = post(
+        client,
+        root + "/decision",
+        headers,
+        {"status": "approved", "reason": "Sources et synthèse relues"},
+        200,
+    )
+    assert approved["review_status"] == "approved"
+    assert approved["reviewed_by_id"] and approved["reviewed_at"]
+    assert approved["content"] == target["content"]
+    post(
+        client,
+        root + "/decision",
+        headers,
+        {"status": "rejected", "reason": "Rejet concurrent"},
+        409,
+    )
+    response = client.get(API + root + "/pdf", headers=headers)
+    assert response.status_code == 200
+    assert response.headers["Content-Type"] == "application/pdf"
+    assert response.headers["Cache-Control"] == "no-store"
+    assert response.headers["Content-Disposition"].endswith(f'{target["id"]}.pdf"')
+    with pymupdf.open(stream=response.content, filetype="pdf") as pdf:
+        text = "\n".join(page.get_text() for page in pdf)
+    assert "Réponse partielle des cibles" in text
+    assert "lobe supérieur droit" in text
+    assert "Sources et synthèse relues" in text
+    assert "[S2.1]" in text and target["sources"][0]["sha256"] in text
+    with Session(migrated) as db:
+        assert db.scalar(select(func.count(RecistAssessment.id))) == 1
+        assert (
+            db.scalar(
+                select(func.count(AuditLog.id)).where(
+                    AuditLog.action == "export_report_pdf"
+                )
+            )
+            == 1
+        )
+
+    new_review = review_payload(runs[0], "draft")
+    new_review["previous_id"] = revisions[0]["id"]
+    post(client, f"/extractions/{runs[0]['id']}/reviews", headers, new_review)
+    source_path = f"/reports/{source['id']}"
+    post(
+        client,
+        source_path + "/decision",
+        headers,
+        {"status": "approved", "reason": "Source changed"},
+        409,
+    )
+    post(
+        client,
+        source_path + "/decision",
+        headers,
+        {"status": "rejected", "reason": "Source changed"},
+        200,
+    )
+    assert client.get(API + source_path + "/pdf", headers=headers).status_code == 409

@@ -527,6 +527,24 @@ export async function downloadDocument(
   return response.blob();
 }
 
+export async function downloadReportPdf(
+  token: string,
+  id: number,
+  signal: AbortSignal,
+) {
+  const response = await request(
+    `/reports/${id}/pdf`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+      signal,
+    },
+    30_000,
+  );
+  if (response.headers.get("Content-Type") !== "application/pdf")
+    throw new Error("Invalid report PDF");
+  return response.blob();
+}
+
 export function validateUpload(
   file: Pick<File, "name" | "size">,
 ): string | null {

@@ -13,7 +13,7 @@ OncoTrack AI is an academic research prototype for longitudinal analysis of Fren
 | Application foundation   | React and Tailwind service status page, FastAPI health endpoints, Swagger UI, and PostgreSQL connectivity.       |
 | Research specification   | RECIST 1.1 target-lesion scope, evidence requirements, a shared JSON extraction schema, and expected test cases. |
 | Synthetic dataset        | Reproducible corpus for 100 fictional patients, with 405 annotated reports and 210 tracked lesion identities.    |
-| Database persistence     | 15 SQLAlchemy models, three Alembic migrations, and a repeatable demo import from the training split.            |
+| Database persistence     | 15 SQLAlchemy models, four Alembic migrations, and a repeatable demo import from the training split.             |
 | Document processing      | Local TXT and PDF reading, French OCR, and page-local evidence offsets.                                          |
 | Regex extraction         | French lesion, anatomy, date, and measurement extraction with page-local evidence and validation metrics.        |
 | spaCy NER                | Locally trained French entity recognition with structured extraction and held-out patient validation.            |
@@ -165,6 +165,10 @@ During import, the transfer percentage measures the bytes sent by the browser. T
 
 Open **Analyses IA** to run an extraction and verify its values against highlighted passages. Save a versioned review before selecting the validated observations and confirming correspondences in **Suivi RECIST**. [Day 16 verification](docs/daily_logs/day_16.md)
 
+## Sourced summaries and PDF export
+
+Select **Créer un pré-compte rendu** on a validated extraction or a calculated RECIST result. In **Synthèses**, compare the draft with the numbered source excerpts and record a reason for approval or rejection. **Télécharger le PDF** exports an approved summary with its citations and review decision. The summaries use synthetic data and deterministic templates. [Report workflow and API](docs/architecture/syntheses.md)
+
 ## Health API
 
 | Route                      | Success response                                | Purpose                                                                                       |
@@ -176,7 +180,7 @@ With the default API port, inspect the readiness response using `curl -i http://
 
 ## Database migration and demo data
 
-With PostgreSQL running, set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the target database. From `backend/` with its virtual environment active, apply the migrations, confirm revision `0003` is current, and compare the database schema with the models.
+With PostgreSQL running, set `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` for the target database. From `backend/` with its virtual environment active, apply the migrations, confirm revision `0004` is current, and compare the database schema with the models.
 
 ```sh
 python -m alembic upgrade head
@@ -506,6 +510,8 @@ Le tableau de bord responsive affiche les vrais décomptes de PostgreSQL après 
 Les rubriques Patients, Examens et Documents permettent de gérer les dossiers synthétiques, consulter la chronologie, importer un compte rendu et vérifier son aperçu PDF ou son texte normalisé. [Guide des dossiers](docs/architecture/patients-documents.md)
 
 Pour essayer l'importation et comparer les modes de lecture, trois comptes rendus synthétiques annotés sont disponibles dans le dépôt. [Exemples de documents](data/synthetic/examples/README.md)
+
+La rubrique **Synthèses** permet de relire un pré-compte rendu avec ses extraits justificatifs, de motiver la décision et de télécharger le PDF après approbation. [Guide des synthèses](docs/architecture/syntheses.md)
 
 ## Author
 

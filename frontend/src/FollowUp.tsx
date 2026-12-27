@@ -24,6 +24,7 @@ import {
   type Workspace,
 } from "./analysis";
 import { evaluateTargets, reviewedTimeline } from "./analysisApi";
+import { ReportDraftButton } from "./Reports";
 
 function optionsFor(visit: Visit) {
   return visit.documents.flatMap((doc) =>
@@ -564,10 +565,21 @@ function TargetReview({
         )}
       </Panel>
       {assessment && (
-        <TargetResult
-          result={assessment}
-          visits={selection.map((row) => row.exam)}
-        />
+        <>
+          <TargetResult
+            result={assessment}
+            visits={selection.map((row) => row.exam)}
+          />
+          <ReportDraftButton
+            access={access}
+            patientId={patientId}
+            selection={{
+              review_ids: selection.map((row) => row.id),
+              targets: links,
+              confirmed: true,
+            }}
+          />
+        </>
       )}
     </>
   );

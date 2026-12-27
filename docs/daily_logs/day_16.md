@@ -1,11 +1,11 @@
-# Jour 16 ? Interface d?analyse IA
+# Jour 16 — Interface d’analyse IA
 
-Le parcours a ?t? d?velopp? le 24 d?cembre 2026. La v?rification et la publication reprennent le 27 d?cembre 2026 ? partir des changements locaux.
+Le parcours a été développé le 24 décembre 2026. Les vérifications finales et la publication ont eu lieu le 27 décembre 2026 à partir des changements locaux.
 
-- Ajout des rubriques **Analyses IA** et **Suivi RECIST**. La premi?re affiche les extractions, le texte normalis? et les passages surlign?s. Le r?viseur peut corriger les champs et les preuves, puis enregistrer un brouillon, une validation ou un rejet motiv?.
-- La migration `0003` conserve chaque version de relecture et son auteur. L?extraction originale reste consultable et les contr?les sont recalcul?s c?t? serveur.
-- Le suivi affiche les trajectoires et leurs lacunes. Le calcul v?rifie les correspondances confirm?es, les relectures valid?es et la pr?sence des examens interm?diaires. Le r?sultat des cibles reste exp?rimental.
+- Ajout des rubriques **Analyses IA** et **Suivi RECIST**. La première affiche les extractions, le texte normalisé et les passages surlignés. Le réviseur peut corriger les champs et les preuves, puis enregistrer un brouillon, une validation ou un rejet motivé.
+- La migration `0003` conserve chaque version de relecture et son auteur. L’extraction originale reste consultable et les contrôles sont recalculés côté serveur.
+- Le suivi affiche les trajectoires et leurs lacunes. Le calcul vérifie les correspondances confirmées, les relectures validées et la présence des examens intermédiaires. Le résultat des cibles reste expérimental.
 
-Le contr?le Edge avec PostgreSQL et Regex a utilis? trois examens fictifs. Il a v?rifi? le surlignage, la correction d?une mesure incoh?rente, la sauvegarde et le passage en `NE` apr?s retrait d?une correspondance. Le cas complet a donn? `PR` pour les sommes 20, 16 et 13 mm. Les largeurs de 320 ? 1440 pixels ont ?t? contr?l?es. Une incoh?rence de s?rialisation de l??paisseur de coupe a ?t? corrig?e avant ce parcours. Ces r?sultats v?rifient le fonctionnement du prototype sur des donn?es synth?tiques.
+Le contrôle Edge avec PostgreSQL et Regex a utilisé trois examens fictifs. Il a vérifié le surlignage, la correction d’une mesure incohérente, la sauvegarde et le passage en `NE` après retrait d’une correspondance. Le cas complet a donné `PR` pour les sommes 20, 16 et 13 mm. Les largeurs de 320 à 1440 pixels ont été contrôlées. Une incohérence de sérialisation de l’épaisseur de coupe a été corrigée avant ce parcours. La suite a passé 202 tests backend, corpus et expériences et 21 tests frontend. ESLint, Prettier, Ruff et le build frontend sont passés.
 
-Voir les contr?les de non-r?gression dans le [suivi du projet](../../PROGRESS.md). Le commit de cette ?tape est retrouv? avec `git log -1 --format=%H -- docs/daily_logs/day_16.md`.
+Le commit `2299e1b` est présent sur la branche `master` de GitHub.

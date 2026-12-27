@@ -168,6 +168,8 @@ class GeneratedReport(Record, Base):
     assessment_id: Mapped[int | None] = mapped_column()
     content: Mapped[str] = mapped_column(Text)
     pdf_storage_key: Mapped[str | None] = mapped_column(Text)
+    provenance: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
+    review_reason: Mapped[str | None] = mapped_column(Text)
     review_status: Mapped[str] = mapped_column(String(20), server_default="pending")
     reviewed_by_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id"), index=True

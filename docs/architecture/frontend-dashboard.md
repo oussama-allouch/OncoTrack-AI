@@ -4,7 +4,7 @@ Le frontend du jour 14 fournit un espace de recherche en français, adapté aux 
 
 ## Démarrer
 
-Appliquer la migration PostgreSQL `0002`, créer un compte local et démarrer FastAPI conformément au [guide de l’API](api-securisee.md). Pour peupler la démonstration, charger la partition d’entraînement avec `python -m app.seed --dataset ../data/generated` depuis `backend/`.
+Appliquer les migrations PostgreSQL jusqu’à `head`, créer un compte local et démarrer FastAPI conformément au [guide de l’API](api-securisee.md). Pour peupler la démonstration, charger la partition d’entraînement avec `python -m app.seed --dataset ../data/generated` depuis `backend/`.
 
 Depuis `frontend/`.
 
@@ -60,4 +60,4 @@ npm run build
 
 Les tests natifs Node vérifient les contrats et erreurs du client HTTP sans ajouter de dépendance au frontend. La vérification navigateur utilise Playwright dans Microsoft Edge avec les services natifs et une base PostgreSQL isolée. Le détail des résultats observés figure dans le [journal du jour 14](../daily_logs/day_14.md).
 
-Les prochaines étapes concernent les visualisations d’analyse, les corrections et le flux de validation. Le prototype reste destiné à la recherche sur des données synthétiques. Une vérification complète de l’accessibilité et du déploiement reste à réaliser.
+Les écrans d’analyse affichent les preuves, les corrections et le suivi RECIST. La rubrique **Synthèses** regroupe les pré-comptes rendus et leurs décisions de relecture. Le prototype reste destiné à la recherche sur des données synthétiques. Une vérification complète de l’accessibilité et du déploiement reste à réaliser. [Parcours des synthèses](syntheses.md)

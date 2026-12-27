@@ -45,7 +45,7 @@ Dans la pile Compose démarrée, le backend reçoit déjà les paramètres Postg
 docker compose exec backend python -m alembic upgrade head
 ```
 
-La migration est une opération explicite. La route de disponibilité conserve sa vérification `SELECT 1`. La révision courante est `0002`. Les documents antérieurs conservent leurs métadonnées et les nouvelles colonnes restent nulles jusqu’au traitement via l’API. La rétrogradation vers `0001` supprime les sessions et les nouvelles colonnes, y compris les octets importés et les pages qui y sont stockées. La rétrogradation `downgrade base` supprime toutes les tables et a été testée dans un schéma isolé. [API et comptes locaux](api-securisee.md)
+La migration est une opération explicite. La route de disponibilité conserve sa vérification `SELECT 1`. La révision `0003` ajoute les relectures versionnées. La révision courante `0004` ajoute la provenance et le motif de relecture aux synthèses. Les documents antérieurs conservent leurs métadonnées. La rétrogradation vers `0001` supprime les sessions et les colonnes de stockage des octets et du texte importés. La rétrogradation `downgrade base` supprime toutes les tables et a été testée dans un schéma isolé. [API et comptes locaux](api-securisee.md) · [Synthèses](syntheses.md)
 
 ## Peupler la démonstration
 

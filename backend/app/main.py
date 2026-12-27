@@ -9,6 +9,7 @@ from app.api.clinical import router as clinical_router
 from app.api.errors import ApiError
 from app.api.health import router as health_router
 from app.api.limits import ApiLimits
+from app.api.reports import router as reports_router
 
 app = FastAPI(
     title="OncoTrack AI",
@@ -19,6 +20,7 @@ app.include_router(health_router, prefix="/api/v1")
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(clinical_router, prefix="/api/v1")
 app.include_router(analysis_router, prefix="/api/v1")
+app.include_router(reports_router, prefix="/api/v1")
 app.state.login_throttle = LoginThrottle()
 app.add_middleware(ApiLimits)
 

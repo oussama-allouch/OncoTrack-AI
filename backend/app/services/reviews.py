@@ -149,7 +149,9 @@ def reviewed_timeline(db: Session, patient_id: int, ids: list[int]):
     return rows, track_patient(case)
 
 
-def assessment(db: Session, patient_id: int, request: TargetRequest, actor: int):
+def reviewed_assessment(
+    db: Session, patient_id: int, request: TargetRequest, actor: int
+):
     rows, timeline = reviewed_timeline(db, patient_id, request.review_ids)
     if [row.id for row in rows] != request.review_ids:
         raise ApiError(422, "Supply targets in chronological order")
@@ -244,7 +246,11 @@ def assessment(db: Session, patient_id: int, request: TargetRequest, actor: int)
         )
     except (ValueError, TypeError):
         raise ApiError(422, "Invalid measurements or acquisition metadata") from None
-    result = assess_targets(case)
+    return rows, assess_targets(case)
+
+
+def assessment(db: Session, patient_id: int, request: TargetRequest, actor: int):
+    rows, result = reviewed_assessment(db, patient_id, request, actor)
     clinical.audit(
         db,
         actor,

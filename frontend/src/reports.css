@@ -1,0 +1,111 @@
+.reports-area,
+.report-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.report-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.reports-area .panel,
+.report-grid > .panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.report-row,
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.report-row {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.report-row > div {
+  flex: 1 1 180px;
+}
+.report-row p,
+.report-source p + p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.report-actions,
+.report-draft-action {
+  margin-top: 12px;
+}
+
+.report-status {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.report-pending {
+  color: var(--amber-ink);
+  background: var(--amber-soft);
+}
+.report-approved {
+  color: var(--teal-ink);
+  background: var(--teal-soft);
+}
+.report-rejected {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.report-source {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.report-source .button {
+  margin-top: 10px;
+}
+.report-reason {
+  line-height: 1.55;
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+
+.report-content {
+  font:
+    1rem/1.7 "Inter",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.report-field {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.report-field textarea {
+  resize: vertical;
+  width: 100%;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.report-field textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -15,6 +15,7 @@ import {
 import { useAuth, useHealth, useTheme } from "./hooks";
 import { BackToDashboard, PageHeading, Shell, pageTitles } from "./Shell";
 import { parseRoute, type Route } from "./navigation";
+import { ReportWorkspace } from "./Reports";
 
 function Account({ auth }: { auth: ReturnType<typeof useAuth> }) {
   return (
@@ -116,7 +117,7 @@ export default function App() {
   const [route, setRoute] = useState<Route>(() =>
     parseRoute(window.location.hash),
   );
-  const { page, patientId, examinationId, documentId } = route;
+  const { page, patientId, examinationId, documentId, reportId } = route;
   const auth = useAuth();
   const services = useHealth();
   const { theme, toggle } = useTheme();
@@ -154,10 +155,11 @@ export default function App() {
         page === "examinations" ||
         page === "documents" ||
         page === "analysis" ||
-        page === "recist") &&
+        page === "recist" ||
+        page === "reports") &&
         (auth.session ? (
           <ClinicalPage
-            key={`${auth.session.token}-${page}-${patientId ?? "list"}-${examinationId ?? ""}-${documentId ?? ""}`}
+            key={`${auth.session.token}-${page}-${patientId ?? "list"}-${examinationId ?? ""}-${documentId ?? ""}-${reportId ?? ""}`}
             route={route}
             session={auth.session}
             onExpired={auth.expire}
@@ -196,12 +198,21 @@ function ClinicalPage({
     page !== "examinations" &&
     page !== "documents" &&
     page !== "analysis" &&
-    page !== "recist"
+    page !== "recist" &&
+    page !== "reports"
   )
     return null;
   const access = { session, onExpired };
   if (patientId === undefined)
     return <PatientDirectory access={access} section={page} />;
+  if (page === "reports")
+    return (
+      <ReportWorkspace
+        access={access}
+        patientId={patientId}
+        reportId={route.reportId}
+      />
+    );
   if (page === "analysis" || page === "recist")
     return (
       <AnalysisWorkspace

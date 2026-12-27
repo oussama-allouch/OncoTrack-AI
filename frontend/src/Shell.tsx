@@ -11,6 +11,7 @@ export const pageTitles: Record<Page, string> = {
   documents: "Documents",
   analysis: "Analyses IA",
   recist: "Suivi RECIST",
+  reports: "Synthèses",
   services: "État des services",
   account: "Mon compte",
 };
@@ -22,12 +23,9 @@ const navigation: { page: Page; icon: IconName }[] = [
   { page: "documents", icon: "documents" },
   { page: "analysis", icon: "scan" },
   { page: "recist", icon: "chart" },
+  { page: "reports", icon: "report" },
   { page: "services", icon: "activity" },
   { page: "account", icon: "user" },
-];
-
-const upcoming: { label: string; icon: IconName }[] = [
-  { label: "Rapports", icon: "report" },
 ];
 
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
@@ -94,25 +92,6 @@ function Sidebar({
             )}
           </a>
         ))}
-        <div
-          className="nav-heading nav-heading-upcoming"
-          id={mobile ? "mobile-upcoming" : "desktop-upcoming"}
-        >
-          Modules à venir
-        </div>
-        <ul
-          className="nav-upcoming"
-          aria-labelledby={mobile ? "mobile-upcoming" : "desktop-upcoming"}
-        >
-          {upcoming.map(({ label, icon }) => (
-            <li key={label}>
-              <span className="nav-item nav-disabled" aria-disabled="true">
-                <Icon name={icon} size={19} />
-                <span>{label}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
         <div className="nav-divider" />
         <a
           href="/docs"

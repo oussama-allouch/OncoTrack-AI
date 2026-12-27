@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 15 — Patient and document interfaces. Completed on 2026-12-23. The authenticated French workspace supports patient records, examination history, PDF/TXT import, processing progress, and document previews.
+Day 17 — Sourced research summaries, human review and PDF export. Completed on 2026-12-27.
 
 ## Completed
 
@@ -27,6 +27,7 @@ Day 15 — Patient and document interfaces. Completed on 2026-12-23. The authent
 - Added searchable patient records, role-aware patient and examination forms, chronological examination history, paginated lists, PDF/TXT import, actual transfer progress, normalized text and bounded page previews. [Patient and document interfaces](docs/architecture/patients-documents.md)
 
 - Added extraction visualization, source highlighting, append-only human corrections, lesion trajectories and deterministic RECIST target assessment from reviewed inputs. [Day 16 log](docs/daily_logs/day_16.md)
+- Added patient summaries from reviewed observations and optional confirmed RECIST, with numbered source excerpts, recorded decisions and approved PDF export. [Day 17 guide](docs/architecture/syntheses.md)
 
 ## Test status
 
@@ -42,6 +43,7 @@ Day 15 — Patient and document interfaces. Completed on 2026-12-23. The authent
 - All 198 backend, corpus and experiment tests passed with PostgreSQL and French OCR, including 17 new API/security cases. The native HTTP smoke check returned 47 mm through both Regex and spaCy and three citations through the real FAISS retrieval service. Real local Qwen2.5-3B inference retained 12 mm through both LLM and LLM+RAG; the latter returned three citations. All four extraction results required review.
 - All seven frontend API client tests and the 198 existing backend, corpus and experiment tests passed. ESLint, Prettier and the TypeScript/Vite production build passed. Microsoft Edge checks confirmed live counts of 60 patients, 246 examinations, 246 documents and one executed Regex extraction, the empty state, loading, real API outage/recovery, revoked sessions, theme persistence and responsive navigation from 320 to 1440 pixels. [Day 14 verification](docs/daily_logs/day_14.md)
 - All 200 backend, corpus and experiment tests and 15 frontend client tests passed on Day 15. Ruff, ESLint, Prettier and the TypeScript/Vite production build passed. Microsoft Edge verified patient and examination forms, digital and scanned PDF import, real French OCR, TXT import, original downloads, preview navigation, role enforcement and responsive views with PostgreSQL. [Day 15 verification](docs/daily_logs/day_15.md)
+- Day 17 passed 203 backend, corpus and experiment tests and 21 frontend tests. Microsoft Edge verified report generation and decisions with three synthetic examinations and downloaded and reopened a sourced two-page PDF. [Day 17 verification](docs/daily_logs/day_17.md)
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -81,4 +83,4 @@ Day 15 — Patient and document interfaces. Completed on 2026-12-23. The authent
 
 ## Next task
 
-Day 16 — AI analysis interfaces, once requested.
+Day 18 — Scientific evaluation, once requested.

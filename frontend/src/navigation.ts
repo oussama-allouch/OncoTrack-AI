@@ -5,6 +5,7 @@ export type Page =
   | "documents"
   | "analysis"
   | "recist"
+  | "reports"
   | "services"
   | "account";
 
@@ -13,6 +14,7 @@ export type Route = {
   patientId?: number;
   examinationId?: number;
   documentId?: number;
+  reportId?: number;
 };
 
 function parseId(value: string): number | undefined {
@@ -29,10 +31,15 @@ export function parseRoute(hash: string): Route {
     page !== "examinations" &&
     page !== "documents" &&
     page !== "analysis" &&
-    page !== "recist"
+    page !== "recist" &&
+    page !== "reports"
   )
     return { page: "dashboard" };
   const ids = parts.map(parseId);
+  if (page === "reports") {
+    if (ids.length > 2 || ids.some((id) => id === undefined)) return { page };
+    return { page, patientId: ids[0], reportId: ids[1] };
+  }
   if (
     ids.some((id) => id === undefined) ||
     ids.length > (page === "documents" || page === "analysis" ? 3 : 1)

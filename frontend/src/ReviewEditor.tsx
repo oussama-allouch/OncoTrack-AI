@@ -25,6 +25,7 @@ import {
   type Span,
 } from "./analysis";
 import { submitReview } from "./analysisApi";
+import { ReportDraftButton } from "./Reports";
 import type { DocumentText } from "./api";
 
 const axis = { long: "Grand axe", short: "Petit axe", unknown: "Inconnu" };
@@ -758,9 +759,16 @@ export function ReviewEditor({
             )}
             <FieldError message={save.error} />
             {current?.status === "validated" && !dirty && (
-              <RecordLink href={`#recist/${patientId}`}>
-                Ouvrir le suivi RECIST
-              </RecordLink>
+              <>
+                <RecordLink href={`#recist/${patientId}`}>
+                  Ouvrir le suivi RECIST
+                </RecordLink>
+                <ReportDraftButton
+                  access={access}
+                  patientId={patientId}
+                  selection={{ review_id: current.id }}
+                />
+              </>
             )}
           </form>
         </Panel>

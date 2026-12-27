@@ -1,6 +1,12 @@
 # Changelog
 
-## Day 16 ? verified 2026-12-27
+## Day 17 — 2026-12-27
+
+- Added deterministic sourced summaries from validated extraction reviews and confirmed RECIST assessments, with persisted provenance.
+- Added report approval and rejection with reviewer identity, reason, and audit trail. Approved summaries export to searchable PDFs with the evidence excerpts.
+- Added the Synthèses workspace and Alembic revision `0004` for generated report provenance and review reasons.
+
+## Day 16 — verified 2026-12-27
 
 - Added evidence highlighting, versioned extraction review, and longitudinal and RECIST interfaces. Alembic revision `0003` adds extraction reviews.
 

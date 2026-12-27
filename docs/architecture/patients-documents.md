@@ -37,7 +37,7 @@ Le serveur fournit désormais `GET /api/v1/documents/{document_id}/preview/{page
 
 L’aperçu affiche le PNG de la page choisie et permet de basculer vers le texte normalisé préservé par l’API. Les numéros de page, la provenance de lecture (couche texte PDF, OCR, TXT ou page vide) et l’empreinte SHA-256 sont explicites. Les URL d’objet de l’aperçu sont révoquées au changement de page ou d’écran. Le téléchargement appelle la route authentifiée de la source et restitue les octets vérifiés.
 
-La consultation du texte prépare la suite de l’analyse. Les observations, les surlignages de preuves et les décisions cliniques seront intégrés aux interfaces d’analyse lors du jour 16. Les comptes rendus et décisions restent dans le périmètre synthétique de recherche.
+L’action **Analyser le document** ouvre l’extraction et le surlignage des preuves. Les observations relues peuvent alimenter un pré-compte rendu de recherche. [Parcours des synthèses](syntheses.md)
 
 ## Vérification
 
