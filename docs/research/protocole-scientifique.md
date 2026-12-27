@@ -34,6 +34,8 @@ L’évaluation portera sur des comptes rendus synthétiques francophones associ
 
 ## Limites
 
+Le benchmark du jour 18 applique le contrôle de l’extraction au jeu réservé sur le texte de référence. Le journal de l’expérience décrit les limites de l’appariement, de la preuve et de la comparaison des deux modes LLM. [Benchmark d’extraction](benchmark-extraction.md)
+
 Le texte seul ne permet pas de confirmer les mesures sur les images, la qualité des acquisitions ni l’exhaustivité du bilan. Le langage synthétique peut sous-représenter la diversité des comptes rendus et les erreurs d’OCR. Les résultats sur ce corpus décriront le comportement expérimental et ne permettront aucune conclusion sur la performance clinique. Toute sortie susceptible d’être interprétée comme une évaluation médicale doit indiquer son statut expérimental et sa validation humaine.
 
 Les règles, les catégories cibles et les cas de test détaillés figurent dans [le périmètre RECIST 1.1](recist-1.1.md). Le [contrat d’extraction](contrat-extraction.md) définit les unités, les preuves et les règles d’abstention.

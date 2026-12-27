@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 17 — Sourced research summaries, human review and PDF export. Completed on 2026-12-27.
+Day 18 — Scientific extraction benchmark and error analysis. Completed on 2026-12-27.
 
 ## Completed
 
@@ -28,6 +28,7 @@ Day 17 — Sourced research summaries, human review and PDF export. Completed on
 
 - Added extraction visualization, source highlighting, append-only human corrections, lesion trajectories and deterministic RECIST target assessment from reviewed inputs. [Day 16 log](docs/daily_logs/day_16.md)
 - Added patient summaries from reviewed observations and optional confirmed RECIST, with numbered source excerpts, recorded decisions and approved PDF export. [Day 17 guide](docs/architecture/syntheses.md)
+- Froze the models and protocol, evaluated Regex, spaCy, LLM, and LLM + RAG on 76 held-out reference texts, and published a chart, an error analysis, and the Benchmark page. [Day 18 study](docs/research/benchmark-extraction.md)
 
 ## Test status
 
@@ -44,6 +45,7 @@ Day 17 — Sourced research summaries, human review and PDF export. Completed on
 - All seven frontend API client tests and the 198 existing backend, corpus and experiment tests passed. ESLint, Prettier and the TypeScript/Vite production build passed. Microsoft Edge checks confirmed live counts of 60 patients, 246 examinations, 246 documents and one executed Regex extraction, the empty state, loading, real API outage/recovery, revoked sessions, theme persistence and responsive navigation from 320 to 1440 pixels. [Day 14 verification](docs/daily_logs/day_14.md)
 - All 200 backend, corpus and experiment tests and 15 frontend client tests passed on Day 15. Ruff, ESLint, Prettier and the TypeScript/Vite production build passed. Microsoft Edge verified patient and examination forms, digital and scanned PDF import, real French OCR, TXT import, original downloads, preview navigation, role enforcement and responsive views with PostgreSQL. [Day 15 verification](docs/daily_logs/day_15.md)
 - Day 17 passed 203 backend, corpus and experiment tests and 21 frontend tests. Microsoft Edge verified report generation and decisions with three synthetic examinations and downloaded and reopened a sourced two-page PDF. [Day 17 verification](docs/daily_logs/day_17.md)
+- Day 18 passed 205 backend, corpus and experiment tests and 22 frontend tests. Regex and spaCy produced 76 schema-valid reports each, versus 16 with the LLM and 13 with RAG. In order, the four modes correctly recovered 26, 20, 0 and 0 of 147 annotated current measurements. [Measured results](experiments/results/extraction-test.json)
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -51,12 +53,12 @@ Day 17 — Sourced research summaries, human review and PDF export. Completed on
 ## Known issues and pending work
 
 - The Windows Virtual Machine Platform is disabled. Verify the Compose stack on a host with a working Linux container engine. Clean-environment deployment validation remains scheduled for Day 19.
-- The five report templates and simulated scans have limited diversity. The regex and NER scores use validation text from the training template families. Held-out test performance, clinical validity, and OCR impact on extraction remain unmeasured.
+- The five report templates and simulated scans have limited diversity. The held-out extraction benchmark uses normalized reference text. Clinical validity and the effect of OCR on extraction remain unmeasured.
 - The LLM requires a separately running loopback server with structured-output support. Its quality on complete reports remains model dependent. [Day 08 smoke checks](docs/daily_logs/day_08.md)
-- The RAG corpus covers a limited set of RECIST topics. Its impact on report extraction accuracy remains to be measured.
+- The RAG corpus covers a limited set of RECIST topics. With the frozen Qwen configuration, RAG yielded no improvement in exact current measurement counts on the held-out set. [Paired comparison](docs/research/benchmark-extraction.md)
 - The RECIST engine needs explicit human-reviewed target correspondences, complete comparable examination history, and reviewed measurements.
 - Longitudinal proposals require human review. Matching on real extraction outputs, additional anatomical vocabulary, and held-out test patients remains to be evaluated.
-- Local API authorization uses two shared workspace roles. The prototype needs further deployment security work before use outside the local synthetic research environment. The final scientific evaluation remains scheduled for a later day.
+- Local API authorization uses two shared workspace roles. The prototype needs further deployment security work before use outside the local synthetic research environment.
 - Document processing is synchronous on the server. The browser reports actual transfer progress followed by an indeterminate processing stage, and a cancelled wait may leave a completed import.
 - The dashboard shows current aggregate counts. Detailed accessibility and deployment validation remain to be completed.
 
@@ -83,4 +85,4 @@ Day 17 — Sourced research summaries, human review and PDF export. Completed on
 
 ## Next task
 
-Day 18 — Scientific evaluation, once requested.
+Day 19 — Integration, testing and deployment, once requested.

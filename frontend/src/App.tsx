@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnalysisWorkspace } from "./AnalysisWorkspace";
 import { Dashboard } from "./Dashboard";
+import { Benchmark } from "./Benchmark";
 import { DocumentWorkspace } from "./Documents";
 import { PatientDirectory, PatientWorkspace } from "./Patients";
 import {
@@ -151,6 +152,7 @@ export default function App() {
       )}
       {page === "services" && <Services services={services} />}
       {page === "account" && <Account auth={auth} />}
+      {page === "benchmark" && <Benchmark />}
       {(page === "patients" ||
         page === "examinations" ||
         page === "documents" ||

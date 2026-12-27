@@ -10,6 +10,10 @@ import {
   chartSegments,
 } from "../src/analysis.ts";
 
+test("benchmark navigation opens a dataset-wide page without patient context", () => {
+  assert.deepEqual(parseRoute("#benchmark"), { page: "benchmark" });
+});
+
 test("analysis and RECIST links validate context IDs before loading protected data", () => {
   assert.deepEqual(parseRoute("#analysis/11/22/33"), {
     page: "analysis",

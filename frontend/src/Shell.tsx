@@ -12,6 +12,7 @@ export const pageTitles: Record<Page, string> = {
   analysis: "Analyses IA",
   recist: "Suivi RECIST",
   reports: "Synthèses",
+  benchmark: "Benchmark",
   services: "État des services",
   account: "Mon compte",
 };
@@ -24,6 +25,7 @@ const navigation: { page: Page; icon: IconName }[] = [
   { page: "analysis", icon: "scan" },
   { page: "recist", icon: "chart" },
   { page: "reports", icon: "report" },
+  { page: "benchmark", icon: "chart" },
   { page: "services", icon: "activity" },
   { page: "account", icon: "user" },
 ];

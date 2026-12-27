@@ -1,5 +1,11 @@
 # Changelog
 
+## Day 18 — 2026-12-27
+
+- Evaluated Regex, spaCy NER, Qwen LLM and Qwen with retrieved context on the same held-out synthetic reports with frozen model fingerprints and preserved failure counts.
+- Published coverage, mention and measurement metrics, paired RAG comparison, per-template breakdowns and documented error cases.
+- Added a standalone comparison chart and an interactive Benchmark page backed by the recorded aggregate results.
+
 ## Day 17 — 2026-12-27
 
 - Added deterministic sourced summaries from validated extraction reviews and confirmed RECIST assessments, with persisted provenance.

@@ -1,0 +1,265 @@
+{
+  "dataset": {
+    "patients": 20,
+    "reports": 76,
+    "dataset_seed": 20261211,
+    "template_counts": {
+      "anatomical_inventory": 42,
+      "chronological_reading": 34
+    }
+  },
+  "methods": {
+    "regex": {
+      "schema_valid": {
+        "count": 76,
+        "total": 76,
+        "rate": 1.0
+      },
+      "lesion_mentions": {
+        "tp": 157,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.987421,
+        "recall": 1.0,
+        "f1": 0.993671
+      },
+      "measurements": {
+        "current_size_mm": {
+          "exact": {
+            "count": 26,
+            "total": 147,
+            "rate": 0.176871
+          },
+          "missing": {
+            "count": 121,
+            "total": 147,
+            "rate": 0.823129
+          },
+          "paired_count": 26,
+          "mae_mm": 0.0
+        },
+        "previous_size_mm": {
+          "exact": {
+            "count": 6,
+            "total": 103,
+            "rate": 0.058252
+          },
+          "missing": {
+            "count": 97,
+            "total": 103,
+            "rate": 0.941748
+          },
+          "paired_count": 6,
+          "mae_mm": 0.0
+        }
+      },
+      "missing_facts": {
+        "count": 676,
+        "total": 1338,
+        "rate": 0.505232
+      },
+      "unsupported_facts": {
+        "count": 0,
+        "total": 664,
+        "rate": 0.0
+      },
+      "timing_seconds": {
+        "mean": 0.000994,
+        "median": 0.000789
+      },
+      "failures": {}
+    },
+    "ner": {
+      "schema_valid": {
+        "count": 76,
+        "total": 76,
+        "rate": 1.0
+      },
+      "lesion_mentions": {
+        "tp": 137,
+        "fp": 2,
+        "fn": 20,
+        "precision": 0.985612,
+        "recall": 0.872611,
+        "f1": 0.925676
+      },
+      "measurements": {
+        "current_size_mm": {
+          "exact": {
+            "count": 20,
+            "total": 147,
+            "rate": 0.136054
+          },
+          "missing": {
+            "count": 127,
+            "total": 147,
+            "rate": 0.863946
+          },
+          "paired_count": 20,
+          "mae_mm": 0.0
+        },
+        "previous_size_mm": {
+          "exact": {
+            "count": 6,
+            "total": 103,
+            "rate": 0.058252
+          },
+          "missing": {
+            "count": 97,
+            "total": 103,
+            "rate": 0.941748
+          },
+          "paired_count": 6,
+          "mae_mm": 0.0
+        }
+      },
+      "missing_facts": {
+        "count": 756,
+        "total": 1338,
+        "rate": 0.565022
+      },
+      "unsupported_facts": {
+        "count": 0,
+        "total": 584,
+        "rate": 0.0
+      },
+      "timing_seconds": {
+        "mean": 0.021512,
+        "median": 0.01849
+      },
+      "failures": {}
+    },
+    "llm": {
+      "schema_valid": {
+        "count": 16,
+        "total": 76,
+        "rate": 0.210526
+      },
+      "lesion_mentions": {
+        "tp": 27,
+        "fp": 23,
+        "fn": 130,
+        "precision": 0.54,
+        "recall": 0.171975,
+        "f1": 0.26087
+      },
+      "measurements": {
+        "current_size_mm": {
+          "exact": {
+            "count": 0,
+            "total": 147,
+            "rate": 0.0
+          },
+          "missing": {
+            "count": 147,
+            "total": 147,
+            "rate": 1.0
+          },
+          "paired_count": 0,
+          "mae_mm": null
+        },
+        "previous_size_mm": {
+          "exact": {
+            "count": 0,
+            "total": 103,
+            "rate": 0.0
+          },
+          "missing": {
+            "count": 103,
+            "total": 103,
+            "rate": 1.0
+          },
+          "paired_count": 0,
+          "mae_mm": null
+        }
+      },
+      "missing_facts": {
+        "count": 1338,
+        "total": 1338,
+        "rate": 1.0
+      },
+      "unsupported_facts": {
+        "count": 0,
+        "total": 0,
+        "rate": null
+      },
+      "timing_seconds": {
+        "mean": 23.072042,
+        "median": 15.031551
+      },
+      "failures": {
+        "unresolved_quote": 52,
+        "invalid_llm_schema": 5,
+        "timeout": 3
+      }
+    },
+    "llm_rag": {
+      "schema_valid": {
+        "count": 13,
+        "total": 76,
+        "rate": 0.171053
+      },
+      "lesion_mentions": {
+        "tp": 12,
+        "fp": 13,
+        "fn": 145,
+        "precision": 0.48,
+        "recall": 0.076433,
+        "f1": 0.131868
+      },
+      "measurements": {
+        "current_size_mm": {
+          "exact": {
+            "count": 0,
+            "total": 147,
+            "rate": 0.0
+          },
+          "missing": {
+            "count": 147,
+            "total": 147,
+            "rate": 1.0
+          },
+          "paired_count": 0,
+          "mae_mm": null
+        },
+        "previous_size_mm": {
+          "exact": {
+            "count": 0,
+            "total": 103,
+            "rate": 0.0
+          },
+          "missing": {
+            "count": 103,
+            "total": 103,
+            "rate": 1.0
+          },
+          "paired_count": 0,
+          "mae_mm": null
+        }
+      },
+      "missing_facts": {
+        "count": 1338,
+        "total": 1338,
+        "rate": 1.0
+      },
+      "unsupported_facts": {
+        "count": 0,
+        "total": 0,
+        "rate": null
+      },
+      "timing_seconds": {
+        "mean": 19.130613,
+        "median": 18.838635
+      },
+      "failures": {
+        "unresolved_quote": 59,
+        "invalid_llm_schema": 4
+      }
+    }
+  },
+  "paired_rag_comparison": {
+    "improved": 0,
+    "tied": 76,
+    "worsened": 0
+  }
+}

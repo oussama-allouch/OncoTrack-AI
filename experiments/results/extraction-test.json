@@ -1,0 +1,2478 @@
+{
+  "version": 1,
+  "configuration": {
+    "input": "canonical_reference_text",
+    "split": "test",
+    "dataset_version": "0.1.0",
+    "dataset_seed": 20261211,
+    "annotations_sha256": "e9c189b9a76bc8cfd91b6c2bb7f0529cf4bb93b7e836d989856a865f34b3c980",
+    "test_split_sha256": "dc258e460303ae28f9cbd81cb7f4b2186ca273b8a4a94f915c6427cdd03f709c",
+    "patients": 20,
+    "reports": 76,
+    "template_counts": {
+      "anatomical_inventory": 42,
+      "chronological_reading": 34
+    },
+    "models": {
+      "ner": {
+        "name": "model",
+        "sha256_tree": "6aa0835b281cec18493eef3a2cc6428585db1a6da419b901daa6f8fb28b8d94e"
+      },
+      "llm": {
+        "name": "qwen2.5-3b-instruct-q4_k_m.gguf",
+        "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+      },
+      "rag": {
+        "name": "potion-multilingual-128M",
+        "sha256_tree": "e50fb73affd05dd67543139eb9fa04a18095eb7f0058d7ed46bc75163d43ce10"
+      }
+    },
+    "extraction_sha256_tree": "ec1c16c28d051e9e3d01c4aa4bb8820f64b2dc7d5a4bff4b7825c462cae9bcc1",
+    "output_schema_sha256": "abaf432291ffc251d6266d0c5c233e4372d88cdbe72ff772ad1b5f4c14f6faa2",
+    "llm_schema_sha256": "ec324cc4d3883c75c7d278f3bfdf5058f2878a6f77828a1e9ca54e4590770b51",
+    "llm_prompt_sha256": "bcac25b30b11df1241d16a0615a4cd8428656b32ae90bc5dc4057d563fa50b05",
+    "rag_instruction_sha256": "05323246d34ee7b8813ac9a2516d53699eb59c5da67ea3dbbc5a5ac3a5adba03",
+    "knowledge_sha256": "d3a0188b3ed12a365753efa70faec72d454571c52afde8a8805e63dc773106f8",
+    "runtime": {
+      "build": "b11193-4e7481175",
+      "slots": 2,
+      "context_per_slot": 8192,
+      "seed": 20261227,
+      "backend": "GTX 1650 Ti, Vulkan0, all layers, llama.cpp b11193, 6 host threads",
+      "workers_per_llm_mode": 2,
+      "temperature": 0,
+      "max_tokens": 4096,
+      "timeout_seconds": 180,
+      "rag_top_k": 3,
+      "python": "3.13.11",
+      "spacy": "3.8.21",
+      "model2vec": "0.13.0",
+      "faiss_cpu": "1.16.1"
+    }
+  },
+  "methods": {
+    "regex": {
+      "reports": 76,
+      "schema_valid": {
+        "count": 76,
+        "total": 76,
+        "rate": 1.0
+      },
+      "failures": {},
+      "document_fields": {
+        "patient_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 76,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 0,
+            "total": 76,
+            "rate": 0.0
+          }
+        },
+        "exam_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 76,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 0,
+            "total": 76,
+            "rate": 0.0
+          }
+        },
+        "new_lesions": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": {
+            "count": 76,
+            "total": 76,
+            "rate": 1.0
+          }
+        }
+      },
+      "lesion_mentions": {
+        "tp": 157,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.987421,
+        "recall": 1.0,
+        "f1": 0.993671
+      },
+      "lesion_fields": {
+        "organ": {
+          "tp": 157,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "location": {
+          "tp": 69,
+          "fp": 0,
+          "fn": 88,
+          "precision": 1.0,
+          "recall": 0.43949,
+          "f1": 0.610619
+        },
+        "presence": {
+          "tp": 157,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.987421,
+          "recall": 1.0,
+          "f1": 0.993671
+        },
+        "lesion_type": {
+          "tp": 43,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "reported_lesion_id": {
+          "tp": 112,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "current_size_mm": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 121,
+          "precision": 1.0,
+          "recall": 0.176871,
+          "f1": 0.300578
+        },
+        "previous_size_mm": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 97,
+          "precision": 1.0,
+          "recall": 0.058252,
+          "f1": 0.110092
+        },
+        "current_axis": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 121,
+          "precision": 1.0,
+          "recall": 0.176871,
+          "f1": 0.300578
+        },
+        "previous_axis": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 97,
+          "precision": 1.0,
+          "recall": 0.058252,
+          "f1": 0.110092
+        }
+      },
+      "measurements": {
+        "current_size_mm": {
+          "exact": {
+            "count": 26,
+            "total": 147,
+            "rate": 0.176871
+          },
+          "missing": {
+            "count": 121,
+            "total": 147,
+            "rate": 0.823129
+          },
+          "paired_count": 26,
+          "mae_mm": 0.0
+        },
+        "previous_size_mm": {
+          "exact": {
+            "count": 6,
+            "total": 103,
+            "rate": 0.058252
+          },
+          "missing": {
+            "count": 97,
+            "total": 103,
+            "rate": 0.941748
+          },
+          "paired_count": 6,
+          "mae_mm": 0.0
+        }
+      },
+      "missing_facts": {
+        "count": 676,
+        "total": 1338,
+        "rate": 0.505232
+      },
+      "unsupported_facts": {
+        "count": 0,
+        "total": 664,
+        "rate": 0.0
+      },
+      "validation_status": {
+        "review_required": 76
+      },
+      "validation_issues": {
+        "missing_information": 270,
+        "extractor_review": 150,
+        "missing_measurement": 125,
+        "ambiguous_association": 4,
+        "uncertain_presence": 2
+      },
+      "retrieved_chunks": {},
+      "timing_seconds": {
+        "mean": 0.000994,
+        "median": 0.000789
+      },
+      "by_template": {
+        "anatomical_inventory": {
+          "reports": 42,
+          "schema_valid": {
+            "count": 42,
+            "total": 42,
+            "rate": 1.0
+          },
+          "failures": {},
+          "document_fields": {
+            "patient_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              }
+            },
+            "exam_date": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              }
+            },
+            "new_lesions": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": {
+                "count": 42,
+                "total": 42,
+                "rate": 1.0
+              }
+            }
+          },
+          "lesion_mentions": {
+            "tp": 88,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.977778,
+            "recall": 1.0,
+            "f1": 0.988764
+          },
+          "lesion_fields": {
+            "organ": {
+              "tp": 88,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "location": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 88,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "presence": {
+              "tp": 88,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.977778,
+              "recall": 1.0,
+              "f1": 0.988764
+            },
+            "lesion_type": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "reported_lesion_id": {
+              "tp": 70,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "current_size_mm": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 58,
+              "precision": 1.0,
+              "recall": 0.309524,
+              "f1": 0.472727
+            },
+            "previous_size_mm": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 58,
+              "precision": 1.0,
+              "recall": 0.04918,
+              "f1": 0.09375
+            },
+            "current_axis": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 58,
+              "precision": 1.0,
+              "recall": 0.309524,
+              "f1": 0.472727
+            },
+            "previous_axis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 58,
+              "precision": 1.0,
+              "recall": 0.04918,
+              "f1": 0.09375
+            }
+          },
+          "measurements": {
+            "current_size_mm": {
+              "exact": {
+                "count": 26,
+                "total": 84,
+                "rate": 0.309524
+              },
+              "missing": {
+                "count": 58,
+                "total": 84,
+                "rate": 0.690476
+              },
+              "paired_count": 26,
+              "mae_mm": 0.0
+            },
+            "previous_size_mm": {
+              "exact": {
+                "count": 3,
+                "total": 61,
+                "rate": 0.04918
+              },
+              "missing": {
+                "count": 58,
+                "total": 61,
+                "rate": 0.95082
+              },
+              "paired_count": 3,
+              "mae_mm": 0.0
+            }
+          },
+          "missing_facts": {
+            "count": 404,
+            "total": 768,
+            "rate": 0.526042
+          },
+          "unsupported_facts": {
+            "count": 0,
+            "total": 366,
+            "rate": 0.0
+          },
+          "validation_status": {
+            "review_required": 42
+          },
+          "validation_issues": {
+            "missing_information": 153,
+            "extractor_review": 83,
+            "missing_measurement": 61,
+            "uncertain_presence": 1
+          },
+          "retrieved_chunks": {},
+          "timing_seconds": {
+            "mean": 0.001153,
+            "median": 0.000916
+          }
+        },
+        "chronological_reading": {
+          "reports": 34,
+          "schema_valid": {
+            "count": 34,
+            "total": 34,
+            "rate": 1.0
+          },
+          "failures": {},
+          "document_fields": {
+            "patient_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 34,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 34,
+                "rate": 0.0
+              }
+            },
+            "exam_date": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 34,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 34,
+                "rate": 0.0
+              }
+            },
+            "new_lesions": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": {
+                "count": 34,
+                "total": 34,
+                "rate": 1.0
+              }
+            }
+          },
+          "lesion_mentions": {
+            "tp": 69,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "lesion_fields": {
+            "organ": {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "location": {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "presence": {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "lesion_type": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "reported_lesion_id": {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "current_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 63,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_size_mm": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 39,
+              "precision": 1.0,
+              "recall": 0.071429,
+              "f1": 0.133333
+            },
+            "current_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 63,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_axis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 39,
+              "precision": 1.0,
+              "recall": 0.071429,
+              "f1": 0.133333
+            }
+          },
+          "measurements": {
+            "current_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 63,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 63,
+                "total": 63,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            },
+            "previous_size_mm": {
+              "exact": {
+                "count": 3,
+                "total": 42,
+                "rate": 0.071429
+              },
+              "missing": {
+                "count": 39,
+                "total": 42,
+                "rate": 0.928571
+              },
+              "paired_count": 3,
+              "mae_mm": 0.0
+            }
+          },
+          "missing_facts": {
+            "count": 272,
+            "total": 570,
+            "rate": 0.477193
+          },
+          "unsupported_facts": {
+            "count": 0,
+            "total": 298,
+            "rate": 0.0
+          },
+          "validation_status": {
+            "review_required": 34
+          },
+          "validation_issues": {
+            "missing_information": 117,
+            "extractor_review": 67,
+            "missing_measurement": 64,
+            "ambiguous_association": 4,
+            "uncertain_presence": 1
+          },
+          "retrieved_chunks": {},
+          "timing_seconds": {
+            "mean": 0.000796,
+            "median": 0.000754
+          }
+        }
+      }
+    },
+    "ner": {
+      "reports": 76,
+      "schema_valid": {
+        "count": 76,
+        "total": 76,
+        "rate": 1.0
+      },
+      "failures": {},
+      "document_fields": {
+        "patient_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 76,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 0,
+            "total": 76,
+            "rate": 0.0
+          }
+        },
+        "exam_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 76,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 0,
+            "total": 76,
+            "rate": 0.0
+          }
+        },
+        "new_lesions": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": {
+            "count": 76,
+            "total": 76,
+            "rate": 1.0
+          }
+        }
+      },
+      "lesion_mentions": {
+        "tp": 137,
+        "fp": 2,
+        "fn": 20,
+        "precision": 0.985612,
+        "recall": 0.872611,
+        "f1": 0.925676
+      },
+      "lesion_fields": {
+        "organ": {
+          "tp": 134,
+          "fp": 0,
+          "fn": 23,
+          "precision": 1.0,
+          "recall": 0.853503,
+          "f1": 0.920962
+        },
+        "location": {
+          "tp": 69,
+          "fp": 0,
+          "fn": 88,
+          "precision": 1.0,
+          "recall": 0.43949,
+          "f1": 0.610619
+        },
+        "presence": {
+          "tp": 137,
+          "fp": 2,
+          "fn": 20,
+          "precision": 0.985612,
+          "recall": 0.872611,
+          "f1": 0.925676
+        },
+        "lesion_type": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.813953,
+          "f1": 0.897436
+        },
+        "reported_lesion_id": {
+          "tp": 95,
+          "fp": 0,
+          "fn": 17,
+          "precision": 1.0,
+          "recall": 0.848214,
+          "f1": 0.917874
+        },
+        "current_size_mm": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 127,
+          "precision": 1.0,
+          "recall": 0.136054,
+          "f1": 0.239521
+        },
+        "previous_size_mm": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 97,
+          "precision": 1.0,
+          "recall": 0.058252,
+          "f1": 0.110092
+        },
+        "current_axis": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 127,
+          "precision": 1.0,
+          "recall": 0.136054,
+          "f1": 0.239521
+        },
+        "previous_axis": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 97,
+          "precision": 1.0,
+          "recall": 0.058252,
+          "f1": 0.110092
+        }
+      },
+      "measurements": {
+        "current_size_mm": {
+          "exact": {
+            "count": 20,
+            "total": 147,
+            "rate": 0.136054
+          },
+          "missing": {
+            "count": 127,
+            "total": 147,
+            "rate": 0.863946
+          },
+          "paired_count": 20,
+          "mae_mm": 0.0
+        },
+        "previous_size_mm": {
+          "exact": {
+            "count": 6,
+            "total": 103,
+            "rate": 0.058252
+          },
+          "missing": {
+            "count": 97,
+            "total": 103,
+            "rate": 0.941748
+          },
+          "paired_count": 6,
+          "mae_mm": 0.0
+        }
+      },
+      "missing_facts": {
+        "count": 756,
+        "total": 1338,
+        "rate": 0.565022
+      },
+      "unsupported_facts": {
+        "count": 0,
+        "total": 584,
+        "rate": 0.0
+      },
+      "validation_status": {
+        "review_required": 76
+      },
+      "validation_issues": {
+        "missing_information": 261,
+        "extractor_review": 133,
+        "missing_measurement": 111,
+        "ambiguous_association": 4,
+        "uncertain_presence": 2
+      },
+      "retrieved_chunks": {},
+      "timing_seconds": {
+        "mean": 0.021512,
+        "median": 0.01849
+      },
+      "by_template": {
+        "anatomical_inventory": {
+          "reports": 42,
+          "schema_valid": {
+            "count": 42,
+            "total": 42,
+            "rate": 1.0
+          },
+          "failures": {},
+          "document_fields": {
+            "patient_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              }
+            },
+            "exam_date": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              }
+            },
+            "new_lesions": {
+              "tp": 37,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": {
+                "count": 42,
+                "total": 42,
+                "rate": 1.0
+              }
+            }
+          },
+          "lesion_mentions": {
+            "tp": 68,
+            "fp": 2,
+            "fn": 20,
+            "precision": 0.971429,
+            "recall": 0.772727,
+            "f1": 0.860759
+          },
+          "lesion_fields": {
+            "organ": {
+              "tp": 65,
+              "fp": 0,
+              "fn": 23,
+              "precision": 1.0,
+              "recall": 0.738636,
+              "f1": 0.849673
+            },
+            "location": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 88,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "presence": {
+              "tp": 68,
+              "fp": 2,
+              "fn": 20,
+              "precision": 0.971429,
+              "recall": 0.772727,
+              "f1": 0.860759
+            },
+            "lesion_type": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 8,
+              "precision": 1.0,
+              "recall": 0.652174,
+              "f1": 0.789474
+            },
+            "reported_lesion_id": {
+              "tp": 53,
+              "fp": 0,
+              "fn": 17,
+              "precision": 1.0,
+              "recall": 0.757143,
+              "f1": 0.861789
+            },
+            "current_size_mm": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 64,
+              "precision": 1.0,
+              "recall": 0.238095,
+              "f1": 0.384615
+            },
+            "previous_size_mm": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 58,
+              "precision": 1.0,
+              "recall": 0.04918,
+              "f1": 0.09375
+            },
+            "current_axis": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 64,
+              "precision": 1.0,
+              "recall": 0.238095,
+              "f1": 0.384615
+            },
+            "previous_axis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 58,
+              "precision": 1.0,
+              "recall": 0.04918,
+              "f1": 0.09375
+            }
+          },
+          "measurements": {
+            "current_size_mm": {
+              "exact": {
+                "count": 20,
+                "total": 84,
+                "rate": 0.238095
+              },
+              "missing": {
+                "count": 64,
+                "total": 84,
+                "rate": 0.761905
+              },
+              "paired_count": 20,
+              "mae_mm": 0.0
+            },
+            "previous_size_mm": {
+              "exact": {
+                "count": 3,
+                "total": 61,
+                "rate": 0.04918
+              },
+              "missing": {
+                "count": 58,
+                "total": 61,
+                "rate": 0.95082
+              },
+              "paired_count": 3,
+              "mae_mm": 0.0
+            }
+          },
+          "missing_facts": {
+            "count": 484,
+            "total": 768,
+            "rate": 0.630208
+          },
+          "unsupported_facts": {
+            "count": 0,
+            "total": 286,
+            "rate": 0.0
+          },
+          "validation_status": {
+            "review_required": 42
+          },
+          "validation_issues": {
+            "missing_information": 144,
+            "extractor_review": 66,
+            "missing_measurement": 47,
+            "uncertain_presence": 1
+          },
+          "retrieved_chunks": {},
+          "timing_seconds": {
+            "mean": 0.023794,
+            "median": 0.019113
+          }
+        },
+        "chronological_reading": {
+          "reports": 34,
+          "schema_valid": {
+            "count": 34,
+            "total": 34,
+            "rate": 1.0
+          },
+          "failures": {},
+          "document_fields": {
+            "patient_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 34,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 34,
+                "rate": 0.0
+              }
+            },
+            "exam_date": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 34,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 34,
+                "rate": 0.0
+              }
+            },
+            "new_lesions": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "accuracy": {
+                "count": 34,
+                "total": 34,
+                "rate": 1.0
+              }
+            }
+          },
+          "lesion_mentions": {
+            "tp": 69,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "lesion_fields": {
+            "organ": {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "location": {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "presence": {
+              "tp": 69,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "lesion_type": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "reported_lesion_id": {
+              "tp": 42,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "current_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 63,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_size_mm": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 39,
+              "precision": 1.0,
+              "recall": 0.071429,
+              "f1": 0.133333
+            },
+            "current_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 63,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_axis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 39,
+              "precision": 1.0,
+              "recall": 0.071429,
+              "f1": 0.133333
+            }
+          },
+          "measurements": {
+            "current_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 63,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 63,
+                "total": 63,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            },
+            "previous_size_mm": {
+              "exact": {
+                "count": 3,
+                "total": 42,
+                "rate": 0.071429
+              },
+              "missing": {
+                "count": 39,
+                "total": 42,
+                "rate": 0.928571
+              },
+              "paired_count": 3,
+              "mae_mm": 0.0
+            }
+          },
+          "missing_facts": {
+            "count": 272,
+            "total": 570,
+            "rate": 0.477193
+          },
+          "unsupported_facts": {
+            "count": 0,
+            "total": 298,
+            "rate": 0.0
+          },
+          "validation_status": {
+            "review_required": 34
+          },
+          "validation_issues": {
+            "missing_information": 117,
+            "extractor_review": 67,
+            "missing_measurement": 64,
+            "ambiguous_association": 4,
+            "uncertain_presence": 1
+          },
+          "retrieved_chunks": {},
+          "timing_seconds": {
+            "mean": 0.018693,
+            "median": 0.017961
+          }
+        }
+      }
+    },
+    "llm": {
+      "reports": 76,
+      "schema_valid": {
+        "count": 16,
+        "total": 76,
+        "rate": 0.210526
+      },
+      "failures": {
+        "unresolved_quote": 52,
+        "invalid_llm_schema": 5,
+        "timeout": 3
+      },
+      "document_fields": {
+        "patient_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 76,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 0,
+            "total": 76,
+            "rate": 0.0
+          }
+        },
+        "exam_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 76,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 0,
+            "total": 76,
+            "rate": 0.0
+          }
+        },
+        "new_lesions": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 60,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 2,
+            "total": 76,
+            "rate": 0.026316
+          }
+        }
+      },
+      "lesion_mentions": {
+        "tp": 27,
+        "fp": 23,
+        "fn": 130,
+        "precision": 0.54,
+        "recall": 0.171975,
+        "f1": 0.26087
+      },
+      "lesion_fields": {
+        "organ": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 157,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "location": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 157,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "presence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 157,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "lesion_type": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 43,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "reported_lesion_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 112,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "current_size_mm": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 147,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "previous_size_mm": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 103,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "current_axis": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 147,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "previous_axis": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 103,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "measurements": {
+        "current_size_mm": {
+          "exact": {
+            "count": 0,
+            "total": 147,
+            "rate": 0.0
+          },
+          "missing": {
+            "count": 147,
+            "total": 147,
+            "rate": 1.0
+          },
+          "paired_count": 0,
+          "mae_mm": null
+        },
+        "previous_size_mm": {
+          "exact": {
+            "count": 0,
+            "total": 103,
+            "rate": 0.0
+          },
+          "missing": {
+            "count": 103,
+            "total": 103,
+            "rate": 1.0
+          },
+          "paired_count": 0,
+          "mae_mm": null
+        }
+      },
+      "missing_facts": {
+        "count": 1338,
+        "total": 1338,
+        "rate": 1.0
+      },
+      "unsupported_facts": {
+        "count": 0,
+        "total": 0,
+        "rate": null
+      },
+      "validation_status": {
+        "invalid": 10,
+        "review_required": 6
+      },
+      "validation_issues": {
+        "missing_information": 182,
+        "extractor_review": 50,
+        "negated_mention": 11
+      },
+      "retrieved_chunks": {},
+      "timing_seconds": {
+        "mean": 23.072042,
+        "median": 15.031551
+      },
+      "by_template": {
+        "anatomical_inventory": {
+          "reports": 42,
+          "schema_valid": {
+            "count": 8,
+            "total": 42,
+            "rate": 0.190476
+          },
+          "failures": {
+            "unresolved_quote": 30,
+            "invalid_llm_schema": 3,
+            "timeout": 1
+          },
+          "document_fields": {
+            "patient_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              }
+            },
+            "exam_date": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              }
+            },
+            "new_lesions": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 37,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 1,
+                "total": 42,
+                "rate": 0.02381
+              }
+            }
+          },
+          "lesion_mentions": {
+            "tp": 16,
+            "fp": 4,
+            "fn": 72,
+            "precision": 0.8,
+            "recall": 0.181818,
+            "f1": 0.296296
+          },
+          "lesion_fields": {
+            "organ": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 88,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "location": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 88,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 88,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "lesion_type": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 23,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reported_lesion_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 70,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "current_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 84,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 61,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "current_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 84,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 61,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "measurements": {
+            "current_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 84,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 84,
+                "total": 84,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            },
+            "previous_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 61,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 61,
+                "total": 61,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            }
+          },
+          "missing_facts": {
+            "count": 768,
+            "total": 768,
+            "rate": 1.0
+          },
+          "unsupported_facts": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "validation_status": {
+            "review_required": 5,
+            "invalid": 3
+          },
+          "validation_issues": {
+            "missing_information": 76,
+            "extractor_review": 20,
+            "negated_mention": 3
+          },
+          "retrieved_chunks": {},
+          "timing_seconds": {
+            "mean": 20.773023,
+            "median": 14.744525
+          }
+        },
+        "chronological_reading": {
+          "reports": 34,
+          "schema_valid": {
+            "count": 8,
+            "total": 34,
+            "rate": 0.235294
+          },
+          "failures": {
+            "unresolved_quote": 22,
+            "timeout": 2,
+            "invalid_llm_schema": 2
+          },
+          "document_fields": {
+            "patient_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 34,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 34,
+                "rate": 0.0
+              }
+            },
+            "exam_date": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 34,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 34,
+                "rate": 0.0
+              }
+            },
+            "new_lesions": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 23,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 1,
+                "total": 34,
+                "rate": 0.029412
+              }
+            }
+          },
+          "lesion_mentions": {
+            "tp": 11,
+            "fp": 19,
+            "fn": 58,
+            "precision": 0.366667,
+            "recall": 0.15942,
+            "f1": 0.222222
+          },
+          "lesion_fields": {
+            "organ": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 69,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "location": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 69,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 69,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "lesion_type": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 20,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reported_lesion_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "current_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 63,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "current_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 63,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "measurements": {
+            "current_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 63,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 63,
+                "total": 63,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            },
+            "previous_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 42,
+                "total": 42,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            }
+          },
+          "missing_facts": {
+            "count": 570,
+            "total": 570,
+            "rate": 1.0
+          },
+          "unsupported_facts": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "validation_status": {
+            "invalid": 7,
+            "review_required": 1
+          },
+          "validation_issues": {
+            "missing_information": 106,
+            "extractor_review": 30,
+            "negated_mention": 8
+          },
+          "retrieved_chunks": {},
+          "timing_seconds": {
+            "mean": 25.912007,
+            "median": 15.417292
+          }
+        }
+      }
+    },
+    "llm_rag": {
+      "reports": 76,
+      "schema_valid": {
+        "count": 13,
+        "total": 76,
+        "rate": 0.171053
+      },
+      "failures": {
+        "unresolved_quote": 59,
+        "invalid_llm_schema": 4
+      },
+      "document_fields": {
+        "patient_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 76,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 0,
+            "total": 76,
+            "rate": 0.0
+          }
+        },
+        "exam_date": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 76,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 0,
+            "total": 76,
+            "rate": 0.0
+          }
+        },
+        "new_lesions": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 60,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": {
+            "count": 0,
+            "total": 76,
+            "rate": 0.0
+          }
+        }
+      },
+      "lesion_mentions": {
+        "tp": 12,
+        "fp": 13,
+        "fn": 145,
+        "precision": 0.48,
+        "recall": 0.076433,
+        "f1": 0.131868
+      },
+      "lesion_fields": {
+        "organ": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 157,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "location": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 157,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "presence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 157,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "lesion_type": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 43,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "reported_lesion_id": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 112,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "current_size_mm": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 147,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "previous_size_mm": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 103,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "current_axis": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 147,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "previous_axis": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 103,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "measurements": {
+        "current_size_mm": {
+          "exact": {
+            "count": 0,
+            "total": 147,
+            "rate": 0.0
+          },
+          "missing": {
+            "count": 147,
+            "total": 147,
+            "rate": 1.0
+          },
+          "paired_count": 0,
+          "mae_mm": null
+        },
+        "previous_size_mm": {
+          "exact": {
+            "count": 0,
+            "total": 103,
+            "rate": 0.0
+          },
+          "missing": {
+            "count": 103,
+            "total": 103,
+            "rate": 1.0
+          },
+          "paired_count": 0,
+          "mae_mm": null
+        }
+      },
+      "missing_facts": {
+        "count": 1338,
+        "total": 1338,
+        "rate": 1.0
+      },
+      "unsupported_facts": {
+        "count": 0,
+        "total": 0,
+        "rate": null
+      },
+      "validation_status": {
+        "invalid": 9,
+        "review_required": 4
+      },
+      "validation_issues": {
+        "missing_information": 101,
+        "extractor_review": 25,
+        "negated_mention": 10,
+        "ambiguous_association": 3
+      },
+      "retrieved_chunks": {
+        "recist-2009/axes/0": 13,
+        "recist-2009/selection/0": 9,
+        "recist-2009/references-temporelles/0": 8,
+        "recist-2009/ganglions/0": 3,
+        "recist-2016/fusion/0": 3,
+        "recist-2016/acquisitions/0": 2,
+        "recist-2009/nouvelles-lesions/0": 1
+      },
+      "timing_seconds": {
+        "mean": 19.130613,
+        "median": 18.838635
+      },
+      "by_template": {
+        "anatomical_inventory": {
+          "reports": 42,
+          "schema_valid": {
+            "count": 11,
+            "total": 42,
+            "rate": 0.261905
+          },
+          "failures": {
+            "unresolved_quote": 29,
+            "invalid_llm_schema": 2
+          },
+          "document_fields": {
+            "patient_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              }
+            },
+            "exam_date": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              }
+            },
+            "new_lesions": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 37,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              }
+            }
+          },
+          "lesion_mentions": {
+            "tp": 12,
+            "fp": 10,
+            "fn": 76,
+            "precision": 0.545455,
+            "recall": 0.136364,
+            "f1": 0.218182
+          },
+          "lesion_fields": {
+            "organ": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 88,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "location": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 88,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 88,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "lesion_type": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 23,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reported_lesion_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 70,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "current_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 84,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 61,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "current_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 84,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 61,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "measurements": {
+            "current_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 84,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 84,
+                "total": 84,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            },
+            "previous_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 61,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 61,
+                "total": 61,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            }
+          },
+          "missing_facts": {
+            "count": 768,
+            "total": 768,
+            "rate": 1.0
+          },
+          "unsupported_facts": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "validation_status": {
+            "invalid": 7,
+            "review_required": 4
+          },
+          "validation_issues": {
+            "missing_information": 88,
+            "extractor_review": 22,
+            "negated_mention": 7,
+            "ambiguous_association": 3
+          },
+          "retrieved_chunks": {
+            "recist-2009/axes/0": 11,
+            "recist-2009/references-temporelles/0": 8,
+            "recist-2009/selection/0": 7,
+            "recist-2009/ganglions/0": 3,
+            "recist-2016/acquisitions/0": 2,
+            "recist-2016/fusion/0": 2
+          },
+          "timing_seconds": {
+            "mean": 19.894013,
+            "median": 18.978297
+          }
+        },
+        "chronological_reading": {
+          "reports": 34,
+          "schema_valid": {
+            "count": 2,
+            "total": 34,
+            "rate": 0.058824
+          },
+          "failures": {
+            "unresolved_quote": 30,
+            "invalid_llm_schema": 2
+          },
+          "document_fields": {
+            "patient_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 34,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 34,
+                "rate": 0.0
+              }
+            },
+            "exam_date": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 34,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 34,
+                "rate": 0.0
+              }
+            },
+            "new_lesions": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 23,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "accuracy": {
+                "count": 0,
+                "total": 34,
+                "rate": 0.0
+              }
+            }
+          },
+          "lesion_mentions": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 69,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "lesion_fields": {
+            "organ": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 69,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "location": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 69,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "presence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 69,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "lesion_type": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 20,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "reported_lesion_id": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "current_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 63,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_size_mm": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "current_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 63,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "previous_axis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 42,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "measurements": {
+            "current_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 63,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 63,
+                "total": 63,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            },
+            "previous_size_mm": {
+              "exact": {
+                "count": 0,
+                "total": 42,
+                "rate": 0.0
+              },
+              "missing": {
+                "count": 42,
+                "total": 42,
+                "rate": 1.0
+              },
+              "paired_count": 0,
+              "mae_mm": null
+            }
+          },
+          "missing_facts": {
+            "count": 570,
+            "total": 570,
+            "rate": 1.0
+          },
+          "unsupported_facts": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "validation_status": {
+            "invalid": 2
+          },
+          "validation_issues": {
+            "missing_information": 13,
+            "extractor_review": 3,
+            "negated_mention": 3
+          },
+          "retrieved_chunks": {
+            "recist-2009/axes/0": 2,
+            "recist-2009/selection/0": 2,
+            "recist-2009/nouvelles-lesions/0": 1,
+            "recist-2016/fusion/0": 1
+          },
+          "timing_seconds": {
+            "mean": 18.187589,
+            "median": 18.435513
+          }
+        }
+      }
+    }
+  },
+  "paired_rag_comparison": {
+    "improved": 0,
+    "tied": 76,
+    "worsened": 0
+  },
+  "examples": [
+    {
+      "method": "regex",
+      "document_id": "DOC-P004-E02",
+      "template": "anatomical_inventory",
+      "error": "missing_current_size",
+      "expected_mm": 16,
+      "observed_mm": null
+    },
+    {
+      "method": "ner",
+      "document_id": "DOC-P004-E02",
+      "template": "anatomical_inventory",
+      "error": "missing_current_size",
+      "expected_mm": 16,
+      "observed_mm": null
+    },
+    {
+      "method": "llm",
+      "document_id": "DOC-P004-E01",
+      "template": "anatomical_inventory",
+      "error": "unresolved_quote"
+    },
+    {
+      "method": "llm",
+      "document_id": "DOC-P004-E02",
+      "template": "anatomical_inventory",
+      "error": "missing_current_size",
+      "expected_mm": 16,
+      "observed_mm": null
+    },
+    {
+      "method": "llm",
+      "document_id": "DOC-P010-E02",
+      "template": "chronological_reading",
+      "error": "timeout"
+    },
+    {
+      "method": "llm",
+      "document_id": "DOC-P029-E01",
+      "template": "anatomical_inventory",
+      "error": "invalid_llm_schema"
+    },
+    {
+      "method": "llm_rag",
+      "document_id": "DOC-P004-E02",
+      "template": "anatomical_inventory",
+      "error": "unresolved_quote"
+    },
+    {
+      "method": "llm_rag",
+      "document_id": "DOC-P004-E04",
+      "template": "anatomical_inventory",
+      "error": "missing_current_size",
+      "expected_mm": 38,
+      "observed_mm": null
+    },
+    {
+      "method": "llm_rag",
+      "document_id": "DOC-P052-E01",
+      "template": "anatomical_inventory",
+      "error": "invalid_llm_schema"
+    }
+  ],
+  "ner_exact_entities": {
+    "micro": {
+      "tp": 1082,
+      "fp": 78,
+      "fn": 243,
+      "precision": 0.932759,
+      "recall": 0.816604,
+      "f1": 0.870825
+    },
+    "by_label": {
+      "ANATOMICAL_LOCATION": {
+        "tp": 157,
+        "fp": 20,
+        "fn": 0,
+        "precision": 0.887006,
+        "recall": 1.0,
+        "f1": 0.94012
+      },
+      "DATE": {
+        "tp": 76,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "LESION": {
+        "tp": 207,
+        "fp": 0,
+        "fn": 20,
+        "precision": 1.0,
+        "recall": 0.911894,
+        "f1": 0.953917
+      },
+      "MEASUREMENT": {
+        "tp": 250,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ORGAN": {
+        "tp": 142,
+        "fp": 0,
+        "fn": 23,
+        "precision": 1.0,
+        "recall": 0.860606,
+        "f1": 0.925081
+      },
+      "TEMPORAL_REFERENCE": {
+        "tp": 0,
+        "fp": 58,
+        "fn": 200,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "UNIT": {
+        "tp": 250,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  }
+}

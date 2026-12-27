@@ -6,6 +6,7 @@ export type Page =
   | "analysis"
   | "recist"
   | "reports"
+  | "benchmark"
   | "services"
   | "account";
 
@@ -25,7 +26,8 @@ function parseId(value: string): number | undefined {
 
 export function parseRoute(hash: string): Route {
   const [page, ...parts] = hash.replace(/^#/, "").split("/");
-  if (page === "services" || page === "account") return { page };
+  if (page === "benchmark" || page === "services" || page === "account")
+    return { page };
   if (
     page !== "patients" &&
     page !== "examinations" &&

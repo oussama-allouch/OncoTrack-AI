@@ -30,7 +30,11 @@ The web interface provides a responsive research dashboard, searchable patient r
 
 ## Research specification
 
-The planned study compares regular expressions, medical named entity recognition (NER), LLM extraction, and LLM extraction with retrieval and deterministic validation. All four methods will use the same held-out reports. The study will evaluate extraction quality, lesion matching, and experimental RECIST 1.1 target-lesion calculations separately. [Research protocol](docs/research/protocole-scientifique.md) · [RECIST scope and test cases](docs/research/recist-1.1.md) · [Extraction contract](docs/research/contrat-extraction.md)
+The study compares regular expressions, medical named entity recognition (NER), local LLM extraction, and local LLM with retrieval. The four extraction modes use the same held-out reports. The protocol treats extraction, lesion matching, and experimental RECIST 1.1 target-lesion calculations as separate evaluations. [Research protocol](docs/research/protocole-scientifique.md) · [RECIST scope and test cases](docs/research/recist-1.1.md) · [Extraction contract](docs/research/contrat-extraction.md)
+
+## Scientific benchmark
+
+The **Benchmark** page compares the four extraction approaches on the same 76 reference texts from 20 fictional test patients. It shows output validity, lesion mention F1, exact measurements, omitted and flagged facts, latency, and failure causes. Both held-out report templates are represented. The benchmark measures extraction from normalized text and preserves failed attempts in the denominators. [Method and error analysis](docs/research/benchmark-extraction.md) · [Recorded metrics](experiments/results/extraction-test.json)
 
 ## Synthetic dataset
 
@@ -302,7 +306,7 @@ python -m experiments.scripts.evaluate_regex --dataset data/generated
 | Exact current measurements       | 159 / 159 |
 | Exact historical measurements    | 115 / 115 |
 
-The evaluation used normalized reference text and template families shared with training. Evaluation on the reserved test templates and measurement of OCR's impact on extraction remain pending. [Evaluation method and limits](docs/research/baseline-regex.md) · [Recorded metrics](experiments/results/regex-validation.json)
+The initial evaluation used normalized reference text and template families shared with training. A separate benchmark covers the reserved test templates. The impact of OCR on extraction accuracy remains open. [Validation method](docs/research/baseline-regex.md) · [Validation metrics](experiments/results/regex-validation.json) · [Held-out benchmark](docs/research/benchmark-extraction.md)
 
 ## spaCy NER
 
@@ -495,7 +499,7 @@ npm run build
 
 Research and educational prototype. Not clinically validated. Not intended for diagnosis or treatment decisions.
 
-The report templates and simulated scans cover a limited range of clinical phrasing and image quality. The documented OCR check covers synthetic training reports. Performance on held-out reports and real clinical documents remains unmeasured. [Dataset limitations](data/DATASET_CARD.md#vérifications-et-limites)
+The report templates and simulated scans cover a limited range of clinical phrasing and image quality. The documented OCR check covers synthetic training reports, while the held-out extraction benchmark uses reference text. Performance on real clinical documents remains unmeasured. [Dataset limitations](data/DATASET_CARD.md#vérifications-et-limites)
 
 ## Résumé en français
 
