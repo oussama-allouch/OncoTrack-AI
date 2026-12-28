@@ -100,7 +100,7 @@ docker compose exec backend python -m app.users research-admin --role admin
 
 Use `FRONTEND_PORT` and `BACKEND_PORT` in `.env` to select different loopback ports. PostgreSQL stays inside the Compose network. Run `docker compose down` to stop the stack and retain the database volume. [Web app](http://127.0.0.1:5173) · [Swagger UI](http://127.0.0.1:5173/docs) · [Deployment checks](docs/architecture/integration-deploiement.md)
 
-Project verification covers the Compose configuration and native Windows startup. Compose container startup remains to be verified. [Integration verification](docs/daily_logs/day_01.md)
+A clean Compose startup was verified on a fresh PostgreSQL 18 volume. Alembic applied all four migrations before FastAPI started. [Day 19 verification](docs/daily_logs/day_19.md)
 
 ### Start locally on Windows
 
@@ -512,6 +512,8 @@ python tests/e2e/workflow.py
 ```
 
 The test creates a temporary stack and database with synthetic records, then removes their containers, network and volume. [Integration workflow](.github/workflows/integration.yml) · [Test coverage and deployment scope](docs/architecture/integration-deploiement.md)
+
+The Day 19 GitHub Actions run passed 205 Python tests, 22 frontend tests, and the Chromium workflow from document import and French OCR through human review, RECIST assessment, and export of an approved PDF with source references. [GitHub Actions results](https://github.com/oussama-allouch/OncoTrack-AI/actions/runs/52361006016)
 
 ## Medical scope
 
