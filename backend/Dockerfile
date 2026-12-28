@@ -8,13 +8,14 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-fra \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt ./
+COPY backend/requirements.txt ./
 RUN python -m pip install --no-cache-dir --require-hashes -r requirements.txt
 
 RUN useradd --create-home appuser
-COPY app ./app
-COPY alembic.ini ./
-COPY alembic ./alembic
+COPY backend/app ./app
+COPY backend/alembic.ini ./
+COPY backend/alembic ./alembic
+COPY data/knowledge/recist-fr.json /data/knowledge/recist-fr.json
 USER appuser
 
 EXPOSE 8000

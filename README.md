@@ -87,10 +87,18 @@ With a working Docker Linux engine and the Compose plugin, copy `.env.example` t
 ```sh
 docker compose config --quiet
 docker compose up --build --wait
-docker compose ps
+docker compose ps --all
 ```
 
-The web app's service panel should display **Services opérationnels** when FastAPI and PostgreSQL are ready. Use `FRONTEND_PORT` and `BACKEND_PORT` in `.env` to select different host ports. PostgreSQL stays inside the Compose network. Run `docker compose down` to stop the stack while retaining the database volume. [Web app](http://127.0.0.1:5173) · [Swagger UI](http://127.0.0.1:8000/docs)
+The `migrate` service applies Alembic migrations once before FastAPI starts. Expect `migrate` to exit with code 0 and the other services to become healthy. Nginx serves the built frontend and forwards API requests to FastAPI on the same origin. The service panel should display **Services opérationnels**.
+
+Create an account using the interactive password prompt.
+
+```sh
+docker compose exec backend python -m app.users research-admin --role admin
+```
+
+Use `FRONTEND_PORT` and `BACKEND_PORT` in `.env` to select different loopback ports. PostgreSQL stays inside the Compose network. Run `docker compose down` to stop the stack and retain the database volume. [Web app](http://127.0.0.1:5173) · [Swagger UI](http://127.0.0.1:5173/docs) · [Deployment checks](docs/architecture/integration-deploiement.md)
 
 Project verification covers the Compose configuration and native Windows startup. Compose container startup remains to be verified. [Integration verification](docs/daily_logs/day_01.md)
 
@@ -125,7 +133,7 @@ The URLs match the Compose setup. If you use a different local API port, set `AP
 
 ## Frontend dashboard
 
-After starting the services, [migrate the database](#database-migration-and-demo-data), [provision a local account](#secure-local-api), and sign in on the dashboard at `http://127.0.0.1:5173`. The frontend provides a French research workspace with a responsive sidebar, light and dark themes, service status, and four live counters from PostgreSQL.
+After starting the services and provisioning a local account, sign in on the dashboard at `http://127.0.0.1:5173`. Apply the [database migrations](#database-migration-and-demo-data) first when running natively. The frontend provides a French research workspace with a responsive sidebar, light and dark themes, service status, and four live counters from PostgreSQL.
 
 | Indicator   | Source                       | Verified demo count |
 | ----------- | ---------------------------- | ------------------: |
@@ -494,6 +502,16 @@ npm run lint
 npm run format:check
 npm run build
 ```
+
+The GitHub Actions workflow runs both suites and tests a fresh Compose deployment in Chromium. From the repository root, the browser check can also be run locally with a Linux Docker engine and Python 3.12.
+
+```sh
+python -m pip install --require-hashes -r backend/requirements.txt -r tests/e2e/requirements.txt
+python -m playwright install chromium
+python tests/e2e/workflow.py
+```
+
+The test creates a temporary stack and database with synthetic records, then removes their containers, network and volume. [Integration workflow](.github/workflows/integration.yml) · [Test coverage and deployment scope](docs/architecture/integration-deploiement.md)
 
 ## Medical scope
 

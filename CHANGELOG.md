@@ -1,5 +1,12 @@
 # Changelog
 
+## Day 19 — 2026-12-28
+
+- Added a repeatable browser test for document import and OCR, extraction review, RECIST assessment, and sourced PDF export, including access and validation checks.
+- Made Compose apply Alembic migrations before starting FastAPI. The frontend container serves the Vite build through unprivileged Nginx with a same-origin API and the backend image includes the versioned RECIST corpus.
+- Added GitHub Actions jobs for the frontend, backend with PostgreSQL and French OCR, and an isolated Compose deployment.
+- Corrected the accented labels in the RECIST patient directory.
+
 ## Day 18 — 2026-12-27
 
 - Evaluated Regex, spaCy NER, Qwen LLM and Qwen with retrieved context on the same held-out synthetic reports with frozen model fingerprints and preserved failure counts.

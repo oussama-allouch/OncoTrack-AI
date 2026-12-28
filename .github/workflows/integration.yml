@@ -1,0 +1,108 @@
+name: Integration
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build
+
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      POSTGRES_USER: oncotrack
+      POSTGRES_DB: oncotrack_test
+      ONCOTRACK_TEST_POSTGRES_DB: oncotrack_test
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements*.txt
+            data/synthetic/requirements.txt
+      - name: Install locked dependencies and French OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-fra
+          tesseract --list-langs | grep -qx fra
+          python -m pip install --require-hashes -r backend/requirements.txt \
+            -r backend/requirements-dev.txt -r backend/requirements-ner.txt \
+            -r data/synthetic/requirements.txt
+          # The optional NER and RAG locks pin different compatible tqdm versions.
+          python -m pip install --require-hashes -r backend/requirements-rag.txt
+          python -m pip check
+          python -c 'import faiss, model2vec, spacy'
+      - name: Start isolated PostgreSQL
+        run: |
+          POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+          export POSTGRES_PASSWORD
+          echo "::add-mask::$POSTGRES_PASSWORD"
+          docker run --detach --rm --name oncotrack-ci-db \
+            -e POSTGRES_USER -e POSTGRES_DB -e POSTGRES_PASSWORD \
+            -p 127.0.0.1::5432 postgres:18-alpine
+          for _ in {1..30}; do
+            if docker exec oncotrack-ci-db pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"; then
+              break
+            fi
+            sleep 1
+          done
+          docker exec oncotrack-ci-db pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+          echo "POSTGRES_PASSWORD=$POSTGRES_PASSWORD" >> "$GITHUB_ENV"
+          port="$(docker port oncotrack-ci-db 5432/tcp)"
+          echo "POSTGRES_PORT=${port##*:}" >> "$GITHUB_ENV"
+      - name: Check Python sources and run tests
+        run: |
+          git ls-files -z -- '*.py' | xargs -0 python -m ruff check --config backend/pyproject.toml
+          git ls-files -z -- '*.py' | xargs -0 python -m ruff format --check --config backend/pyproject.toml
+          python -m pytest -q -c backend/pyproject.toml backend/tests data/synthetic/tests experiments/tests --tb=short
+
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            tests/e2e/requirements.txt
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install --require-hashes -r backend/requirements.txt -r tests/e2e/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Build and validate deployment
+        run: python tests/e2e/workflow.py

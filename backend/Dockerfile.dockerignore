@@ -1,0 +1,12 @@
+*
+!backend/
+!backend/requirements.txt
+!backend/alembic.ini
+!backend/alembic/
+!backend/alembic/**
+!backend/app/
+!backend/app/**
+!data/
+!data/knowledge/
+!data/knowledge/recist-fr.json
+**/__pycache__/

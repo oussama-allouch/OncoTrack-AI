@@ -142,8 +142,8 @@ const directoryTitles: Record<
   },
   recist: {
     title: "Suivi RECIST",
-    description: "S?lectionnez un dossier pour comparer les examens relus.",
-    action: "?tudier le suivi",
+    description: "Sélectionnez un dossier pour comparer les examens relus.",
+    action: "Étudier le suivi",
   },
   reports: {
     title: "Synthèses",
