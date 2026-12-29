@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0 — 2026-12-29
+
+- Published research findings, installation and demo guides, final tests, a portfolio brief, and real synthetic-workflow screenshots.
+- Clarified the research disclaimer and added a RECIST threshold regression and browser checks for the dashboard and benchmark.
+- Verified local model smoke runs and the Docker Compose workflow from document import to approved PDF.
+
 ## Day 19 — 2026-12-28
 
 - Added a repeatable browser test for document import and OCR, extraction review, RECIST assessment, and sourced PDF export, including access and validation checks.

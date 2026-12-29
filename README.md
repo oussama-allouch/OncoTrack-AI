@@ -4,7 +4,51 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
+[Final scientific report (French)](docs/FINAL_REPORT.md) · [Print edition (PDF)](output/pdf/OncoTrack-AI-rapport.pdf) · [Portfolio](docs/PORTFOLIO.md) · [Installation](docs/installation_guide.md) · [Reproduce the demo](docs/demo_guide.md) · [Final validation](docs/final_validation.md)
+
 [Run the app](#run-the-app) · [Dashboard](#frontend-dashboard) · [Patient and document workspace](#patient-and-document-workspace) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Use the secure API](#secure-local-api) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Track lesions](#longitudinal-lesion-tracking) · [Résumé en français](#résumé-en-français)
+
+## Application preview
+
+![Dashboard of the running application with synthetic patient counts](docs/screenshots/dashboard.png)
+
+![Longitudinal chart and target lesion RECIST assessment](docs/screenshots/recist.png)
+
+[Patient workspace](docs/screenshots/patients.png) · [Document preview](docs/screenshots/document.png) · [Extraction and source review](docs/screenshots/analyse.png) · [Approved report](docs/screenshots/synthese.png) · [Mobile dashboard](docs/screenshots/dashboard-mobile.png)
+
+## Architecture and research question
+
+The application tests how well extraction methods link a lesion measurement to the right source, lesion and examination date, then asks the reviewer to confirm the observations used by the deterministic target assessment.
+
+```mermaid
+flowchart LR
+    R[React / TypeScript / Tailwind] --> N[Nginx or Vite]
+    N --> A[FastAPI]
+    A --> S[SQLAlchemy]
+    S --> P[(PostgreSQL)]
+    A --> E[Document and extraction services]
+```
+
+```mermaid
+flowchart LR
+    D[PDF or TXT] --> T[Page text or French OCR]
+    T --> X[Regex, spaCy or local LLM]
+    K[Optional RECIST retrieval] -.-> X
+    X --> H[Source checks and human review]
+    H --> L[Longitudinal tracking and target assessment]
+    L --> F[Approval and sourced PDF]
+```
+
+The held-out benchmark evaluates reference text from 76 synthetic reports, split by patient and written with two test-only templates.
+
+| Method | JSON outputs / 76 | Mention F1 | Exact current measurements / 147 | Median attempt |
+| --- | ---: | ---: | ---: | ---: |
+| Regex | 76 | 99.37% | 26 | 0.79 ms |
+| French spaCy NER | 76 | 92.57% | 20 | 18.49 ms |
+| Qwen2.5-3B-Instruct Q4_K_M | 16 | 26.09% | 0 | 15.03 s |
+| Qwen + Potion/FAISS retrieval | 13 | 13.19% | 0 | 18.84 s |
+
+Only the spaCy statistical NER was trained in this project. The benchmark exposes weaknesses in temporal association and evidence alignment. Its latency figures are hardware-dependent and its scores do not measure OCR or clinical validity. Priority research areas include temporal links across sentences, robustness to OCR errors, and error propagation from extraction to target assessment. [Benchmark protocol and errors](docs/research/benchmark-extraction.md) · [Dataset origin and generation](data/DATASET_CARD.md) · [RECIST references](docs/FINAL_REPORT.md#références)
 
 ## Project status
 
@@ -520,6 +564,8 @@ The Day 19 GitHub Actions run passed 205 Python tests, 22 frontend tests, and th
 Research and educational prototype. Not clinically validated. Not intended for diagnosis or treatment decisions.
 
 The report templates and simulated scans cover a limited range of clinical phrasing and image quality. The documented OCR check covers synthetic training reports, while the held-out extraction benchmark uses reference text. Performance on real clinical documents remains unmeasured. [Dataset limitations](data/DATASET_CARD.md#vérifications-et-limites)
+
+The viewer displays report pages. DICOM volumes, image segmentation and overall RECIST response are outside this research scope. Use fictional cases in the local workspace and treat original PDF files and metadata as sensitive. [Privacy and security](docs/final_validation.md#revue-défensive)
 
 ## Résumé en français
 

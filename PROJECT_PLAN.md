@@ -302,6 +302,8 @@ Prepare version `v1.0.0`.
 
 Create the Git tag only after verifying the required functionality and tests.
 
-Commit: `release: finalize OncoTrack AI v1.0.0`
+Commit: `release: finalize OncoTrack AI research prototype v1.0.0`
 
 Push the completed commit and release tag if authorized.
+
+Delivery assessed on 2026-12-29 for the synthetic document-analysis scope. [Final validation](docs/final_validation.md) · [Research report](docs/FINAL_REPORT.md) · [Testing report](docs/testing_report.md)

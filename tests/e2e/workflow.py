@@ -124,6 +124,16 @@ def review_extraction(page, url, size, try_inconsistent=False):
     expect(page.locator('a[href^="#recist/"]')).to_be_visible()
 
 
+def save_screenshot(page, name):
+    destination = os.getenv("ONCOTRACK_E2E_SCREENSHOTS")
+    if destination:
+        folder = Path(destination)
+        folder.mkdir(parents=True, exist_ok=True)
+        page.screenshot(
+            path=folder / f"{name}.png", full_page=True, animations="disabled"
+        )
+
+
 def run_workflow(page, url, passwords):
     api = url + "/api/v1"
     request = page.request
@@ -143,6 +153,9 @@ def run_workflow(page, url, passwords):
         page.get_by_role("button", name="Créer le patient").click()
     assert result.value.status == 201
     patient = result.value.json()["id"]
+    page.goto(url + "/#patients")
+    expect(page.get_by_role("link", name="Ouvrir le dossier")).to_be_visible()
+    save_screenshot(page, "patients")
     page.goto(f"{url}/#examinations/{patient}")
     first = create_exam(page, "E01", "2024-01-12", baseline=True)
     second = create_exam(page, "E02", "2024-03-12")
@@ -171,6 +184,7 @@ def run_workflow(page, url, passwords):
     page.wait_for_function(
         "image => image.complete && image.naturalWidth > 0", arg=image.element_handle()
     )
+    save_screenshot(page, "document")
     source = f"{api}/documents/{baseline}/content"
     assert request.get(source).status == 401
     response = request.get(source, headers=admin)
@@ -210,6 +224,7 @@ def run_workflow(page, url, passwords):
         == 403
     )
     review_extraction(page, f"{url}/#analysis/{patient}/{first}/{baseline}", 20, True)
+    save_screenshot(page, "analyse")
     review_extraction(page, f"{url}/#analysis/{patient}/{second}/{followup}", 13)
 
     page.goto(f"{url}/#recist/{patient}")
@@ -225,6 +240,7 @@ def run_workflow(page, url, passwords):
         calculate.click()
     assert result.value.status == 200 and result.value.json()["category"] == "PR"
     expect(page.locator(".ai-outcome")).to_contain_text("PR")
+    save_screenshot(page, "recist")
     print(
         "Evidence correction, human review and RECIST PR (20 to 13 mm) verified.",
         flush=True,
@@ -244,6 +260,7 @@ def run_workflow(page, url, passwords):
     page.get_by_label("Motif de la décision").fill("Sources et mesures vérifiées.")
     page.get_by_role("button", name=re.compile("^Approuver la synth")).click()
     expect(page.locator(".report-status")).to_have_text("Approuvée")
+    save_screenshot(page, "synthese")
     with page.expect_download() as event:
         download.click()
     with pymupdf.open(event.value.path(), filetype="pdf") as pdf:
@@ -255,6 +272,14 @@ def run_workflow(page, url, passwords):
         "link", name="Ouvrir le document"
     ).click()
     expect(page.get_by_role("heading", name="Aperçu du compte rendu")).to_be_visible()
+    page.goto(url + "/#benchmark")
+    expect(page.get_by_role("heading", name=re.compile("Benchmark"))).to_be_visible()
+    page.goto(url + "/#dashboard")
+    expect(page.get_by_role("link", name="Services opérationnels")).to_be_visible()
+    save_screenshot(page, "dashboard")
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    save_screenshot(page, "dashboard-mobile")
     print(
         "Draft export gate, approval, downloaded PDF and source link verified.",
         flush=True,

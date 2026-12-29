@@ -269,7 +269,9 @@ export function Shell({
           {children}
           <footer className="workspace-footer">
             <span>OncoTrack AI · Prototype académique</span>
-            <span>Usage de recherche uniquement · Non validé cliniquement</span>
+            <span>
+              Usage de recherche uniquement. Hors diagnostic et traitement.
+            </span>
           </footer>
         </main>
       </div>

@@ -2,7 +2,7 @@
 
 ## Current day
 
-Day 19 — Integration, testing and local deployment. Completed on 2026-12-28.
+Day 20 — Final validation and delivery of the local research prototype. Completed on 2026-12-29.
 
 ## Completed
 
@@ -30,6 +30,7 @@ Day 19 — Integration, testing and local deployment. Completed on 2026-12-28.
 - Added patient summaries from reviewed observations and optional confirmed RECIST, with numbered source excerpts, recorded decisions and approved PDF export. [Day 17 guide](docs/architecture/syntheses.md)
 - Froze the models and protocol, evaluated Regex, spaCy, LLM, and LLM + RAG on 76 held-out reference texts, and published a chart, an error analysis, and the Benchmark page. [Day 18 study](docs/research/benchmark-extraction.md)
 - Automated the synthetic browser workflow from patient creation through PDF export, including authorization and document validation. Added migration-first Compose startup, an Nginx frontend image, and a GitHub Actions integration workflow. [Integration and deployment](docs/architecture/integration-deploiement.md)
+- Delivered the French scientific report, installation and demo guides, seven live application screenshots, and portfolio materials. [Final report](docs/FINAL_REPORT.md) · [Portfolio](docs/PORTFOLIO.md)
 
 ## Test status
 
@@ -48,6 +49,7 @@ Day 19 — Integration, testing and local deployment. Completed on 2026-12-28.
 - Day 17 passed 203 backend, corpus and experiment tests and 21 frontend tests. Microsoft Edge verified report generation and decisions with three synthetic examinations and downloaded and reopened a sourced two-page PDF. [Day 17 verification](docs/daily_logs/day_17.md)
 - Day 18 passed 205 backend, corpus and experiment tests and 22 frontend tests. Regex and spaCy produced 76 schema-valid reports each, versus 16 with the LLM and 13 with RAG. In order, the four modes correctly recovered 26, 20, 0 and 0 of 147 annotated current measurements. [Measured results](experiments/results/extraction-test.json)
 - Day 19 passed 205 Python tests and 22 frontend tests. A new isolated Compose stack reached revision `0004` and passed the browser workflow with PostgreSQL 18 and French OCR, including the download and inspection of a sourced PDF. [Day 19 verification](docs/daily_logs/day_19.md)
+- Day 20 passed 206 Python tests and 22 frontend tests plus the isolated browser workflow. Local smoke checks exercised the trained spaCy checkpoint and Qwen with and without retrieval. [Final testing report](docs/testing_report.md)
 - A smoke run processed 246 training documents into non-empty text, including 25 OCR scans. All 147 TXT and 74 digital PDFs matched their reference text exactly. Three of the 25 OCR outputs matched exactly in this run.
 - The PostgreSQL migration round trip and seed integration tests passed again. [Day 04 baseline](docs/daily_logs/day_04.md)
 - Ruff, ESLint, Prettier, the TypeScript and Vite build, and Docker Compose configuration validation passed. The Day 01 [native browser check](docs/daily_logs/day_01.md) covers recovery after a database outage.
@@ -86,4 +88,4 @@ Day 19 — Integration, testing and local deployment. Completed on 2026-12-28.
 
 ## Next task
 
-Day 20 — Final delivery, once requested.
+Awaiting final review after delivery. [Final validation](docs/final_validation.md) · [Scientific report](docs/FINAL_REPORT.md) · [Day 20 log](docs/daily_logs/day_20.md)
