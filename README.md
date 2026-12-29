@@ -4,6 +4,8 @@
 
 OncoTrack AI is an academic research prototype for longitudinal analysis of French oncology reports. It studies how to extract lesion measurements, trace them back to the source text, and compare them across examinations for human review. The project uses synthetic data.
 
+The `v1.0.0` tag provides a fixed version for reproducing the demonstration and consulting the scientific report. [Browse v1.0.0](https://github.com/oussama-allouch/OncoTrack-AI/tree/v1.0.0)
+
 [Final scientific report (French)](docs/FINAL_REPORT.md) · [Print edition (PDF)](output/pdf/OncoTrack-AI-rapport.pdf) · [Portfolio](docs/PORTFOLIO.md) · [Installation](docs/installation_guide.md) · [Reproduce the demo](docs/demo_guide.md) · [Final validation](docs/final_validation.md)
 
 [Run the app](#run-the-app) · [Dashboard](#frontend-dashboard) · [Patient and document workspace](#patient-and-document-workspace) · [Explore the dataset](#synthetic-dataset) · [Set up the database](#database-migration-and-demo-data) · [Use the secure API](#secure-local-api) · [Read a document](#document-processing) · [Try regex extraction](#regex-extraction) · [Try spaCy NER](#spacy-ner) · [Try local LLM extraction](#local-llm-extraction) · [Search RECIST references](#recist-knowledge-retrieval) · [Validate an extraction](#extraction-validation-and-provenance) · [Assess target lesions](#recist-target-lesion-engine) · [Track lesions](#longitudinal-lesion-tracking) · [Résumé en français](#résumé-en-français)
@@ -557,7 +559,7 @@ python tests/e2e/workflow.py
 
 The test creates a temporary stack and database with synthetic records, then removes their containers, network and volume. [Integration workflow](.github/workflows/integration.yml) · [Test coverage and deployment scope](docs/architecture/integration-deploiement.md)
 
-The Day 19 GitHub Actions run passed 205 Python tests, 22 frontend tests, and the Chromium workflow from document import and French OCR through human review, RECIST assessment, and export of an approved PDF with source references. [GitHub Actions results](https://github.com/oussama-allouch/OncoTrack-AI/actions/runs/52361006016)
+The v1.0.0 GitHub Actions run passed 206 Python tests, 22 frontend tests, and the Chromium workflow from document import and French OCR through human review, target-lesion RECIST assessment, and export of an approved PDF with source references. [GitHub Actions results](https://github.com/oussama-allouch/OncoTrack-AI/actions/runs/52573688998)
 
 ## Medical scope
 
